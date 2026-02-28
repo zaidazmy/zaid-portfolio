@@ -1,0 +1,156 @@
+import { createClient } from '@/lib/supabase/server'
+import type { Project } from '@/types'
+
+export async function getAllProjects(): Promise<Project[]> {
+    try {
+        const supabase = await createClient()
+        const { data, error } = await supabase
+            .from('projects')
+            .select('*')
+            .eq('published', true)
+            .order('sort_order', { ascending: true })
+        if (error) throw error
+        return data || []
+    } catch {
+        return []
+    }
+}
+
+export async function getFeaturedProjects(): Promise<Project[]> {
+    try {
+        const supabase = await createClient()
+        const { data, error } = await supabase
+            .from('projects')
+            .select('*')
+            .eq('published', true)
+            .eq('featured', true)
+            .order('sort_order', { ascending: true })
+            .limit(3)
+        if (error) throw error
+        return data || []
+    } catch {
+        return []
+    }
+}
+
+export async function getProjectBySlug(slug: string): Promise<Project | null> {
+    try {
+        const supabase = await createClient()
+        const { data, error } = await supabase
+            .from('projects')
+            .select('*')
+            .eq('slug', slug)
+            .eq('published', true)
+            .single()
+        if (error) throw error
+        return data
+    } catch {
+        return null
+    }
+}
+
+export async function getAllProjectSlugs(): Promise<{ slug: string }[]> {
+    try {
+        const supabase = await createClient()
+        const { data, error } = await supabase
+            .from('projects')
+            .select('slug')
+            .eq('published', true)
+        if (error) throw error
+        return data || []
+    } catch {
+        return []
+    }
+}
+
+export async function getAdjacentProjects(currentSortOrder: number) {
+    try {
+        const supabase = await createClient()
+        const [prevResult, nextResult] = await Promise.all([
+            supabase
+                .from('projects')
+                .select('slug, title')
+                .eq('published', true)
+                .lt('sort_order', currentSortOrder)
+                .order('sort_order', { ascending: false })
+                .limit(1)
+                .single(),
+            supabase
+                .from('projects')
+                .select('slug, title')
+                .eq('published', true)
+                .gt('sort_order', currentSortOrder)
+                .order('sort_order', { ascending: true })
+                .limit(1)
+                .single(),
+        ])
+        return {
+            prev: prevResult.data || null,
+            next: nextResult.data || null,
+        }
+    } catch {
+        return { prev: null, next: null }
+    }
+}
+
+// Admin queries
+export async function getAllProjectsAdmin(): Promise<Project[]> {
+    try {
+        const supabase = await createClient()
+        const { data, error } = await supabase
+            .from('projects')
+            .select('*')
+            .order('sort_order', { ascending: true })
+        if (error) throw error
+        return data || []
+    } catch {
+        return []
+    }
+}
+
+export async function createProject(projectData: Partial<Project>) {
+    const supabase = await createClient()
+    const { data, error } = await supabase
+        .from('projects')
+        .insert(projectData)
+        .select()
+        .single()
+    if (error) throw error
+    return data
+}
+
+export async function updateProject(id: string, projectData: Partial<Project>) {
+    const supabase = await createClient()
+    const { data, error } = await supabase
+        .from('projects')
+        .update({ ...projectData, updated_at: new Date().toISOString() })
+        .eq('id', id)
+        .select()
+        .single()
+    if (error) throw error
+    return data
+}
+
+export async function deleteProject(id: string) {
+    const supabase = await createClient()
+    const { error } = await supabase.from('projects').delete().eq('id', id)
+    if (error) throw error
+}
+
+export async function updateProjectSortOrder(id: string, sortOrder: number) {
+    const supabase = await createClient()
+    const { error } = await supabase
+        .from('projects')
+        .update({ sort_order: sortOrder })
+        .eq('id', id)
+    if (error) throw error
+}
+
+export async function toggleProjectPublished(id: string, published: boolean) {
+    const supabase = await createClient()
+    const { error } = await supabase
+        .from('projects')
+        .update({ published })
+        .eq('id', id)
+    if (error) throw error
+}

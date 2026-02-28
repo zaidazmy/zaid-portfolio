@@ -1,19 +1,25 @@
-import type { Config } from "tailwindcss";
-
+import type { Config } from 'tailwindcss'
 const config: Config = {
-  content: [
-    "./pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ['./app/**/*.{ts,tsx}', './components/**/*.{ts,tsx}'],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        bg:          '#0C0C0C',
+        surface:     '#141414',
+        'surface-2': '#1C1C1C',
+        border:      '#262626',
+        text:        '#E8E0D0',
+        muted:       '#5C5C5C',
+        accent:      '#E8B84B',
       },
-    },
+      fontFamily: {
+        display: ['var(--font-bebas)'],
+        heading: ['var(--font-playfair)'],
+        body:    ['var(--font-dm-mono)'],
+        label:   ['var(--font-space-mono)'],
+      },
+    }
   },
   plugins: [],
-};
-export default config;
+}
+export default config
