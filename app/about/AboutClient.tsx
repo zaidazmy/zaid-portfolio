@@ -1,8 +1,8 @@
 'use client'
 
+import Image from 'next/image'
 import { motion } from 'framer-motion'
 import { Badge } from '@/components/ui/Badge'
-import { ImagePlaceholder } from '@/components/ui/ImagePlaceholder'
 import { SectionLabel } from '@/components/ui/SectionLabel'
 
 interface ExperienceItem {
@@ -47,10 +47,15 @@ export function AboutClient({ experience, skillGroups, certifications, languages
                         whileInView={{ opacity: 1, x: 0 }}
                         viewport={{ once: true }}
                     >
-                        <ImagePlaceholder
-                            aspectRatio="4/5"
-                            className="w-full max-w-[400px]"
-                        />
+                        <div className="relative w-full max-w-[400px] aspect-[4/5] overflow-hidden">
+                            <Image
+                                src="/images/profile.png"
+                                alt="Zaid Azmy — Creative Strategist"
+                                fill
+                                className="object-cover"
+                                priority
+                            />
+                        </div>
                     </motion.div>
                     <motion.div
                         initial={{ opacity: 0, x: 30 }}
