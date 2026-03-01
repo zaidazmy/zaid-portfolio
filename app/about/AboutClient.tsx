@@ -52,6 +52,7 @@ export function AboutClient({ experience, skillGroups, certifications, languages
                                 src="/images/profile.png"
                                 alt="Zaid Azmy — Creative Strategist"
                                 fill
+                                sizes="(max-width: 768px) 100vw, 400px"
                                 className="object-cover"
                                 priority
                             />

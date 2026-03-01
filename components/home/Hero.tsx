@@ -7,8 +7,13 @@ import { Button } from '@/components/ui/Button'
 const name = 'ZAID AZMY'
 const letters = name.split('')
 
-function randomBetween(min: number, max: number) {
-    return Math.random() * (max - min) + min
+function seededRandom(seed: number) {
+    const x = Math.sin(seed) * 10000
+    return x - Math.floor(x)
+}
+
+function seededBetween(min: number, max: number, seed: number) {
+    return seededRandom(seed) * (max - min) + min
 }
 
 export function Hero() {
@@ -69,9 +74,9 @@ export function Hero() {
                             <motion.span
                                 key={i}
                                 initial={{
-                                    x: randomBetween(-600, 600),
-                                    y: randomBetween(-400, 400),
-                                    rotate: randomBetween(-45, 45),
+                                    x: seededBetween(-600, 600, i * 4 + 1),
+                                    y: seededBetween(-400, 400, i * 4 + 2),
+                                    rotate: seededBetween(-45, 45, i * 4 + 3),
                                     opacity: 0,
                                 }}
                                 animate={{

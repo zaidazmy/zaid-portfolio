@@ -3,7 +3,7 @@
 import { useState, useEffect } from 'react'
 
 import { Trash2, Plus } from 'lucide-react'
-import { getAllServicesAdmin, deleteService } from '@/lib/queries/admin/services'
+import { getAllServicesAdmin, deleteService, toggleServicePublished } from '@/lib/queries/admin/services'
 import { ServiceForm } from '@/components/admin/ServiceForm'
 import type { Service } from '@/types'
 
@@ -19,6 +19,11 @@ export default function AdminServicesPage() {
         const data = await getAllServicesAdmin()
         setServices(data)
         setLoading(false)
+    }
+
+    async function handleTogglePublished(id: string, published: boolean) {
+        await toggleServicePublished(id, !published)
+        setServices(services.map((s) => s.id === id ? { ...s, published: !published } : s))
     }
 
     async function handleDelete(id: string) {
@@ -55,6 +60,12 @@ export default function AdminServicesPage() {
                                 <h3 className="font-body text-sm text-text">{service.title}</h3>
                                 <span className="font-label text-[10px] text-accent">{service.price_label}</span>
                             </div>
+                            <button
+                                onClick={() => handleTogglePublished(service.id, service.published)}
+                                className={`px-3 py-1 font-label text-[10px] uppercase tracking-wider ${service.published ? 'bg-green-400/20 text-green-400' : 'bg-surface-2 text-muted'}`}
+                            >
+                                {service.published ? 'Published' : 'Draft'}
+                            </button>
                             <button onClick={() => { setEditing(service); setShowForm(true) }} className="font-label text-[10px] text-muted hover:text-accent uppercase tracking-wider">Edit</button>
                             <button onClick={() => handleDelete(service.id)} className="text-muted hover:text-red-400"><Trash2 className="w-4 h-4" /></button>
                         </div>

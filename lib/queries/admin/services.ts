@@ -30,3 +30,9 @@ export async function deleteService(id: string) {
     const { error } = await supabase.from('services').delete().eq('id', id)
     if (error) throw error
 }
+
+export async function toggleServicePublished(id: string, published: boolean) {
+    const supabase = createClient()
+    const { error } = await supabase.from('services').update({ published }).eq('id', id)
+    if (error) throw error
+}
