@@ -2,10 +2,8 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import Image from 'next/image'
-import { ArrowLeft, ArrowRight } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ExternalLink } from 'lucide-react'
 import { getProjectBySlug, getAllProjectSlugs, getAdjacentProjects } from '@/lib/queries/projects'
-import { ProjectHeader } from '@/components/portfolio/ProjectHeader'
-import { ProjectMeta } from '@/components/portfolio/ProjectMeta'
 import { ProjectGallery } from '@/components/portfolio/ProjectGallery'
 import { Badge } from '@/components/ui/Badge'
 
@@ -37,9 +35,9 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
     const { prev, next } = await getAdjacentProjects(project.sort_order)
 
     return (
-        <div className="pt-24">
-            {/* Cover */}
-            <section className="relative w-full overflow-hidden" style={{ height: '60vh', minHeight: '300px' }}>
+        <div className="pt-16">
+            {/* Full-bleed Hero Cover */}
+            <section className="relative w-full overflow-hidden" style={{ height: 'clamp(300px, 55vh, 600px)' }}>
                 {project.cover_url ? (
                     <Image
                         src={project.cover_url}
@@ -50,16 +48,66 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         priority
                     />
                 ) : (
-                    <div className="w-full h-full bg-gradient-to-br from-accent/10 to-surface flex items-center justify-center">
-                        <span className="font-display text-9xl text-accent/10">ZA</span>
+                    <div className="w-full h-full bg-gradient-to-br from-accent/10 via-surface to-bg flex items-center justify-center">
+                        <span className="font-display text-[12rem] text-accent/5">{project.title.charAt(0)}</span>
                     </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/40 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/50 to-transparent" />
             </section>
 
-            <div className="max-w-4xl mx-auto px-6 -mt-32 relative z-10">
-                <ProjectHeader title={project.title} tagline={project.tagline} />
-                <ProjectMeta project={project} />
+            {/* Project Info — Behance-style */}
+            <div className="max-w-5xl mx-auto px-6 -mt-28 relative z-10">
+                {/* Title + Tagline */}
+                <div className="mb-10">
+                    <h1 className="font-display text-5xl md:text-7xl text-text mb-3">{project.title}</h1>
+                    {project.tagline && (
+                        <p className="font-heading text-xl md:text-2xl italic text-muted">{project.tagline}</p>
+                    )}
+                </div>
+
+                {/* Metadata Bar */}
+                <div className="flex flex-wrap items-center gap-x-8 gap-y-3 py-5 border-y border-accent/20 mb-12">
+                    {project.client && (
+                        <div>
+                            <span className="font-label text-[9px] uppercase tracking-widest text-muted block mb-0.5">Client</span>
+                            <span className="font-body text-sm text-text">{project.client}</span>
+                        </div>
+                    )}
+                    {project.year && (
+                        <div>
+                            <span className="font-label text-[9px] uppercase tracking-widest text-muted block mb-0.5">Year</span>
+                            <span className="font-body text-sm text-text">{project.year}</span>
+                        </div>
+                    )}
+                    {project.format && (
+                        <div>
+                            <span className="font-label text-[9px] uppercase tracking-widest text-muted block mb-0.5">Format</span>
+                            <span className="font-body text-sm text-text capitalize">{project.format.replace('-', ' ')}</span>
+                        </div>
+                    )}
+                    {project.category.length > 0 && (
+                        <div>
+                            <span className="font-label text-[9px] uppercase tracking-widest text-muted block mb-0.5">Category</span>
+                            <div className="flex gap-1.5 mt-0.5">
+                                {project.category.map((cat) => (
+                                    <Badge key={cat} variant="accent">{cat}</Badge>
+                                ))}
+                            </div>
+                        </div>
+                    )}
+                    {project.live_url && (
+                        <div className="ml-auto">
+                            <a
+                                href={project.live_url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="inline-flex items-center gap-1.5 font-label text-xs uppercase tracking-wider text-accent hover:text-accent/80 transition-colors"
+                            >
+                                View Live <ExternalLink className="w-3.5 h-3.5" />
+                            </a>
+                        </div>
+                    )}
+                </div>
 
                 {/* Description */}
                 {project.description && (
@@ -68,45 +116,52 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                         dangerouslySetInnerHTML={{ __html: project.description }}
                     />
                 )}
+            </div>
 
-                {/* Gallery */}
-                {project.images.length > 0 && (
-                    <div className="mb-16">
-                        <ProjectGallery images={project.images} title={project.title} />
-                    </div>
-                )}
+            {/* Gallery — Full-width for Behance feel */}
+            {project.images.length > 0 && (
+                <div className="max-w-6xl mx-auto px-4 mb-16">
+                    <ProjectGallery
+                        images={project.images}
+                        title={project.title}
+                        format={project.format}
+                    />
+                </div>
+            )}
 
+            {/* Tags + Navigation */}
+            <div className="max-w-5xl mx-auto px-6">
                 {/* Tags */}
                 {project.tags.length > 0 && (
-                    <div className="flex flex-wrap gap-2 mb-16 pb-16 border-b border-border">
+                    <div className="flex flex-wrap gap-2 mb-12 pb-12 border-b border-border">
                         {project.tags.map((tag) => (
                             <Badge key={tag}>{tag}</Badge>
                         ))}
                     </div>
                 )}
 
-                {/* Navigation */}
+                {/* Prev/Next Navigation */}
                 <div className="flex items-center justify-between py-8 border-t border-border">
                     {prev ? (
                         <Link
                             href={`/portfolio/${prev.slug}`}
-                            className="flex items-center gap-2 font-label text-xs uppercase tracking-wider text-muted hover:text-accent transition-colors"
+                            className="flex items-center gap-2 font-label text-xs uppercase tracking-wider text-muted hover:text-accent transition-colors group"
                         >
-                            <ArrowLeft className="w-4 h-4" /> {prev.title}
+                            <ArrowLeft className="w-4 h-4 group-hover:-translate-x-1 transition-transform" /> {prev.title}
                         </Link>
                     ) : <div />}
                     {next ? (
                         <Link
                             href={`/portfolio/${next.slug}`}
-                            className="flex items-center gap-2 font-label text-xs uppercase tracking-wider text-muted hover:text-accent transition-colors"
+                            className="flex items-center gap-2 font-label text-xs uppercase tracking-wider text-muted hover:text-accent transition-colors group"
                         >
-                            {next.title} <ArrowRight className="w-4 h-4" />
+                            {next.title} <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                         </Link>
                     ) : <div />}
                 </div>
 
-                {/* Back */}
-                <div className="text-center py-8">
+                {/* Back to Work */}
+                <div className="text-center py-8 mb-8">
                     <Link
                         href="/portfolio"
                         className="font-label text-sm uppercase tracking-[0.2em] text-accent hover:text-accent/80 transition-colors"

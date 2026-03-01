@@ -8,7 +8,7 @@ export function CustomCursor() {
     const posRef = useRef({ x: 0, y: 0 })
     const targetRef = useRef({ x: 0, y: 0 })
     const trailPositions = useRef(
-        Array.from({ length: 5 }, () => ({ x: -100, y: -100 }))
+        Array.from({ length: 3 }, () => ({ x: -100, y: -100 }))
     )
     const isHoveringLink = useRef(false)
     const isHoveringInput = useRef(false)
@@ -119,7 +119,7 @@ export function CustomCursor() {
 
     return (
         <>
-            {Array.from({ length: 5 }).map((_, i) => (
+            {Array.from({ length: 3 }).map((_, i) => (
                 <div
                     key={i}
                     ref={(el) => {

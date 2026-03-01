@@ -11,6 +11,7 @@ export interface Project {
     client?: string
     year?: number
     live_url?: string
+    format?: string
     featured: boolean
     published: boolean
     sort_order: number

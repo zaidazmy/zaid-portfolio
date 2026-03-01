@@ -1,11 +1,17 @@
 import type { Metadata } from 'next'
+import dynamic from 'next/dynamic'
 import { Bebas_Neue, Playfair_Display, DM_Mono, Space_Mono } from 'next/font/google'
-import { CustomCursor } from '@/components/layout/CustomCursor'
+import { LoadingScreen } from '@/components/layout/LoadingScreen'
 import { ScrollProgress } from '@/components/layout/ScrollProgress'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { KonamiProvider } from '@/components/layout/KonamiProvider'
 import './globals.css'
+
+const CustomCursor = dynamic(
+  () => import('@/components/layout/CustomCursor').then(m => m.CustomCursor),
+  { ssr: false }
+)
 
 const bebas = Bebas_Neue({
   weight: '400',
@@ -61,6 +67,7 @@ export default function RootLayout({
       className={`${bebas.variable} ${playfair.variable} ${dmMono.variable} ${spaceMono.variable}`}
     >
       <body className="bg-bg text-text font-body antialiased">
+        <LoadingScreen />
         <CustomCursor />
         <ScrollProgress />
         <Navbar />

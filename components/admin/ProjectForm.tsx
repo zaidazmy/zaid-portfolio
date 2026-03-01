@@ -12,6 +12,16 @@ import { generateSlug } from '@/lib/utils'
 import { createProject, updateProject } from '@/lib/queries/admin/projects'
 import type { Project } from '@/types'
 
+const PROJECT_FORMATS = [
+    { value: '', label: 'Default' },
+    { value: 'logo', label: 'Logo Design' },
+    { value: 'ux', label: 'UX/UI Design' },
+    { value: 'social-media', label: 'Social Media' },
+    { value: 'branding', label: 'Branding' },
+    { value: 'campaign', label: 'Campaign' },
+    { value: 'print', label: 'Print Design' },
+]
+
 const schema = z.object({
     title: z.string().min(1, 'Title is required'),
     slug: z.string().min(1),
@@ -19,6 +29,7 @@ const schema = z.object({
     client: z.string().optional(),
     year: z.coerce.number().optional(),
     live_url: z.string().optional(),
+    format: z.string().optional(),
     featured: z.boolean(),
     published: z.boolean(),
 })
@@ -47,6 +58,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
             client: project?.client || '',
             year: project?.year || new Date().getFullYear(),
             live_url: project?.live_url || '',
+            format: project?.format || '',
             featured: project?.featured || false,
             published: project?.published || false,
         },
@@ -174,6 +186,16 @@ export function ProjectForm({ project }: ProjectFormProps) {
             <div>
                 <label className="font-label text-[11px] uppercase tracking-wider text-muted block mb-2">Live URL</label>
                 <input {...register('live_url')} className="w-full bg-surface border border-border px-4 py-3 font-body text-sm text-text focus:outline-none focus:border-accent" />
+            </div>
+
+            {/* Format */}
+            <div>
+                <label className="font-label text-[11px] uppercase tracking-wider text-muted block mb-2">Project Format</label>
+                <select {...register('format')} className="w-full bg-surface border border-border px-4 py-3 font-body text-sm text-text focus:outline-none focus:border-accent">
+                    {PROJECT_FORMATS.map((f) => (
+                        <option key={f.value} value={f.value}>{f.label}</option>
+                    ))}
+                </select>
             </div>
 
             {/* Toggles */}

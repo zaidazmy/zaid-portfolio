@@ -4,6 +4,7 @@ import { FeaturedWork } from '@/components/home/FeaturedWork'
 import { FeaturedPosts } from '@/components/home/FeaturedPosts'
 import { ServicesPreview } from '@/components/home/ServicesPreview'
 import { AboutTeaser } from '@/components/home/AboutTeaser'
+import { Testimonials } from '@/components/home/Testimonials'
 import { CtaSection } from '@/components/home/CtaSection'
 
 export default function HomePage() {
@@ -15,6 +16,7 @@ export default function HomePage() {
       <FeaturedPosts />
       <ServicesPreview />
       <AboutTeaser />
+      <Testimonials />
       <CtaSection />
     </>
   )
