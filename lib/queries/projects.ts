@@ -1,5 +1,6 @@
 import { createClient } from '@/lib/supabase/server'
 import type { Project } from '@/types'
+import { unpackProjectFormat, packProjectFormat } from '@/lib/utils'
 
 export async function getAllProjects(): Promise<Project[]> {
     try {
@@ -10,7 +11,7 @@ export async function getAllProjects(): Promise<Project[]> {
             .eq('published', true)
             .order('sort_order', { ascending: true })
         if (error) throw error
-        return data || []
+        return (data || []).map(unpackProjectFormat)
     } catch {
         return []
     }
@@ -27,7 +28,7 @@ export async function getFeaturedProjects(): Promise<Project[]> {
             .order('sort_order', { ascending: true })
             .limit(3)
         if (error) throw error
-        return data || []
+        return (data || []).map(unpackProjectFormat)
     } catch {
         return []
     }
@@ -43,7 +44,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
             .eq('published', true)
             .single()
         if (error) throw error
-        return data
+        return unpackProjectFormat(data)
     } catch {
         return null
     }
@@ -102,7 +103,7 @@ export async function getAllProjectsAdmin(): Promise<Project[]> {
             .select('*')
             .order('sort_order', { ascending: true })
         if (error) throw error
-        return data || []
+        return (data || []).map(unpackProjectFormat)
     } catch {
         return []
     }
@@ -112,23 +113,24 @@ export async function createProject(projectData: Partial<Project>) {
     const supabase = await createClient()
     const { data, error } = await supabase
         .from('projects')
-        .insert(projectData)
+        .insert(packProjectFormat(projectData))
         .select()
         .single()
     if (error) throw error
-    return data
+    return unpackProjectFormat(data)
 }
 
 export async function updateProject(id: string, projectData: Partial<Project>) {
     const supabase = await createClient()
+    const payload = packProjectFormat(projectData)
     const { data, error } = await supabase
         .from('projects')
-        .update({ ...projectData, updated_at: new Date().toISOString() })
+        .update({ ...payload, updated_at: new Date().toISOString() })
         .eq('id', id)
         .select()
         .single()
     if (error) throw error
-    return data
+    return unpackProjectFormat(data)
 }
 
 export async function deleteProject(id: string) {

@@ -30,3 +30,25 @@ export function calculateReadingTime(content: string): number {
     const words = content.replace(/<[^>]*>/g, '').split(/\s+/).length
     return Math.ceil(words / wordsPerMinute)
 }
+
+export function unpackProjectFormat<T extends { tags?: string[], format?: string }>(project: T): T {
+    if (!project) return project
+    const formatTag = project.tags?.find(t => t.startsWith('__format:'))
+    if (formatTag) {
+        project.format = formatTag.replace('__format:', '')
+        project.tags = project.tags?.filter(t => !t.startsWith('__format:'))
+    }
+    return project
+}
+
+export function packProjectFormat<T extends { tags?: string[], format?: string }>(data: T): Omit<T, 'format'> {
+    // eslint-disable-next-line @typescript-eslint/no-explicit-any
+    const payload = { ...data } as any
+    if (payload.format) {
+        payload.tags = payload.tags || []
+        payload.tags = payload.tags.filter((t: string) => !t.startsWith('__format:'))
+        payload.tags.push(`__format:${payload.format}`)
+    }
+    delete payload.format
+    return payload
+}

@@ -1,7 +1,6 @@
-'use client'
-
 import { createClient } from '@/lib/supabase/client'
 import type { Project } from '@/types'
+import { packProjectFormat, unpackProjectFormat } from '@/lib/utils'
 
 export async function getAllProjectsAdmin(): Promise<Project[]> {
     const supabase = createClient()
@@ -10,7 +9,7 @@ export async function getAllProjectsAdmin(): Promise<Project[]> {
         .select('*')
         .order('sort_order', { ascending: true })
     if (error) { console.error(error); return [] }
-    return data || []
+    return (data || []).map(unpackProjectFormat)
 }
 
 export async function deleteProject(id: string) {
@@ -27,12 +26,12 @@ export async function toggleProjectPublished(id: string, published: boolean) {
 
 export async function createProject(project: Partial<Project>) {
     const supabase = createClient()
-    const { error } = await supabase.from('projects').insert(project)
+    const { error } = await supabase.from('projects').insert(packProjectFormat(project))
     if (error) throw error
 }
 
 export async function updateProject(id: string, project: Partial<Project>) {
     const supabase = createClient()
-    const { error } = await supabase.from('projects').update(project).eq('id', id)
+    const { error } = await supabase.from('projects').update(packProjectFormat(project)).eq('id', id)
     if (error) throw error
 }
