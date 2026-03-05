@@ -8,10 +8,7 @@ import { Footer } from '@/components/layout/Footer'
 import { KonamiProvider } from '@/components/layout/KonamiProvider'
 import './globals.css'
 
-const CustomCursor = dynamic(
-  () => import('@/components/layout/CustomCursor').then(m => m.CustomCursor),
-  { ssr: false }
-)
+import { CustomCursorWrapper as CustomCursor } from '@/components/layout/CustomCursorWrapper'
 
 const bebas = Bebas_Neue({
   weight: '400',

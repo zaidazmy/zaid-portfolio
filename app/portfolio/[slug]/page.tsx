@@ -29,10 +29,23 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
 
 export default async function ProjectDetailPage({ params }: { params: Promise<{ slug: string }> }) {
     const { slug } = await params
-    const project = await getProjectBySlug(slug)
+
+    let project
+    try {
+        project = await getProjectBySlug(slug)
+    } catch (err) {
+        console.error('[PROJECT_DETAIL] getProjectBySlug failed:', err)
+        notFound()
+    }
     if (!project) notFound()
 
-    const { prev, next } = await getAdjacentProjects(project.sort_order)
+    let adjacent: { prev: { slug: string; title: string } | null; next: { slug: string; title: string } | null } = { prev: null, next: null }
+    try {
+        adjacent = await getAdjacentProjects(project.sort_order)
+    } catch (err) {
+        console.error('[PROJECT_DETAIL] getAdjacentProjects failed:', err)
+    }
+    const { prev, next } = adjacent
 
     return (
         <div className="pt-16">
@@ -85,7 +98,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
                             <span className="font-body text-sm text-text capitalize">{project.format.replace('-', ' ')}</span>
                         </div>
                     )}
-                    {project.category.length > 0 && (
+                    {project.category && project.category.length > 0 && (
                         <div>
                             <span className="font-label text-[9px] uppercase tracking-widest text-muted block mb-0.5">Category</span>
                             <div className="flex gap-1.5 mt-0.5">
@@ -119,7 +132,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             </div>
 
             {/* Gallery — Full-width for Behance feel */}
-            {project.images.length > 0 && (
+            {project.images && project.images.length > 0 && (
                 <div className="max-w-6xl mx-auto px-4 mb-16">
                     <ProjectGallery
                         images={project.images}
@@ -132,7 +145,7 @@ export default async function ProjectDetailPage({ params }: { params: Promise<{ 
             {/* Tags + Navigation */}
             <div className="max-w-5xl mx-auto px-6">
                 {/* Tags */}
-                {project.tags.length > 0 && (
+                {project.tags && project.tags.length > 0 && (
                     <div className="flex flex-wrap gap-2 mb-12 pb-12 border-b border-border">
                         {project.tags.map((tag) => (
                             <Badge key={tag}>{tag}</Badge>

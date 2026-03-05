@@ -1,0 +1,71 @@
+
+> zaid-portfolio@0.1.0 build
+> next build
+
+ΓÜá Warning: Next.js inferred your workspace root, but it may not be correct.
+ We detected multiple lockfiles and selected the directory of C:\Users\KG REGION\package-lock.json as the root directory.
+ To silence this warning, set `turbopack.root` in your Next.js config, or consider removing one of the lockfiles if it's not needed.
+   See https://nextjs.org/docs/app/api-reference/config/next-config-js/turbopack#root-directory for more information.
+ Detected additional lockfiles: 
+   * C:\Users\KG REGION\Documents\zaid-portfolio\zaid-portfolio\package-lock.json
+   * C:\Users\KG REGION\Documents\zaid-portfolio\package-lock.json
+
+Γû▓ Next.js 16.1.6 (Turbopack)
+- Environments: .env.local
+
+ΓÜá The "middleware" file convention is deprecated. Please use "proxy" instead. Learn more: https://nextjs.org/docs/messages/middleware-to-proxy
+  Creating an optimized production build ...
+Γ£ô Compiled successfully in 15.3s
+  Running TypeScript ...
+
+  We detected TypeScript in your project and reconfigured your tsconfig.json file for you.
+  The following suggested values were added to your tsconfig.json. These values can be changed to fit your project's needs:
+
+  	- target was set to ES2017 (For top-level `await`. Note: Next.js only polyfills for the esmodules target.)
+  	- include was updated to add '.next/dev/types/**/*.ts'
+
+  The following mandatory changes were made to your tsconfig.json:
+
+  	- jsx was set to react-jsx (next.js uses the React automatic runtime)
+
+  Collecting page data using 7 workers ...
+  Generating static pages using 7 workers (0/21) ...
+  Generating static pages using 7 workers (5/21) 
+  Generating static pages using 7 workers (10/21) 
+  Generating static pages using 7 workers (15/21) 
+Γ£ô Generating static pages using 7 workers (21/21) in 2.1s
+  Finalizing page optimization ...
+
+Route (app)
+Γöî ╞Æ /
+Γö£ Γùï /_not-found
+Γö£ Γùï /about
+Γö£ Γùï /admin
+Γö£ Γùï /admin/blog
+Γö£ ╞Æ /admin/blog/[id]
+Γö£ Γùï /admin/blog/new
+Γö£ Γùï /admin/login
+Γö£ Γùï /admin/messages
+Γö£ Γùï /admin/projects
+Γö£ ╞Æ /admin/projects/[id]
+Γö£ Γùï /admin/projects/new
+Γö£ Γùï /admin/services
+Γö£ Γùï /admin/settings
+Γö£ Γùï /admin/testimonials
+Γö£ ╞Æ /api/blog/views
+Γö£ ╞Æ /api/contact
+Γö£ ╞Æ /blog
+Γö£ ΓùÅ /blog/[slug]
+Γö£ ΓùÅ /blog/category/[category]
+Γö£ Γùï /contact
+Γö£ ╞Æ /portfolio
+Γö£ ΓùÅ /portfolio/[slug]
+Γöö ╞Æ /services
+
+
+╞Æ Proxy (Middleware)
+
+Γùï  (Static)   prerendered as static content
+ΓùÅ  (SSG)      prerendered as static HTML (uses generateStaticParams)
+╞Æ  (Dynamic)  server-rendered on demand
+
