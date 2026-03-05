@@ -2,8 +2,8 @@ import { notFound } from 'next/navigation'
 import { ProjectForm } from '@/components/admin/ProjectForm'
 import { createClient } from '@/lib/supabase/server'
 
-export default async function EditProjectPage({ params }: { params: Promise<{ id: string }> }) {
-    const { id } = await params
+export default async function EditProjectPage({ params }: { params: { id: string } }) {
+    const id = params.id
     const supabase = await createClient()
     const { data: project } = await supabase.from('projects').select('*').eq('id', id).single()
     if (!project) notFound()

@@ -10,8 +10,8 @@ export async function generateStaticParams() {
     return categories.map((c) => ({ category: c.slug }))
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ category: string }> }): Promise<Metadata> {
-    const { category: slug } = await params
+export async function generateMetadata({ params }: { params: { category: string } }): Promise<Metadata> {
+    const slug = params.category
     const category = await getCategoryBySlug(slug)
     return {
         title: category ? `${category.name} — Blog` : 'Category',
@@ -19,8 +19,8 @@ export async function generateMetadata({ params }: { params: Promise<{ category:
     }
 }
 
-export default async function CategoryPage({ params }: { params: Promise<{ category: string }> }) {
-    const { category: slug } = await params
+export default async function CategoryPage({ params }: { params: { category: string } }) {
+    const slug = params.category
     const category = await getCategoryBySlug(slug)
     if (!category) notFound()
 

@@ -1,5 +1,4 @@
 import type { Metadata } from 'next'
-import dynamic from 'next/dynamic'
 import { Bebas_Neue, Playfair_Display, DM_Mono, Space_Mono } from 'next/font/google'
 import { LoadingScreen } from '@/components/layout/LoadingScreen'
 import { ScrollProgress } from '@/components/layout/ScrollProgress'
