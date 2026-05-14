@@ -1,10 +1,11 @@
 import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/public'
 import type { Project } from '@/types'
 import { unpackProjectFormat, packProjectFormat } from '@/lib/utils'
 
 export async function getAllProjects(): Promise<Project[]> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('projects')
             .select('*')
@@ -19,7 +20,7 @@ export async function getAllProjects(): Promise<Project[]> {
 
 export async function getFeaturedProjects(): Promise<Project[]> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('projects')
             .select('*')
@@ -36,7 +37,7 @@ export async function getFeaturedProjects(): Promise<Project[]> {
 
 export async function getProjectBySlug(slug: string): Promise<Project | null> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('projects')
             .select('*')
@@ -52,7 +53,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
 
 export async function getAllProjectSlugs(): Promise<{ slug: string }[]> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('projects')
             .select('slug')
@@ -66,7 +67,7 @@ export async function getAllProjectSlugs(): Promise<{ slug: string }[]> {
 
 export async function getAdjacentProjects(currentSortOrder: number) {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const [prevResult, nextResult] = await Promise.all([
             supabase
                 .from('projects')

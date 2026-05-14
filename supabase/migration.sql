@@ -113,6 +113,25 @@ ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contact_submissions ENABLE ROW LEVEL SECURITY;
 ALTER TABLE newsletter_subscribers ENABLE ROW LEVEL SECURITY;
 
+-- Re-runnable policy cleanup
+DROP POLICY IF EXISTS "Public can read published projects" ON projects;
+DROP POLICY IF EXISTS "Public can read published posts" ON blog_posts;
+DROP POLICY IF EXISTS "Public can read categories" ON blog_categories;
+DROP POLICY IF EXISTS "Public can read published services" ON services;
+DROP POLICY IF EXISTS "Public can read published testimonials" ON testimonials;
+DROP POLICY IF EXISTS "Public can read settings" ON site_settings;
+DROP POLICY IF EXISTS "Anyone can submit contact" ON contact_submissions;
+DROP POLICY IF EXISTS "Anyone can subscribe to newsletter" ON newsletter_subscribers;
+DROP POLICY IF EXISTS "Public can increment views" ON blog_posts;
+DROP POLICY IF EXISTS "Admin full access projects" ON projects;
+DROP POLICY IF EXISTS "Admin full access posts" ON blog_posts;
+DROP POLICY IF EXISTS "Admin full access categories" ON blog_categories;
+DROP POLICY IF EXISTS "Admin full access services" ON services;
+DROP POLICY IF EXISTS "Admin full access testimonials" ON testimonials;
+DROP POLICY IF EXISTS "Admin full access settings" ON site_settings;
+DROP POLICY IF EXISTS "Admin full access messages" ON contact_submissions;
+DROP POLICY IF EXISTS "Admin full access newsletter subscribers" ON newsletter_subscribers;
+
 -- Public read policies (for published content)
 CREATE POLICY "Public can read published projects" ON projects FOR SELECT USING (published = true);
 CREATE POLICY "Public can read published posts" ON blog_posts FOR SELECT USING (published = true);
@@ -124,9 +143,6 @@ CREATE POLICY "Public can read settings" ON site_settings FOR SELECT USING (true
 -- Public insert policy for contact
 CREATE POLICY "Anyone can submit contact" ON contact_submissions FOR INSERT WITH CHECK (true);
 CREATE POLICY "Anyone can subscribe to newsletter" ON newsletter_subscribers FOR INSERT WITH CHECK (true);
-
--- Blog post view increment (public update for views only)
-CREATE POLICY "Public can increment views" ON blog_posts FOR UPDATE USING (true) WITH CHECK (true);
 
 -- Atomic blog view counter used by app/api/blog/views
 CREATE OR REPLACE FUNCTION increment_blog_views(post_slug TEXT)
@@ -168,6 +184,13 @@ INSERT INTO storage.buckets (id, name, public) VALUES ('portfolio-images', 'port
 INSERT INTO storage.buckets (id, name, public) VALUES ('blog-images', 'blog-images', true) ON CONFLICT DO NOTHING;
 
 -- Storage policies
+DROP POLICY IF EXISTS "Public can view portfolio images" ON storage.objects;
+DROP POLICY IF EXISTS "Public can view blog images" ON storage.objects;
+DROP POLICY IF EXISTS "Authenticated can upload portfolio images" ON storage.objects;
+DROP POLICY IF EXISTS "Authenticated can upload blog images" ON storage.objects;
+DROP POLICY IF EXISTS "Authenticated can delete portfolio images" ON storage.objects;
+DROP POLICY IF EXISTS "Authenticated can delete blog images" ON storage.objects;
+
 CREATE POLICY "Public can view portfolio images" ON storage.objects FOR SELECT USING (bucket_id = 'portfolio-images');
 CREATE POLICY "Public can view blog images" ON storage.objects FOR SELECT USING (bucket_id = 'blog-images');
 CREATE POLICY "Authenticated can upload portfolio images" ON storage.objects FOR INSERT WITH CHECK (bucket_id = 'portfolio-images' AND auth.role() = 'authenticated');
@@ -185,6 +208,11 @@ END;
 $$ LANGUAGE plpgsql;
 
 -- Apply triggers
+DROP TRIGGER IF EXISTS projects_updated_at ON projects;
+DROP TRIGGER IF EXISTS blog_posts_updated_at ON blog_posts;
+DROP TRIGGER IF EXISTS services_updated_at ON services;
+DROP TRIGGER IF EXISTS site_settings_updated_at ON site_settings;
+
 CREATE TRIGGER projects_updated_at BEFORE UPDATE ON projects FOR EACH ROW EXECUTE FUNCTION update_updated_at();
 CREATE TRIGGER blog_posts_updated_at BEFORE UPDATE ON blog_posts FOR EACH ROW EXECUTE FUNCTION update_updated_at();
 CREATE TRIGGER services_updated_at BEFORE UPDATE ON services FOR EACH ROW EXECUTE FUNCTION update_updated_at();

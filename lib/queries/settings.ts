@@ -1,4 +1,5 @@
 import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/public'
 import type { SiteSettings } from '@/types'
 
 const defaultSettings: SiteSettings = {
@@ -14,7 +15,7 @@ const defaultSettings: SiteSettings = {
 
 export async function getSettings(): Promise<SiteSettings> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('site_settings')
             .select('key, value')

@@ -18,8 +18,12 @@ export async function generateStaticParams() {
     return slugs.map(({ slug }) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-    const slug = params.slug
+type BlogPostRouteProps = {
+    params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({ params }: BlogPostRouteProps): Promise<Metadata> {
+    const { slug } = await params
     const post = await getPostBySlug(slug)
     if (!post) return { title: 'Post Not Found' }
     return {
@@ -32,8 +36,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     }
 }
 
-export default async function BlogPostPage({ params }: { params: { slug: string } }) {
-    const slug = params.slug
+export default async function BlogPostPage({ params }: BlogPostRouteProps) {
+    const { slug } = await params
     const post = await getPostBySlug(slug)
     if (!post) notFound()
 

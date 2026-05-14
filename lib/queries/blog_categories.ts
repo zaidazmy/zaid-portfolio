@@ -1,9 +1,10 @@
 import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/public'
 import type { BlogCategory } from '@/types'
 
 export async function getCategories(): Promise<BlogCategory[]> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('blog_categories')
             .select('*')
@@ -17,7 +18,7 @@ export async function getCategories(): Promise<BlogCategory[]> {
 
 export async function getCategoryBySlug(slug: string): Promise<(BlogCategory & { post_count: number }) | null> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data: category, error } = await supabase
             .from('blog_categories')
             .select('*')

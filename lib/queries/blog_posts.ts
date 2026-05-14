@@ -1,9 +1,10 @@
 import { createClient } from '@/lib/supabase/server'
+import { createPublicClient } from '@/lib/supabase/public'
 import type { BlogPost } from '@/types'
 
 export async function getAllPosts(): Promise<BlogPost[]> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('blog_posts')
             .select('*')
@@ -18,7 +19,7 @@ export async function getAllPosts(): Promise<BlogPost[]> {
 
 export async function getFeaturedPosts(): Promise<BlogPost[]> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('blog_posts')
             .select('*')
@@ -35,7 +36,7 @@ export async function getFeaturedPosts(): Promise<BlogPost[]> {
 
 export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('blog_posts')
             .select('*')
@@ -51,7 +52,7 @@ export async function getPostBySlug(slug: string): Promise<BlogPost | null> {
 
 export async function getAllPostSlugs(): Promise<{ slug: string }[]> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('blog_posts')
             .select('slug')
@@ -65,7 +66,7 @@ export async function getAllPostSlugs(): Promise<{ slug: string }[]> {
 
 export async function getPostsByCategory(categorySlug: string): Promise<BlogPost[]> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const { data, error } = await supabase
             .from('blog_posts')
             .select('*')
@@ -85,7 +86,7 @@ export async function getRelatedPosts(
     limit = 3
 ): Promise<BlogPost[]> {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         let query = supabase
             .from('blog_posts')
             .select('*')
@@ -107,7 +108,7 @@ export async function getRelatedPosts(
 
 export async function getAdjacentPosts(currentPublishedAt: string) {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         const [prevResult, nextResult] = await Promise.all([
             supabase
                 .from('blog_posts')
@@ -137,7 +138,7 @@ export async function getAdjacentPosts(currentPublishedAt: string) {
 
 export async function incrementViews(slug: string) {
     try {
-        const supabase = await createClient()
+        const supabase = createPublicClient()
         await supabase.rpc('increment_blog_views', { post_slug: slug })
     } catch {
         // Silently fail

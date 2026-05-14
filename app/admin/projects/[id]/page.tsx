@@ -3,8 +3,12 @@ import { ProjectForm } from '@/components/admin/ProjectForm'
 import { createClient } from '@/lib/supabase/server'
 import { unpackProjectFormat } from '@/lib/utils'
 
-export default async function EditProjectPage({ params }: { params: { id: string } }) {
-    const id = params.id
+type EditProjectRouteProps = {
+    params: Promise<{ id: string }>
+}
+
+export default async function EditProjectPage({ params }: EditProjectRouteProps) {
+    const { id } = await params
     const supabase = await createClient()
     const { data: project } = await supabase.from('projects').select('*').eq('id', id).single()
     if (!project) notFound()

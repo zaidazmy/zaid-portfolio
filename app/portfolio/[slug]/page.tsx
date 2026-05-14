@@ -14,8 +14,12 @@ export async function generateStaticParams() {
     return slugs.map(({ slug }) => ({ slug }))
 }
 
-export async function generateMetadata({ params }: { params: { slug: string } }): Promise<Metadata> {
-    const slug = params.slug
+type ProjectRouteProps = {
+    params: Promise<{ slug: string }>
+}
+
+export async function generateMetadata({ params }: ProjectRouteProps): Promise<Metadata> {
+    const { slug } = await params
     const project = await getProjectBySlug(slug)
     if (!project) return { title: 'Project Not Found' }
     return {
@@ -27,8 +31,8 @@ export async function generateMetadata({ params }: { params: { slug: string } })
     }
 }
 
-export default async function ProjectDetailPage({ params }: { params: { slug: string } }) {
-    const slug = params.slug
+export default async function ProjectDetailPage({ params }: ProjectRouteProps) {
+    const { slug } = await params
 
     let project
     try {

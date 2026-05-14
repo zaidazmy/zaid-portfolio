@@ -2,6 +2,13 @@ import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
+const supabaseHostname = process.env.NEXT_PUBLIC_SUPABASE_URL
+    ? new URL(process.env.NEXT_PUBLIC_SUPABASE_URL).hostname
+    : null;
+const storageImagePattern = {
+    protocol: 'https',
+    pathname: '/storage/v1/object/public/**',
+};
 
 /** @type {import('next').NextConfig} */
 const nextConfig = {
@@ -11,9 +18,16 @@ const nextConfig = {
     images: {
         remotePatterns: [
             {
-                protocol: 'https',
+                ...storageImagePattern,
+                hostname: '**.supabase.co',
+            },
+            ...(supabaseHostname ? [{
+                ...storageImagePattern,
+                hostname: supabaseHostname,
+            }] : []),
+            {
+                ...storageImagePattern,
                 hostname: 'ldgdopucedrhvkhoqmmd.supabase.co',
-                pathname: '/storage/v1/object/public/**',
             },
         ],
     },
