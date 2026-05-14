@@ -31,24 +31,30 @@ export function calculateReadingTime(content: string): number {
     return Math.ceil(words / wordsPerMinute)
 }
 
-export function unpackProjectFormat<T extends { tags?: string[], format?: string }>(project: T): T {
+export function unpackProjectFormat<T extends { tags?: string[]; format?: string }>(project: T): T {
     if (!project) return project
     const formatTag = project.tags?.find(t => t.startsWith('__format:'))
-    if (formatTag) {
-        project.format = formatTag.replace('__format:', '')
-        project.tags = project.tags?.filter(t => !t.startsWith('__format:'))
+    if (!formatTag) {
+        return project
     }
-    return project
+
+    return {
+        ...project,
+        format: formatTag.replace('__format:', ''),
+        tags: project.tags?.filter(t => !t.startsWith('__format:')),
+    }
 }
 
-export function packProjectFormat<T extends { tags?: string[], format?: string }>(data: T): Omit<T, 'format'> {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    const payload = { ...data } as any
-    if (payload.format) {
-        payload.tags = payload.tags || []
-        payload.tags = payload.tags.filter((t: string) => !t.startsWith('__format:'))
-        payload.tags.push(`__format:${payload.format}`)
+export function packProjectFormat<T extends { tags?: string[]; format?: string }>(data: T): Omit<T, 'format'> {
+    const { format: projectFormat, ...rest } = data
+    const tags = (rest.tags ?? []).filter((tag) => !tag.startsWith('__format:'))
+
+    if (projectFormat) {
+        tags.push(`__format:${projectFormat}`)
     }
-    delete payload.format
-    return payload
+
+    return {
+        ...rest,
+        tags,
+    } as Omit<T, 'format'>
 }

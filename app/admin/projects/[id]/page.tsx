@@ -1,6 +1,7 @@
 import { notFound } from 'next/navigation'
 import { ProjectForm } from '@/components/admin/ProjectForm'
 import { createClient } from '@/lib/supabase/server'
+import { unpackProjectFormat } from '@/lib/utils'
 
 export default async function EditProjectPage({ params }: { params: { id: string } }) {
     const id = params.id
@@ -11,7 +12,7 @@ export default async function EditProjectPage({ params }: { params: { id: string
     return (
         <div>
             <h1 className="font-display text-4xl text-text mb-8">Edit Project</h1>
-            <ProjectForm project={project} />
+            <ProjectForm project={unpackProjectFormat(project)} />
         </div>
     )
 }

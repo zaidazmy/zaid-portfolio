@@ -3,6 +3,7 @@
 import { useState, useEffect } from 'react'
 import { Loader2, CheckCircle } from 'lucide-react'
 import { getSettings, updateSetting } from '@/lib/queries/admin/settings'
+import { revalidateSite } from '@/lib/queries/admin/revalidate'
 import type { SiteSettings } from '@/types'
 
 export default function AdminSettingsPage() {
@@ -10,12 +11,19 @@ export default function AdminSettingsPage() {
     const [loading, setLoading] = useState(true)
     const [saving, setSaving] = useState(false)
     const [saved, setSaved] = useState(false)
+    const [error, setError] = useState('')
 
     useEffect(() => {
         async function load() {
-            const data = await getSettings()
-            setSettings(data)
-            setLoading(false)
+            try {
+                setError('')
+                const data = await getSettings()
+                setSettings(data)
+            } catch (err) {
+                setError(err instanceof Error ? err.message : 'Could not load settings.')
+            } finally {
+                setLoading(false)
+            }
         }
         load()
     }, [])
@@ -24,14 +32,20 @@ export default function AdminSettingsPage() {
         e.preventDefault()
         if (!settings) return
         setSaving(true)
+        setSaved(false)
+        setError('')
         try {
             const entries = Object.entries(settings) as [string, string][]
             for (const [key, value] of entries) {
                 await updateSetting(key, value)
             }
+            await revalidateSite(['/', '/blog'])
             setSaved(true)
             setTimeout(() => setSaved(false), 2000)
-        } catch (err) { console.error(err) }
+        } catch (err) {
+            console.error(err)
+            setError(err instanceof Error ? err.message : 'Could not save settings.')
+        }
         finally { setSaving(false) }
     }
 
@@ -40,6 +54,12 @@ export default function AdminSettingsPage() {
     return (
         <div>
             <h1 className="font-display text-4xl text-text mb-8">Site Settings</h1>
+
+            {error && (
+                <div className="max-w-2xl border border-red-400/30 bg-red-400/10 px-4 py-3 font-body text-sm text-red-300 mb-6">
+                    {error}
+                </div>
+            )}
 
             <form onSubmit={handleSave} className="max-w-2xl space-y-6">
                 {([

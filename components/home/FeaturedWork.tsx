@@ -21,17 +21,11 @@ export async function FeaturedWork() {
                         ))}
                     </div>
                 ) : (
-                    <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-                        {[1, 2, 3].map((i) => (
-                            <div key={i} className="bg-surface border border-border p-0 overflow-hidden">
-                                <div className="skeleton w-full" style={{ aspectRatio: '16/9' }} />
-                                <div className="p-6 space-y-3">
-                                    <div className="skeleton h-4 w-1/3" />
-                                    <div className="skeleton h-6 w-2/3" />
-                                    <div className="skeleton h-4 w-1/2" />
-                                </div>
-                            </div>
-                        ))}
+                    <div className="bg-surface border border-border px-6 py-10 text-center">
+                        <p className="font-heading text-2xl text-text mb-2">Selected work is being curated.</p>
+                        <p className="font-body text-sm text-muted">
+                            New case studies will appear here once they are published from the admin dashboard.
+                        </p>
                     </div>
                 )}
 

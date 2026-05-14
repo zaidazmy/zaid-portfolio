@@ -15,20 +15,18 @@ const defaults: SiteSettings = {
 }
 
 export async function getSettings(): Promise<SiteSettings> {
-    try {
-        const supabase = createClient()
-        const { data } = await supabase.from('site_settings').select('key, value')
-        if (!data || data.length === 0) return defaults
-        const settings = { ...defaults }
-        data.forEach((row: { key: string; value: string }) => {
-            if (row.key in settings) {
-                (settings as Record<string, string>)[row.key] = row.value
-            }
-        })
-        return settings
-    } catch {
-        return defaults
-    }
+    const supabase = createClient()
+    const { data, error } = await supabase.from('site_settings').select('key, value')
+    if (error) throw error
+    if (!data || data.length === 0) return defaults
+
+    const settings = { ...defaults }
+    data.forEach((row: { key: string; value: string }) => {
+        if (row.key in settings) {
+            (settings as Record<string, string>)[row.key] = row.value
+        }
+    })
+    return settings
 }
 
 export async function updateSetting(key: string, value: string) {

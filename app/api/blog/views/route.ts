@@ -8,11 +8,17 @@ export async function POST(request: NextRequest) {
             return NextResponse.json({ error: 'Invalid slug' }, { status: 400 })
         }
 
-        const supabase = await createClient()
-        await supabase.rpc('increment_blog_views', { post_slug: slug })
+        try {
+            const supabase = await createClient()
+            const { error } = await supabase.rpc('increment_blog_views', { post_slug: slug })
+            if (error) throw error
+        } catch {
+            return NextResponse.json({ success: false, tracked: false }, { status: 202 })
+        }
 
-        return NextResponse.json({ success: true })
-    } catch {
+        return NextResponse.json({ success: true, tracked: true })
+    } catch (error) {
+        console.error('[BLOG_VIEWS] Failed to increment views:', error)
         return NextResponse.json({ error: 'Failed to increment views' }, { status: 500 })
     }
 }

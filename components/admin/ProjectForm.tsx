@@ -41,8 +41,9 @@ interface ProjectFormProps {
 export function ProjectForm({ project }: ProjectFormProps) {
     const router = useRouter()
     const [saving, setSaving] = useState(false)
+    const [error, setError] = useState('')
     const [coverUrl, setCoverUrl] = useState(project?.cover_url || '')
-    const images = project?.images || []
+    const [images, setImages] = useState<string[]>(project?.images || [])
     const [categories, setCategories] = useState<string[]>(project?.category || [])
     const [tags, setTags] = useState<string[]>(project?.tags || [])
     const [description, setDescription] = useState(project?.description || '')
@@ -66,6 +67,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
 
     const onSubmit = async (data: z.infer<typeof schema>) => {
         setSaving(true)
+        setError('')
         try {
             const payload = {
                 ...data,
@@ -84,6 +86,7 @@ export function ProjectForm({ project }: ProjectFormProps) {
             router.refresh()
         } catch (err) {
             console.error(err)
+            setError(err instanceof Error ? err.message : 'Could not save this project. Please try again.')
         } finally {
             setSaving(false)
         }
@@ -125,6 +128,33 @@ export function ProjectForm({ project }: ProjectFormProps) {
             <div>
                 <label className="font-label text-[11px] uppercase tracking-wider text-muted block mb-2">Cover Image</label>
                 <ImageUploader bucket="portfolio-images" onUpload={setCoverUrl} currentUrl={coverUrl} />
+            </div>
+
+            {/* Gallery */}
+            <div>
+                <label className="font-label text-[11px] uppercase tracking-wider text-muted block mb-2">Gallery Images</label>
+                {images.length > 0 && (
+                    <div className="grid grid-cols-2 md:grid-cols-3 gap-3 mb-4">
+                        {images.map((imageUrl) => (
+                            <div key={imageUrl} className="relative bg-surface border border-border p-2">
+                                {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <img src={imageUrl} alt="" className="w-full aspect-video object-cover mb-2" />
+                                <button
+                                    type="button"
+                                    onClick={() => setImages(images.filter((url) => url !== imageUrl))}
+                                    className="w-full border border-border py-1 font-label text-[10px] uppercase tracking-wider text-muted hover:text-red-400 hover:border-red-400/40 transition-colors"
+                                >
+                                    Remove
+                                </button>
+                            </div>
+                        ))}
+                    </div>
+                )}
+                <ImageUploader
+                    key={images.length}
+                    bucket="portfolio-images"
+                    onUpload={(url) => setImages((current) => [...current, url])}
+                />
             </div>
 
             {/* Categories */}
@@ -211,6 +241,11 @@ export function ProjectForm({ project }: ProjectFormProps) {
             </div>
 
             {/* Submit */}
+            {error && (
+                <div className="border border-red-400/30 bg-red-400/10 px-4 py-3 font-body text-sm text-red-300">
+                    {error}
+                </div>
+            )}
             <div className="flex gap-4">
                 <button
                     type="submit"

@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 
-import { Trash2, Plus } from 'lucide-react'
+import { Trash2, Plus, Loader2 } from 'lucide-react'
 import { getAllServicesAdmin, deleteService, toggleServicePublished } from '@/lib/queries/admin/services'
 import { ServiceForm } from '@/components/admin/ServiceForm'
 import type { Service } from '@/types'
@@ -12,24 +12,48 @@ export default function AdminServicesPage() {
     const [loading, setLoading] = useState(true)
     const [showForm, setShowForm] = useState(false)
     const [editing, setEditing] = useState<Service | undefined>()
+    const [error, setError] = useState('')
+    const [actionId, setActionId] = useState<string | null>(null)
 
     useEffect(() => { loadServices() }, [])
 
     async function loadServices() {
-        const data = await getAllServicesAdmin()
-        setServices(data)
-        setLoading(false)
+        try {
+            setError('')
+            const data = await getAllServicesAdmin()
+            setServices(data)
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not load services.')
+        } finally {
+            setLoading(false)
+        }
     }
 
     async function handleTogglePublished(id: string, published: boolean) {
-        await toggleServicePublished(id, !published)
-        setServices(services.map((s) => s.id === id ? { ...s, published: !published } : s))
+        setActionId(id)
+        setError('')
+        try {
+            await toggleServicePublished(id, !published)
+            await loadServices()
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not update this service.')
+        } finally {
+            setActionId(null)
+        }
     }
 
     async function handleDelete(id: string) {
         if (!confirm('Delete this service?')) return
-        await deleteService(id)
-        setServices(services.filter((s) => s.id !== id))
+        setActionId(id)
+        setError('')
+        try {
+            await deleteService(id)
+            await loadServices()
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not delete this service.')
+        } finally {
+            setActionId(null)
+        }
     }
 
     return (
@@ -44,6 +68,12 @@ export default function AdminServicesPage() {
             {showForm && (
                 <div className="bg-surface border border-border p-6 mb-8">
                     <ServiceForm service={editing} onClose={() => { setShowForm(false); loadServices() }} />
+                </div>
+            )}
+
+            {error && (
+                <div className="border border-red-400/30 bg-red-400/10 px-4 py-3 font-body text-sm text-red-300 mb-6">
+                    {error}
                 </div>
             )}
 
@@ -62,12 +92,19 @@ export default function AdminServicesPage() {
                             </div>
                             <button
                                 onClick={() => handleTogglePublished(service.id, service.published)}
+                                disabled={actionId === service.id}
                                 className={`px-3 py-1 font-label text-[10px] uppercase tracking-wider ${service.published ? 'bg-green-400/20 text-green-400' : 'bg-surface-2 text-muted'}`}
                             >
-                                {service.published ? 'Published' : 'Draft'}
+                                {actionId === service.id ? 'Saving' : service.published ? 'Published' : 'Draft'}
                             </button>
                             <button onClick={() => { setEditing(service); setShowForm(true) }} className="font-label text-[10px] text-muted hover:text-accent uppercase tracking-wider">Edit</button>
-                            <button onClick={() => handleDelete(service.id)} className="text-muted hover:text-red-400"><Trash2 className="w-4 h-4" /></button>
+                            <button
+                                onClick={() => handleDelete(service.id)}
+                                disabled={actionId === service.id}
+                                className="text-muted hover:text-red-400 disabled:opacity-50"
+                            >
+                                {actionId === service.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+                            </button>
                         </div>
                     ))}
                 </div>

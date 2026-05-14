@@ -6,7 +6,7 @@ export default function NotFound() {
             <h2 className="font-display text-6xl md:text-8xl text-accent mb-4">404</h2>
             <p className="font-heading text-xl md:text-2xl text-text mb-8">Page Not Found</p>
             <p className="text-muted mb-10 max-w-md font-body text-sm">
-                The project or page you are looking for doesn't exist or is currently unpublished.
+                The project or page you are looking for does not exist or is currently unpublished.
             </p>
             <Link
                 href="/"

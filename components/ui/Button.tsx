@@ -1,12 +1,13 @@
 'use client'
 
-import { forwardRef, type ButtonHTMLAttributes } from 'react'
+import { forwardRef, type AnchorHTMLAttributes, type ButtonHTMLAttributes } from 'react'
 import { motion } from 'framer-motion'
 import { cn } from '@/lib/utils'
 import { useMagneticButton } from '@/lib/hooks/useMagneticButton'
 import Link from 'next/link'
 
-interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> {
+type ButtonProps = ButtonHTMLAttributes<HTMLButtonElement> &
+    Pick<AnchorHTMLAttributes<HTMLAnchorElement>, 'target' | 'rel'> & {
     variant?: 'filled' | 'outlined'
     size?: 'sm' | 'md' | 'lg'
     asChild?: boolean
@@ -20,8 +21,9 @@ const sizeClasses = {
 }
 
 const Button = forwardRef<HTMLButtonElement, ButtonProps>(
-    ({ className, variant = 'filled', size = 'md', asChild, href, children, ...props }, forwardedRef) => {
+    ({ className, variant = 'filled', size = 'md', asChild, href, children, target, rel, ...props }, forwardedRef) => {
         const { ref: magneticRef, x, y, handleMouseMove, handleMouseLeave } = useMagneticButton()
+        const shouldRenderLink = Boolean(href || asChild)
 
         const baseClasses = cn(
             'relative inline-flex items-center justify-center gap-2 font-label uppercase tracking-wider transition-all duration-300 rounded-sm',
@@ -31,7 +33,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
             className
         )
 
-        if (asChild && href) {
+        if (shouldRenderLink && href) {
             return (
                 <motion.div
                     ref={magneticRef}
@@ -40,7 +42,7 @@ const Button = forwardRef<HTMLButtonElement, ButtonProps>(
                     onMouseLeave={handleMouseLeave}
                     className="inline-block"
                 >
-                    <Link href={href} className={baseClasses}>
+                    <Link href={href} className={baseClasses} target={target} rel={rel}>
                         {children}
                     </Link>
                 </motion.div>

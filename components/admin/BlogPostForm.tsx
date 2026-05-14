@@ -2,7 +2,7 @@
 
 import { useState } from 'react'
 import { useRouter } from 'next/navigation'
-import { useForm } from 'react-hook-form'
+import { useForm, useWatch } from 'react-hook-form'
 import { zodResolver } from '@hookform/resolvers/zod'
 import { z } from 'zod'
 import { Loader2, X } from 'lucide-react'
@@ -28,12 +28,13 @@ interface BlogPostFormProps {
 export function BlogPostForm({ post }: BlogPostFormProps) {
     const router = useRouter()
     const [saving, setSaving] = useState(false)
+    const [error, setError] = useState('')
     const [coverUrl, setCoverUrl] = useState(post?.cover_url || '')
     const [tags, setTags] = useState<string[]>(post?.tags || [])
     const [content, setContent] = useState(post?.content || '')
     const [tagInput, setTagInput] = useState('')
 
-    const { register, handleSubmit, setValue, watch, formState: { errors } } = useForm({
+    const { register, handleSubmit, setValue, control, formState: { errors } } = useForm({
         resolver: zodResolver(schema),
         defaultValues: {
             title: post?.title || '',
@@ -45,11 +46,12 @@ export function BlogPostForm({ post }: BlogPostFormProps) {
         },
     })
 
-    const excerpt = watch('excerpt') || ''
+    const excerpt = useWatch({ control, name: 'excerpt' }) || ''
     const readingTime = content ? calculateReadingTime(content) : 0
 
     const onSubmit = async (data: z.infer<typeof schema>) => {
         setSaving(true)
+        setError('')
         try {
             const payload: Partial<BlogPost> = {
                 ...data,
@@ -72,6 +74,7 @@ export function BlogPostForm({ post }: BlogPostFormProps) {
             router.refresh()
         } catch (err) {
             console.error(err)
+            setError(err instanceof Error ? err.message : 'Could not save this post. Please try again.')
         } finally {
             setSaving(false)
         }
@@ -173,6 +176,11 @@ export function BlogPostForm({ post }: BlogPostFormProps) {
             </div>
 
             {/* Submit */}
+            {error && (
+                <div className="border border-red-400/30 bg-red-400/10 px-4 py-3 font-body text-sm text-red-300">
+                    {error}
+                </div>
+            )}
             <div className="flex gap-4">
                 <button
                     type="submit"

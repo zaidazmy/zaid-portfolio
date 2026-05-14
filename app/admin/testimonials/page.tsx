@@ -11,19 +11,28 @@ export default function AdminTestimonialsPage() {
     const [showForm, setShowForm] = useState(false)
     const [editing, setEditing] = useState<Testimonial | null>(null)
     const [saving, setSaving] = useState(false)
+    const [error, setError] = useState('')
+    const [actionId, setActionId] = useState<string | null>(null)
     const [form, setForm] = useState({ name: '', role: '', company: '', quote: '' })
 
     useEffect(() => { loadData() }, [])
 
     async function loadData() {
-        const data = await getAllTestimonialsAdmin()
-        setTestimonials(data)
-        setLoading(false)
+        try {
+            setError('')
+            const data = await getAllTestimonialsAdmin()
+            setTestimonials(data)
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not load testimonials.')
+        } finally {
+            setLoading(false)
+        }
     }
 
     async function handleSave(e: React.FormEvent) {
         e.preventDefault()
         setSaving(true)
+        setError('')
         try {
             if (editing) {
                 await updateTestimonial(editing.id, form)
@@ -34,14 +43,25 @@ export default function AdminTestimonialsPage() {
             setEditing(null)
             setForm({ name: '', role: '', company: '', quote: '' })
             await loadData()
-        } catch (err) { console.error(err) }
+        } catch (err) {
+            console.error(err)
+            setError(err instanceof Error ? err.message : 'Could not save this testimonial.')
+        }
         finally { setSaving(false) }
     }
 
     async function handleDelete(id: string) {
         if (!confirm('Delete?')) return
-        await deleteTestimonial(id)
-        setTestimonials(testimonials.filter(t => t.id !== id))
+        setActionId(id)
+        setError('')
+        try {
+            await deleteTestimonial(id)
+            await loadData()
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not delete this testimonial.')
+        } finally {
+            setActionId(null)
+        }
     }
 
     return (
@@ -67,6 +87,12 @@ export default function AdminTestimonialsPage() {
                 </form>
             )}
 
+            {error && (
+                <div className="border border-red-400/30 bg-red-400/10 px-4 py-3 font-body text-sm text-red-300 mb-6">
+                    {error}
+                </div>
+            )}
+
             {loading ? <div className="skeleton h-32 w-full" /> : testimonials.length === 0 ? (
                 <p className="text-muted font-body text-sm py-12 text-center">No testimonials yet.</p>
             ) : (
@@ -81,7 +107,13 @@ export default function AdminTestimonialsPage() {
                                 </div>
                                 <div className="flex gap-2">
                                     <button onClick={() => { setEditing(t); setForm({ name: t.name, role: t.role || '', company: t.company || '', quote: t.quote }); setShowForm(true) }} className="font-label text-[10px] text-muted hover:text-accent uppercase tracking-wider">Edit</button>
-                                    <button onClick={() => handleDelete(t.id)} className="text-muted hover:text-red-400"><Trash2 className="w-4 h-4" /></button>
+                                    <button
+                                        onClick={() => handleDelete(t.id)}
+                                        disabled={actionId === t.id}
+                                        className="text-muted hover:text-red-400 disabled:opacity-50"
+                                    >
+                                        {actionId === t.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+                                    </button>
                                 </div>
                             </div>
                         </div>

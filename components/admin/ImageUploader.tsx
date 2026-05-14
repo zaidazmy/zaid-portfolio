@@ -17,15 +17,17 @@ interface ImageUploaderProps {
 export function ImageUploader({ bucket, onUpload, currentUrl, className }: ImageUploaderProps) {
     const [uploading, setUploading] = useState(false)
     const [preview, setPreview] = useState<string | null>(currentUrl || null)
+    const [error, setError] = useState('')
 
     const onDrop = useCallback(async (acceptedFiles: File[]) => {
         const file = acceptedFiles[0]
         if (!file) return
 
         setUploading(true)
+        setError('')
         try {
             const supabase = createClient()
-            const ext = file.name.split('.').pop()
+            const ext = file.name.split('.').pop()?.toLowerCase() || 'jpg'
             const fileName = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}.${ext}`
 
             const { error: uploadError } = await supabase.storage
@@ -39,6 +41,7 @@ export function ImageUploader({ bucket, onUpload, currentUrl, className }: Image
             onUpload(data.publicUrl)
         } catch (err) {
             console.error('Upload failed:', err)
+            setError(err instanceof Error ? err.message : 'Upload failed. Please try again.')
         } finally {
             setUploading(false)
         }
@@ -62,6 +65,7 @@ export function ImageUploader({ bucket, onUpload, currentUrl, className }: Image
                     <Image src={preview} alt="Preview" fill className="object-cover" sizes="400px" />
                 </div>
                 <button
+                    type="button"
                     onClick={handleRemove}
                     className="absolute top-2 right-2 bg-black/80 text-white p-1 rounded-sm opacity-0 group-hover:opacity-100 transition-opacity"
                 >
@@ -90,6 +94,11 @@ export function ImageUploader({ bucket, onUpload, currentUrl, className }: Image
                         Drop an image here or click to browse
                     </p>
                 </>
+            )}
+            {error && (
+                <p className="font-body text-xs text-red-400 mt-3">
+                    {error}
+                </p>
             )}
         </div>
     )

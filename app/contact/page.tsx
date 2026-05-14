@@ -21,6 +21,7 @@ export default function ContactPage() {
     const {
         register,
         handleSubmit,
+        reset,
         formState: { errors },
     } = useForm<ContactFormData>({
         resolver: zodResolver(schema),
@@ -34,7 +35,9 @@ export default function ContactPage() {
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data),
             })
-            if (!res.ok) throw new Error()
+            const result = await res.json().catch(() => ({}))
+            if (!res.ok) throw new Error(result.error || 'Message failed.')
+            reset()
             setStatus('success')
         } catch {
             setStatus('error')

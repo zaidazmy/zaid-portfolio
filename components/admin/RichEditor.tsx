@@ -13,6 +13,32 @@ import {
 } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
+function ToolButton({
+    onClick,
+    active,
+    children,
+    title,
+}: {
+    onClick: () => void
+    active?: boolean
+    children: React.ReactNode
+    title: string
+}) {
+    return (
+        <button
+            type="button"
+            onClick={onClick}
+            title={title}
+            className={cn(
+                'p-2 rounded-sm transition-colors',
+                active ? 'bg-accent text-black' : 'text-muted hover:bg-surface-2 hover:text-text'
+            )}
+        >
+            {children}
+        </button>
+    )
+}
+
 interface RichEditorProps {
     initialContent?: string
     onChange: (html: string) => void
@@ -72,30 +98,6 @@ export function RichEditor({
             editor.chain().focus().setYoutubeVideo({ src: url }).run()
         }
     }
-
-    const ToolButton = ({
-        onClick,
-        active,
-        children,
-        title,
-    }: {
-        onClick: () => void
-        active?: boolean
-        children: React.ReactNode
-        title: string
-    }) => (
-        <button
-            type="button"
-            onClick={onClick}
-            title={title}
-            className={cn(
-                'p-2 rounded-sm transition-colors',
-                active ? 'bg-accent text-black' : 'text-muted hover:bg-surface-2 hover:text-text'
-            )}
-        >
-            {children}
-        </button>
-    )
 
     return (
         <div className="border border-border bg-surface">

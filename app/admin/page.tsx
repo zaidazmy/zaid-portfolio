@@ -17,30 +17,41 @@ interface DashboardStats {
 export default function AdminDashboard() {
     const [stats, setStats] = useState<DashboardStats | null>(null)
     const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
 
     useEffect(() => {
         async function loadStats() {
-            const supabase = createClient()
+            try {
+                setError('')
+                const supabase = createClient()
 
-            const [projects, posts, msgs] = await Promise.all([
-                supabase.from('projects').select('id, published'),
-                supabase.from('blog_posts').select('id, published'),
-                supabase.from('contact_submissions').select('id, read'),
-            ])
+                const [projects, posts, msgs] = await Promise.all([
+                    supabase.from('projects').select('id, published'),
+                    supabase.from('blog_posts').select('id, published'),
+                    supabase.from('contact_submissions').select('id, read'),
+                ])
 
-            const projectList = projects.data || []
-            const postList = posts.data || []
-            const msgList = msgs.data || []
+                if (projects.error) throw projects.error
+                if (posts.error) throw posts.error
+                if (msgs.error) throw msgs.error
 
-            setStats({
-                totalProjects: projectList.length,
-                publishedProjects: projectList.filter(p => p.published).length,
-                draftProjects: projectList.filter(p => !p.published).length,
-                totalPosts: postList.length,
-                publishedPosts: postList.filter(p => p.published).length,
-                messages: msgList.filter(m => !m.read).length,
-            })
-            setLoading(false)
+                const projectList = projects.data || []
+                const postList = posts.data || []
+                const msgList = msgs.data || []
+
+                setStats({
+                    totalProjects: projectList.length,
+                    publishedProjects: projectList.filter(p => p.published).length,
+                    draftProjects: projectList.filter(p => !p.published).length,
+                    totalPosts: postList.length,
+                    publishedPosts: postList.filter(p => p.published).length,
+                    messages: msgList.filter(m => !m.read).length,
+                })
+            } catch (err) {
+                setError(err instanceof Error ? err.message : 'Could not load dashboard stats.')
+            } finally {
+                setLoading(false)
+            }
         }
         loadStats()
     }, [])
@@ -57,6 +68,12 @@ export default function AdminDashboard() {
     return (
         <div>
             <h1 className="font-display text-4xl text-text mb-8">Dashboard</h1>
+
+            {error && (
+                <div className="border border-red-400/30 bg-red-400/10 px-4 py-3 font-body text-sm text-red-300 mb-6">
+                    {error}
+                </div>
+            )}
 
             {loading ? (
                 <div className="flex items-center justify-center py-12">

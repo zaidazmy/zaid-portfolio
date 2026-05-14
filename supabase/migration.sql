@@ -96,6 +96,13 @@ CREATE TABLE IF NOT EXISTS contact_submissions (
   created_at TIMESTAMPTZ DEFAULT now()
 );
 
+-- Newsletter subscribers table
+CREATE TABLE IF NOT EXISTS newsletter_subscribers (
+  id UUID DEFAULT gen_random_uuid() PRIMARY KEY,
+  email TEXT UNIQUE NOT NULL,
+  created_at TIMESTAMPTZ DEFAULT now()
+);
+
 -- Enable RLS on all tables
 ALTER TABLE projects ENABLE ROW LEVEL SECURITY;
 ALTER TABLE blog_posts ENABLE ROW LEVEL SECURITY;
@@ -104,6 +111,7 @@ ALTER TABLE services ENABLE ROW LEVEL SECURITY;
 ALTER TABLE testimonials ENABLE ROW LEVEL SECURITY;
 ALTER TABLE site_settings ENABLE ROW LEVEL SECURITY;
 ALTER TABLE contact_submissions ENABLE ROW LEVEL SECURITY;
+ALTER TABLE newsletter_subscribers ENABLE ROW LEVEL SECURITY;
 
 -- Public read policies (for published content)
 CREATE POLICY "Public can read published projects" ON projects FOR SELECT USING (published = true);
@@ -115,9 +123,23 @@ CREATE POLICY "Public can read settings" ON site_settings FOR SELECT USING (true
 
 -- Public insert policy for contact
 CREATE POLICY "Anyone can submit contact" ON contact_submissions FOR INSERT WITH CHECK (true);
+CREATE POLICY "Anyone can subscribe to newsletter" ON newsletter_subscribers FOR INSERT WITH CHECK (true);
 
 -- Blog post view increment (public update for views only)
 CREATE POLICY "Public can increment views" ON blog_posts FOR UPDATE USING (true) WITH CHECK (true);
+
+-- Atomic blog view counter used by app/api/blog/views
+CREATE OR REPLACE FUNCTION increment_blog_views(post_slug TEXT)
+RETURNS VOID AS $$
+BEGIN
+  UPDATE blog_posts
+  SET views = COALESCE(views, 0) + 1
+  WHERE slug = post_slug
+    AND published = true;
+END;
+$$ LANGUAGE plpgsql SECURITY DEFINER SET search_path = public;
+
+GRANT EXECUTE ON FUNCTION increment_blog_views(TEXT) TO anon, authenticated;
 
 -- Authenticated user (admin) full access policies
 CREATE POLICY "Admin full access projects" ON projects FOR ALL USING (auth.role() = 'authenticated');
@@ -127,6 +149,7 @@ CREATE POLICY "Admin full access services" ON services FOR ALL USING (auth.role(
 CREATE POLICY "Admin full access testimonials" ON testimonials FOR ALL USING (auth.role() = 'authenticated');
 CREATE POLICY "Admin full access settings" ON site_settings FOR ALL USING (auth.role() = 'authenticated');
 CREATE POLICY "Admin full access messages" ON contact_submissions FOR ALL USING (auth.role() = 'authenticated');
+CREATE POLICY "Admin full access newsletter subscribers" ON newsletter_subscribers FOR ALL USING (auth.role() = 'authenticated');
 
 -- Insert default site settings
 INSERT INTO site_settings (key, value) VALUES

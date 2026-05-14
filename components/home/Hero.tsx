@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
 import { Button } from '@/components/ui/Button'
@@ -9,52 +9,10 @@ export function Hero() {
     const canvasRef = useRef<HTMLCanvasElement>(null)
     const mouseRef = useRef({ x: -1000, y: -1000 })
 
-    // Cursor-reactive dot grid background
-    const animate = useCallback(() => {
-        const canvas = canvasRef.current
-        if (!canvas) return
-        const ctx = canvas.getContext('2d')
-        if (!ctx) return
-
-        const dpr = window.devicePixelRatio || 1
-        const w = canvas.width / dpr
-        const h = canvas.height / dpr
-
-        ctx.clearRect(0, 0, canvas.width, canvas.height)
-
-        const spacing = 40
-        const cols = Math.ceil(w / spacing)
-        const rows = Math.ceil(h / spacing)
-        const mx = mouseRef.current.x
-        const my = mouseRef.current.y
-        const radius = 180
-
-        for (let row = 0; row < rows; row++) {
-            for (let col = 0; col < cols; col++) {
-                const x = col * spacing + spacing / 2
-                const y = row * spacing + spacing / 2
-                const dx = x - mx
-                const dy = y - my
-                const dist = Math.sqrt(dx * dx + dy * dy)
-                const influence = Math.max(0, 1 - dist / radius)
-
-                const baseSize = 1
-                const size = baseSize + influence * 2.5
-                const alpha = 0.08 + influence * 0.35
-
-                ctx.beginPath()
-                ctx.arc(x * dpr, y * dpr, size * dpr, 0, Math.PI * 2)
-                ctx.fillStyle = `rgba(232, 184, 75, ${alpha})`
-                ctx.fill()
-            }
-        }
-
-        requestAnimationFrame(animate)
-    }, [])
-
     useEffect(() => {
         const canvas = canvasRef.current
         if (!canvas) return
+        let animationFrame = 0
 
         const resize = () => {
             const dpr = window.devicePixelRatio || 1
@@ -68,17 +26,57 @@ export function Hero() {
             mouseRef.current = { x: e.clientX, y: e.clientY }
         }
 
+        const animate = () => {
+            const ctx = canvas.getContext('2d')
+            if (!ctx) return
+
+            const dpr = window.devicePixelRatio || 1
+            const w = canvas.width / dpr
+            const h = canvas.height / dpr
+
+            ctx.clearRect(0, 0, canvas.width, canvas.height)
+
+            const spacing = 40
+            const cols = Math.ceil(w / spacing)
+            const rows = Math.ceil(h / spacing)
+            const mx = mouseRef.current.x
+            const my = mouseRef.current.y
+            const radius = 180
+
+            for (let row = 0; row < rows; row++) {
+                for (let col = 0; col < cols; col++) {
+                    const x = col * spacing + spacing / 2
+                    const y = row * spacing + spacing / 2
+                    const dx = x - mx
+                    const dy = y - my
+                    const dist = Math.sqrt(dx * dx + dy * dy)
+                    const influence = Math.max(0, 1 - dist / radius)
+
+                    const baseSize = 1
+                    const size = baseSize + influence * 2.5
+                    const alpha = 0.08 + influence * 0.35
+
+                    ctx.beginPath()
+                    ctx.arc(x * dpr, y * dpr, size * dpr, 0, Math.PI * 2)
+                    ctx.fillStyle = `rgba(232, 184, 75, ${alpha})`
+                    ctx.fill()
+                }
+            }
+
+            animationFrame = requestAnimationFrame(animate)
+        }
+
         resize()
         window.addEventListener('resize', resize)
         window.addEventListener('mousemove', handleMouse)
-        const raf = requestAnimationFrame(animate)
+        animationFrame = requestAnimationFrame(animate)
 
         return () => {
             window.removeEventListener('resize', resize)
             window.removeEventListener('mousemove', handleMouse)
-            cancelAnimationFrame(raf)
+            cancelAnimationFrame(animationFrame)
         }
-    }, [animate])
+    }, [])
 
     return (
         <section className="relative min-h-screen flex items-center justify-center overflow-hidden">

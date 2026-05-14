@@ -27,7 +27,8 @@ export function Navbar() {
     }, [])
 
     useEffect(() => {
-        setMobileOpen(false)
+        const closeTimer = window.setTimeout(() => setMobileOpen(false), 0)
+        return () => window.clearTimeout(closeTimer)
     }, [pathname])
 
     return (

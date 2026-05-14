@@ -14,6 +14,7 @@ interface ServiceFormProps {
 export function ServiceForm({ service, onClose }: ServiceFormProps) {
     const router = useRouter()
     const [saving, setSaving] = useState(false)
+    const [error, setError] = useState('')
     const [title, setTitle] = useState(service?.title || '')
     const [description, setDescription] = useState(service?.description || '')
     const [deliverables, setDeliverables] = useState<string[]>(service?.deliverables || [])
@@ -25,6 +26,7 @@ export function ServiceForm({ service, onClose }: ServiceFormProps) {
     const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault()
         setSaving(true)
+        setError('')
         try {
             const payload = { title, description, deliverables, price_label: priceLabel, icon, published }
             if (service) {
@@ -36,6 +38,7 @@ export function ServiceForm({ service, onClose }: ServiceFormProps) {
             onClose?.()
         } catch (err) {
             console.error(err)
+            setError(err instanceof Error ? err.message : 'Could not save this service. Please try again.')
         } finally {
             setSaving(false)
         }
@@ -78,6 +81,11 @@ export function ServiceForm({ service, onClose }: ServiceFormProps) {
                 <input type="checkbox" checked={published} onChange={(e) => setPublished(e.target.checked)} className="accent-accent" />
                 <span className="font-body text-sm text-text">Published</span>
             </label>
+            {error && (
+                <div className="border border-red-400/30 bg-red-400/10 px-3 py-2 font-body text-sm text-red-300">
+                    {error}
+                </div>
+            )}
             <button type="submit" disabled={saving} className="bg-accent text-black px-6 py-2 font-label uppercase tracking-wider text-sm hover:bg-accent/90 disabled:opacity-50 flex items-center gap-2">
                 {saving && <Loader2 className="w-4 h-4 animate-spin" />}
                 {service ? 'Update' : 'Create'}

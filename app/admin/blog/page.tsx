@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
-import { Plus, Edit, Trash2 } from 'lucide-react'
+import { Plus, Edit, Trash2, Loader2 } from 'lucide-react'
 import { getAllPostsAdmin, deletePost, togglePostPublished } from '@/lib/queries/admin/blog_posts'
 import { formatDateShort } from '@/lib/utils'
 import type { BlogPost } from '@/types'
@@ -10,24 +10,48 @@ import type { BlogPost } from '@/types'
 export default function AdminBlogPage() {
     const [posts, setPosts] = useState<BlogPost[]>([])
     const [loading, setLoading] = useState(true)
+    const [error, setError] = useState('')
+    const [actionId, setActionId] = useState<string | null>(null)
 
     useEffect(() => { loadPosts() }, [])
 
     async function loadPosts() {
-        const data = await getAllPostsAdmin()
-        setPosts(data)
-        setLoading(false)
+        try {
+            setError('')
+            const data = await getAllPostsAdmin()
+            setPosts(data)
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not load posts.')
+        } finally {
+            setLoading(false)
+        }
     }
 
     async function handleDelete(id: string) {
         if (!confirm('Delete this post?')) return
-        await deletePost(id)
-        setPosts(posts.filter((p) => p.id !== id))
+        setActionId(id)
+        setError('')
+        try {
+            await deletePost(id)
+            await loadPosts()
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not delete this post.')
+        } finally {
+            setActionId(null)
+        }
     }
 
     async function handleToggle(id: string, published: boolean) {
-        await togglePostPublished(id, !published)
-        setPosts(posts.map((p) => p.id === id ? { ...p, published: !published } : p))
+        setActionId(id)
+        setError('')
+        try {
+            await togglePostPublished(id, !published)
+            await loadPosts()
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not update this post.')
+        } finally {
+            setActionId(null)
+        }
     }
 
     return (
@@ -38,6 +62,12 @@ export default function AdminBlogPage() {
                     <Plus className="w-4 h-4" /> New Post
                 </Link>
             </div>
+
+            {error && (
+                <div className="border border-red-400/30 bg-red-400/10 px-4 py-3 font-body text-sm text-red-300 mb-6">
+                    {error}
+                </div>
+            )}
 
             {loading ? (
                 <div className="space-y-3">{[1, 2, 3].map(i => <div key={i} className="skeleton h-16 w-full" />)}</div>
@@ -58,12 +88,19 @@ export default function AdminBlogPage() {
                             </div>
                             <button
                                 onClick={() => handleToggle(post.id, post.published)}
+                                disabled={actionId === post.id}
                                 className={`px-3 py-1 font-label text-[10px] uppercase tracking-wider ${post.published ? 'bg-green-400/20 text-green-400' : 'bg-surface-2 text-muted'}`}
                             >
-                                {post.published ? 'Published' : 'Draft'}
+                                {actionId === post.id ? 'Saving' : post.published ? 'Published' : 'Draft'}
                             </button>
                             <Link href={`/admin/blog/${post.id}`} className="text-muted hover:text-accent"><Edit className="w-4 h-4" /></Link>
-                            <button onClick={() => handleDelete(post.id)} className="text-muted hover:text-red-400"><Trash2 className="w-4 h-4" /></button>
+                            <button
+                                onClick={() => handleDelete(post.id)}
+                                disabled={actionId === post.id}
+                                className="text-muted hover:text-red-400 disabled:opacity-50"
+                            >
+                                {actionId === post.id ? <Loader2 className="w-4 h-4 animate-spin" /> : <Trash2 className="w-4 h-4" />}
+                            </button>
                         </div>
                     ))}
                 </div>

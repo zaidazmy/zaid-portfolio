@@ -2,6 +2,7 @@
 
 import { createClient } from '@/lib/supabase/client'
 import type { BlogPost } from '@/types'
+import { revalidateSite } from './revalidate'
 
 export async function getAllPostsAdmin(): Promise<BlogPost[]> {
     const supabase = createClient()
@@ -9,7 +10,7 @@ export async function getAllPostsAdmin(): Promise<BlogPost[]> {
         .from('blog_posts')
         .select('*')
         .order('created_at', { ascending: false })
-    if (error) { console.error(error); return [] }
+    if (error) throw error
     return data || []
 }
 
@@ -17,6 +18,7 @@ export async function deletePost(id: string) {
     const supabase = createClient()
     const { error } = await supabase.from('blog_posts').delete().eq('id', id)
     if (error) throw error
+    await revalidateSite(['/', '/blog'])
 }
 
 export async function togglePostPublished(id: string, published: boolean) {
@@ -25,16 +27,19 @@ export async function togglePostPublished(id: string, published: boolean) {
     if (published) updates.published_at = new Date().toISOString()
     const { error } = await supabase.from('blog_posts').update(updates).eq('id', id)
     if (error) throw error
+    await revalidateSite(['/', '/blog'])
 }
 
 export async function createPost(post: Partial<BlogPost>) {
     const supabase = createClient()
     const { error } = await supabase.from('blog_posts').insert(post)
     if (error) throw error
+    await revalidateSite(['/', '/blog', post.slug ? `/blog/${post.slug}` : '/blog'])
 }
 
 export async function updatePost(id: string, post: Partial<BlogPost>) {
     const supabase = createClient()
     const { error } = await supabase.from('blog_posts').update(post).eq('id', id)
     if (error) throw error
+    await revalidateSite(['/', '/blog', post.slug ? `/blog/${post.slug}` : '/blog'])
 }

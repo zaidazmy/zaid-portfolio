@@ -1,5 +1,6 @@
 import Link from 'next/link'
 import { Linkedin, Mail, Phone } from 'lucide-react'
+import { NewsletterSignup } from './NewsletterSignup'
 
 const workLinks = [
     { href: '/portfolio', label: 'Portfolio' },
@@ -95,16 +96,7 @@ export function Footer() {
                         <p className="font-body text-sm text-muted mb-4">
                             Get new posts in your inbox
                         </p>
-                        <div className="flex gap-2">
-                            <input
-                                type="email"
-                                placeholder="your@email.com"
-                                className="flex-1 bg-surface border border-border px-3 py-2 text-sm font-body text-text placeholder:text-muted focus:outline-none focus:border-accent transition-colors"
-                            />
-                            <button className="bg-accent text-black px-4 py-2 font-label text-xs uppercase tracking-wider hover:bg-accent/90 transition-colors">
-                                Subscribe
-                            </button>
-                        </div>
+                        <NewsletterSignup />
                     </div>
                 </div>
 

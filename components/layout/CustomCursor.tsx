@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, useCallback } from 'react'
+import { useEffect, useRef } from 'react'
 
 export function CustomCursor() {
     const cursorRef = useRef<HTMLDivElement>(null)
@@ -17,47 +17,47 @@ export function CustomCursor() {
     const lerp = (start: number, end: number, factor: number) =>
         start + (end - start) * factor
 
-    const animate = useCallback(() => {
-        posRef.current.x = lerp(posRef.current.x, targetRef.current.x, 0.12)
-        posRef.current.y = lerp(posRef.current.y, targetRef.current.y, 0.12)
-
-        if (cursorRef.current) {
-            cursorRef.current.style.transform = `translate(${posRef.current.x}px, ${posRef.current.y}px)`
-        }
-
-        for (let i = trailPositions.current.length - 1; i > 0; i--) {
-            trailPositions.current[i].x = lerp(
-                trailPositions.current[i].x,
-                trailPositions.current[i - 1].x,
-                0.15
-            )
-            trailPositions.current[i].y = lerp(
-                trailPositions.current[i].y,
-                trailPositions.current[i - 1].y,
-                0.15
-            )
-        }
-        trailPositions.current[0].x = lerp(
-            trailPositions.current[0].x,
-            posRef.current.x,
-            0.2
-        )
-        trailPositions.current[0].y = lerp(
-            trailPositions.current[0].y,
-            posRef.current.y,
-            0.2
-        )
-
-        trailRefs.current.forEach((trail, i) => {
-            if (trail) {
-                trail.style.transform = `translate(${trailPositions.current[i].x}px, ${trailPositions.current[i].y}px)`
-            }
-        })
-
-        rafRef.current = requestAnimationFrame(animate)
-    }, [])
-
     useEffect(() => {
+        const animate = () => {
+            posRef.current.x = lerp(posRef.current.x, targetRef.current.x, 0.12)
+            posRef.current.y = lerp(posRef.current.y, targetRef.current.y, 0.12)
+
+            if (cursorRef.current) {
+                cursorRef.current.style.transform = `translate(${posRef.current.x}px, ${posRef.current.y}px)`
+            }
+
+            for (let i = trailPositions.current.length - 1; i > 0; i--) {
+                trailPositions.current[i].x = lerp(
+                    trailPositions.current[i].x,
+                    trailPositions.current[i - 1].x,
+                    0.15
+                )
+                trailPositions.current[i].y = lerp(
+                    trailPositions.current[i].y,
+                    trailPositions.current[i - 1].y,
+                    0.15
+                )
+            }
+            trailPositions.current[0].x = lerp(
+                trailPositions.current[0].x,
+                posRef.current.x,
+                0.2
+            )
+            trailPositions.current[0].y = lerp(
+                trailPositions.current[0].y,
+                posRef.current.y,
+                0.2
+            )
+
+            trailRefs.current.forEach((trail, i) => {
+                if (trail) {
+                    trail.style.transform = `translate(${trailPositions.current[i].x}px, ${trailPositions.current[i].y}px)`
+                }
+            })
+
+            rafRef.current = requestAnimationFrame(animate)
+        }
+
         const handleMouseMove = (e: MouseEvent) => {
             targetRef.current.x = e.clientX
             targetRef.current.y = e.clientY
@@ -111,7 +111,7 @@ export function CustomCursor() {
             document.removeEventListener('mouseover', handleMouseOver)
             cancelAnimationFrame(rafRef.current)
         }
-    }, [animate])
+    }, [])
 
     if (typeof window !== 'undefined' && 'ontouchstart' in window) {
         return null

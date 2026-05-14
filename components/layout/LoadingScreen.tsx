@@ -12,16 +12,19 @@ export function LoadingScreen() {
         if (typeof window !== 'undefined') {
             const seen = sessionStorage.getItem('za-loaded')
             if (seen) {
-                setDone(true)
-                return
+                const doneTimer = window.setTimeout(() => setDone(true), 0)
+                return () => window.clearTimeout(doneTimer)
             }
-            setShow(true)
+            const showTimer = window.setTimeout(() => setShow(true), 0)
             const timer = setTimeout(() => {
                 setShow(false)
                 sessionStorage.setItem('za-loaded', '1')
                 setTimeout(() => setDone(true), 600)
             }, 1200)
-            return () => clearTimeout(timer)
+            return () => {
+                window.clearTimeout(showTimer)
+                clearTimeout(timer)
+            }
         }
     }, [])
 

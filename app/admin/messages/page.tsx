@@ -20,25 +20,32 @@ export default function AdminMessagesPage() {
     const [messages, setMessages] = useState<Message[]>([])
     const [loading, setLoading] = useState(true)
     const [expanded, setExpanded] = useState<string | null>(null)
-
-    useEffect(() => { loadMessages() }, [])
+    const [error, setError] = useState('')
 
     async function loadMessages() {
         try {
+            setError('')
             const supabase = createClient()
-            const { data } = await supabase
+            const { data, error: loadError } = await supabase
                 .from('contact_submissions')
                 .select('*')
                 .order('created_at', { ascending: false })
+            if (loadError) throw loadError
             setMessages(data || [])
-        } catch { /* empty */ }
+        } catch (err) {
+            setError(err instanceof Error ? err.message : 'Could not load messages.')
+        }
         setLoading(false)
     }
 
     async function markAsRead(id: string) {
         const supabase = createClient()
-        await supabase.from('contact_submissions').update({ read: true }).eq('id', id)
-        setMessages(messages.map(m => m.id === id ? { ...m, read: true } : m))
+        const { error: updateError } = await supabase.from('contact_submissions').update({ read: true }).eq('id', id)
+        if (updateError) {
+            setError(updateError.message)
+            return
+        }
+        setMessages((current) => current.map(m => m.id === id ? { ...m, read: true } : m))
     }
 
     function handleRowClick(msg: Message) {
@@ -46,9 +53,20 @@ export default function AdminMessagesPage() {
         if (!msg.read) markAsRead(msg.id)
     }
 
+    useEffect(() => {
+        const loadTimer = window.setTimeout(() => loadMessages(), 0)
+        return () => window.clearTimeout(loadTimer)
+    }, [])
+
     return (
         <div>
             <h1 className="font-display text-4xl text-text mb-8">Messages</h1>
+
+            {error && (
+                <div className="border border-red-400/30 bg-red-400/10 px-4 py-3 font-body text-sm text-red-300 mb-6">
+                    {error}
+                </div>
+            )}
 
             {loading ? (
                 <div className="space-y-3">{[1, 2, 3].map(i => <div key={i} className="skeleton h-16 w-full" />)}</div>
