@@ -7,6 +7,8 @@ import { AboutTeaser } from '@/components/home/AboutTeaser'
 import { Testimonials } from '@/components/home/Testimonials'
 import { CtaSection } from '@/components/home/CtaSection'
 
+export const revalidate = 60
+
 export default function HomePage() {
   return (
     <>

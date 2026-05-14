@@ -25,6 +25,10 @@ npm-debug.log*
 yarn-debug.log*
 yarn-error.log*
 dev-server*.log
+next-start-smoke*.log
+
+# local source files imported into Supabase Storage
+/assets/
 
 # local env files
 .env*.local

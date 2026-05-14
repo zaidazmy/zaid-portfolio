@@ -4,6 +4,8 @@ import { SectionLabel } from '@/components/ui/SectionLabel'
 import { Button } from '@/components/ui/Button'
 import { getServices, getDefaultServices } from '@/lib/queries/services'
 
+export const revalidate = 60
+
 export const metadata: Metadata = {
     title: 'Services',
     description: 'Brand identity design, digital marketing strategy, UI/UX design, creative direction, and more from Zaid Azmy.',

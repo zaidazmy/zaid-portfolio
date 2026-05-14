@@ -2,6 +2,8 @@ import type { Metadata } from 'next'
 import { getAllProjects } from '@/lib/queries/projects'
 import { ProjectGrid } from '@/components/portfolio/ProjectGrid'
 
+export const revalidate = 60
+
 export const metadata: Metadata = {
     title: 'Portfolio',
     description: 'Explore the portfolio of Zaid Azmy — brand identities, UI/UX designs, campaigns, and creative direction.',

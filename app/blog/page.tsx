@@ -4,6 +4,8 @@ import { getCategories } from '@/lib/queries/blog_categories'
 import { getSettings } from '@/lib/queries/settings'
 import { PostGrid } from '@/components/blog/PostGrid'
 
+export const revalidate = 60
+
 export const metadata: Metadata = {
     title: 'Blog',
     description: 'Ideas on branding, design, marketing, and the creative process by Zaid Azmy.',
