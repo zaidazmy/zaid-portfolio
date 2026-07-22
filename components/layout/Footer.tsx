@@ -5,6 +5,7 @@ import { profile, hira } from '@/lib/content/site'
 
 const workLinks = [
     { href: '/case-studies', label: 'Case Studies' },
+    { href: '/portfolio', label: 'Design Portfolio' },
     { href: '/services', label: 'Services' },
     { href: '/blog', label: 'Journal' },
 ]

@@ -2,7 +2,9 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from 'next/link'
 import { ArrowUpRight, ArrowLeft, ArrowRight, Check } from 'lucide-react'
+import Image from 'next/image'
 import { CaseVisual } from '@/components/case/CaseVisual'
+import { CaseGallery } from '@/components/case/CaseGallery'
 import { Reveal } from '@/components/ui/Reveal'
 import { caseStudies, getCaseStudy } from '@/lib/content/case-studies'
 
@@ -90,9 +92,22 @@ export default async function CaseStudyPage({
 
             {/* Hero visual */}
             <div className="mx-auto mt-12 max-w-content px-6">
-                <div className="h-[340px] w-full overflow-hidden rounded-2xl border border-border bg-surface p-6 md:h-[460px] md:p-10">
-                    <CaseVisual visual={study.visual} accent={study.accent} title={study.title} className="h-full" />
-                </div>
+                {study.cover ? (
+                    <div className="relative h-[360px] w-full overflow-hidden rounded-2xl border border-border bg-surface-2 md:h-[520px]">
+                        <Image
+                            src={study.cover}
+                            alt={`${study.title} — cover`}
+                            fill
+                            priority
+                            sizes="(max-width: 768px) 100vw, 1200px"
+                            className={study.coverPortrait ? 'object-cover object-top' : 'object-cover object-center'}
+                        />
+                    </div>
+                ) : (
+                    <div className="h-[340px] w-full overflow-hidden rounded-2xl border border-border bg-surface p-6 md:h-[460px] md:p-10">
+                        <CaseVisual visual={study.visual} accent={study.accent} title={study.title} className="h-full" />
+                    </div>
+                )}
             </div>
 
             {/* Meta bar */}
@@ -193,6 +208,20 @@ export default async function CaseStudyPage({
                     </aside>
                 </div>
             </div>
+
+            {/* Gallery */}
+            {study.gallery && study.gallery.length > 0 && (
+                <div className="mx-auto mt-20 max-w-content px-6">
+                    <Reveal>
+                        <span className="section-label mb-6">
+                            {study.coverPortrait ? 'Real screenshots' : 'From the work'}
+                        </span>
+                    </Reveal>
+                    <Reveal delay={0.05}>
+                        <CaseGallery images={study.gallery} portrait={study.coverPortrait} title={study.title} />
+                    </Reveal>
+                </div>
+            )}
 
             {/* Prev / Next */}
             <div className="mx-auto mt-24 max-w-content border-t border-border px-6 py-12">

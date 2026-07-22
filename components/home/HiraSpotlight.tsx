@@ -1,7 +1,7 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from '@/components/ui/Reveal'
-import { CaseVisual } from '@/components/case/CaseVisual'
 import { hira } from '@/lib/content/site'
 
 export function HiraSpotlight() {
@@ -64,10 +64,15 @@ export function HiraSpotlight() {
                         </Reveal>
                     </div>
 
-                    {/* Visual */}
+                    {/* Visual — real app screenshots */}
                     <Reveal delay={0.1} className="order-first lg:order-last">
-                        <div className="relative aspect-[4/3] w-full">
-                            <CaseVisual visual="app" accent="#3DD68C" title="Hira" className="h-full" />
+                        <div className="relative mx-auto flex max-w-md items-end justify-center gap-4">
+                            <div className="relative aspect-[9/16] w-1/2 translate-y-4 overflow-hidden rounded-2xl border border-border bg-surface-2 shadow-2xl">
+                                <Image src="/images/cases/hira/shot-2.jpg" alt="Hira — Ma'thurat Global app" fill sizes="200px" className="object-cover object-top" />
+                            </div>
+                            <div className="relative aspect-[9/16] w-1/2 -translate-y-4 overflow-hidden rounded-2xl border border-jade/30 bg-surface-2 shadow-2xl">
+                                <Image src="/images/cases/hira/shot-1.jpg" alt="Hira — Ma'thurat Global app" fill sizes="200px" className="object-cover object-top" />
+                            </div>
                         </div>
                     </Reveal>
                 </div>

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { ArrowUpRight } from 'lucide-react'
 import { CaseVisual } from './CaseVisual'
 import type { CaseStudy } from '@/lib/content/case-studies'
@@ -14,7 +15,23 @@ export function CaseCard({ study, large = false }: { study: CaseStudy; large?: b
             )}
         >
             <div className={cn('relative p-4', large ? 'h-72 sm:h-80' : 'h-56')}>
-                <CaseVisual visual={study.visual} accent={study.accent} title={study.title} className="h-full" />
+                {study.cover ? (
+                    <div className="relative h-full w-full overflow-hidden rounded-xl border border-border bg-surface-2">
+                        <Image
+                            src={study.cover}
+                            alt={`${study.title} — preview`}
+                            fill
+                            sizes="(max-width: 768px) 100vw, 600px"
+                            className={cn(
+                                'transition-transform duration-500 group-hover:scale-[1.03]',
+                                study.coverPortrait ? 'object-cover object-top' : 'object-cover object-center'
+                            )}
+                        />
+                        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/50 to-transparent" />
+                    </div>
+                ) : (
+                    <CaseVisual visual={study.visual} accent={study.accent} title={study.title} className="h-full" />
+                )}
                 {study.flagship && (
                     <span className="absolute left-6 top-6 z-20 inline-flex items-center gap-1.5 rounded-full bg-bg/80 px-2.5 py-1 font-label text-[9px] uppercase tracking-widest text-accent backdrop-blur">
                         ★ Startup

@@ -31,6 +31,12 @@ export interface CaseStudy {
   accent: string
   /** visual mockup archetype rendered by <CaseVisual /> */
   visual: 'app' | 'directory' | 'dashboard' | 'chat' | 'desktop' | 'brand' | 'book'
+  /** real cover image (falls back to the mockup when absent) */
+  cover?: string
+  /** portrait cover (phone screenshots) — shown contained on cards */
+  coverPortrait?: boolean
+  /** real screenshots / photos shown in the gallery on the detail page */
+  gallery?: string[]
   featured: boolean
   flagship?: boolean
 }
@@ -79,6 +85,14 @@ export const caseStudies: CaseStudy[] = [
     ],
     accent: '#3DD68C',
     visual: 'app',
+    cover: '/images/cases/hira/shot-1.jpg',
+    coverPortrait: true,
+    gallery: [
+      '/images/cases/hira/shot-1.jpg',
+      '/images/cases/hira/shot-2.jpg',
+      '/images/cases/hira/shot-3.jpg',
+      '/images/cases/hira/shot-4.jpg',
+    ],
     featured: true,
     flagship: true,
   },
@@ -285,6 +299,15 @@ export const caseStudies: CaseStudy[] = [
     links: [],
     accent: '#3DD68C',
     visual: 'app',
+    cover: '/images/cases/masoorat/1.jpg',
+    coverPortrait: true,
+    gallery: [
+      '/images/cases/masoorat/1.jpg',
+      '/images/cases/masoorat/2.jpg',
+      '/images/cases/masoorat/3.jpg',
+      '/images/cases/masoorat/4.jpg',
+      '/images/cases/masoorat/tablet-home.jpg',
+    ],
     featured: false,
   },
   {
@@ -323,6 +346,11 @@ export const caseStudies: CaseStudy[] = [
     links: [],
     accent: '#E7C89B',
     visual: 'book',
+    cover: '/images/cases/al-mathurat-premium-book/front.jpg',
+    gallery: [
+      '/images/cases/al-mathurat-premium-book/front.jpg',
+      '/images/cases/al-mathurat-premium-book/back.jpg',
+    ],
     featured: false,
   },
   {
@@ -363,6 +391,13 @@ export const caseStudies: CaseStudy[] = [
     links: [],
     accent: '#CDEB45',
     visual: 'brand',
+    cover: '/images/cases/nmc-2026/bag.jpg',
+    gallery: [
+      '/images/cases/nmc-2026/logo.png',
+      '/images/cases/nmc-2026/icon.png',
+      '/images/cases/nmc-2026/bag.jpg',
+      '/images/cases/nmc-2026/id-template.jpg',
+    ],
     featured: false,
   },
 ]

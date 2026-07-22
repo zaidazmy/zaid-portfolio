@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import Link from 'next/link'
+import { ArrowUpRight } from 'lucide-react'
 import { CaseIndex } from '@/components/case/CaseIndex'
 
 export const metadata: Metadata = {
@@ -22,8 +24,28 @@ export default function CaseStudiesPage() {
                 </p>
             </section>
 
-            <section className="mx-auto max-w-content px-6 pb-32">
+            <section className="mx-auto max-w-content px-6 pb-16">
                 <CaseIndex />
+            </section>
+
+            <section className="mx-auto max-w-content px-6 pb-32">
+                <Link
+                    href="/portfolio"
+                    className="card-hover group flex flex-col items-start justify-between gap-4 rounded-2xl border border-border bg-surface p-8 sm:flex-row sm:items-center"
+                >
+                    <div>
+                        <span className="font-label text-[10px] uppercase tracking-[0.18em] text-faint">Also see</span>
+                        <h2 className="mt-2 font-display text-2xl font-semibold tracking-tight text-text">
+                            Brand &amp; UI/UX design portfolio
+                        </h2>
+                        <p className="mt-1 font-body text-sm text-muted">
+                            Eleven years of identity systems, UX and creative direction — the design work behind the builds.
+                        </p>
+                    </div>
+                    <span className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-border px-5 py-3 font-label text-xs uppercase tracking-wider text-text transition-colors group-hover:border-accent group-hover:text-accent">
+                        View design <ArrowUpRight className="h-4 w-4" />
+                    </span>
+                </Link>
             </section>
         </div>
     )
