@@ -356,53 +356,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     featured: false,
   },
-  {
-    slug: 'nmc-2026',
-    title: 'NMC 2026 — Event Brand System',
-    tagline: 'A full identity for a national conference of thousands.',
-    kicker: 'Brand & Creative Direction',
-    categories: ['Brand & Design'],
-    year: '2026',
-    status: 'Released',
-    role: 'Creative direction & design',
-    timeframe: '2025 — 2026',
-    summary:
-      'The complete brand system for the 72nd National Members\' Conference (NMC 2026): logo and icon suite, delegate ID cards, event collateral, a magazine animation, printed information notes and the preamble — a coherent identity applied across print, digital and wearable touchpoints.',
-    problem:
-      'A large national conference needed one identity that could scale from a tiny lapel badge to a magazine spread, stay legible in print, and feel ceremonial without being stiff.',
-    approach:
-      'I built a flexible logo and icon system, then applied it consistently across delegate ID cards, bag design, print collateral, verse layouts and an animated magazine — designing the whole ecosystem, not just a mark.',
-    outcome:
-      'A unified, recognisable event brand deployed across every conference touchpoint, from IDs and signage to the printed preamble and social covers.',
-    contributions: [
-      'Designed the primary logo, icon and motto lockups',
-      'Created delegate ID card systems and event collateral',
-      'Produced print information notes, preamble and covers',
-      'Directed a magazine animation for the event',
-    ],
-    highlights: [
-      'Scalable logo + icon suite',
-      'Delegate ID card & badge systems',
-      'Print collateral, preamble & social covers',
-      'Animated event magazine',
-    ],
-    metrics: [
-      { value: '72nd', label: 'National conference' },
-      { value: 'Full', label: 'Brand ecosystem' },
-    ],
-    stack: ['Illustrator', 'Photoshop', 'After Effects', 'InDesign'],
-    links: [],
-    accent: '#CDEB45',
-    visual: 'brand',
-    cover: '/images/cases/nmc-2026/bag.jpg',
-    gallery: [
-      '/images/cases/nmc-2026/logo.png',
-      '/images/cases/nmc-2026/icon.png',
-      '/images/cases/nmc-2026/bag.jpg',
-      '/images/cases/nmc-2026/id-template.jpg',
-    ],
-    featured: false,
-  },
 ]
 
 export function getAllCaseStudies() {

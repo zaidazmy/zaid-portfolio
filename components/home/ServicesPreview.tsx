@@ -12,7 +12,7 @@ export function ServicesPreview() {
                 <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
                     <div>
                         <Reveal>
-                            <span className="section-label mb-5">04 / How I help</span>
+                            <span className="section-label mb-5">05 / How I help</span>
                         </Reveal>
                         <Reveal delay={0.05}>
                             <h2 className="max-w-2xl font-display text-4xl font-semibold tracking-tight text-text md:text-5xl">

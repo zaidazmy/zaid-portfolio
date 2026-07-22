@@ -3,6 +3,7 @@ import { CapabilitiesMarquee } from '@/components/home/CapabilitiesMarquee'
 import { IntroStatement } from '@/components/home/IntroStatement'
 import { FeaturedCaseStudies } from '@/components/home/FeaturedCaseStudies'
 import { HiraSpotlight } from '@/components/home/HiraSpotlight'
+import { SelectedDesignWork } from '@/components/home/SelectedDesignWork'
 import { ServicesPreview } from '@/components/home/ServicesPreview'
 import { FeaturedPosts } from '@/components/home/FeaturedPosts'
 import { CtaSection } from '@/components/home/CtaSection'
@@ -17,6 +18,7 @@ export default function HomePage() {
       <IntroStatement />
       <FeaturedCaseStudies />
       <HiraSpotlight />
+      <SelectedDesignWork />
       <ServicesPreview />
       <FeaturedPosts />
       <CtaSection />
