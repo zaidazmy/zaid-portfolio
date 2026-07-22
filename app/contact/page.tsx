@@ -45,28 +45,32 @@ export default function ContactPage() {
     }
 
     return (
-        <div className="pt-24">
-            <section className="max-w-7xl mx-auto px-6 py-16 border-b border-border">
-                <h1 className="font-display text-6xl md:text-8xl text-text">Contact</h1>
+        <div className="pt-32">
+            <section className="max-w-content mx-auto px-6 pb-8">
+                <span className="section-label mb-6">Contact</span>
+                <h1 className="max-w-3xl font-display text-5xl md:text-7xl font-semibold tracking-tight text-text">
+                    Let&apos;s build something{' '}
+                    <span className="font-heading font-normal italic text-accent">real</span>.
+                </h1>
             </section>
 
-            <section className="max-w-7xl mx-auto px-6 py-24">
+            <section className="max-w-content mx-auto px-6 py-16">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-16">
                     {/* Left */}
                     <motion.div
                         initial={{ opacity: 0, x: -30 }}
                         animate={{ opacity: 1, x: 0 }}
                     >
-                        <p className="font-heading text-3xl italic text-text mb-8 leading-relaxed">
-                            Let&apos;s build something great.
+                        <p className="font-heading text-2xl md:text-3xl italic text-muted mb-8 leading-relaxed max-w-md">
+                            Whether it&apos;s automating a workflow, shipping an AI product, or building a brand — tell me about the work.
                         </p>
 
-                        <div className="space-y-4 mb-8">
+                        <div className="space-y-3 mb-8">
                             <a
-                                href="mailto:zaidazmy@email.com"
+                                href="mailto:zaidmazmy@gmail.com"
                                 className="block font-body text-sm text-accent hover:text-accent/80 transition-colors"
                             >
-                                zaidazmy@email.com
+                                zaidmazmy@gmail.com
                             </a>
                             <a
                                 href="tel:+94760448858"
@@ -75,20 +79,28 @@ export default function ContactPage() {
                                 +94 76 044 8858
                             </a>
                             <a
-                                href="https://linkedin.com/in/zaidazmy"
+                                href="https://www.linkedin.com/in/zaidazmy"
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 className="block font-body text-sm text-accent hover:text-accent/80 transition-colors"
                             >
                                 linkedin.com/in/zaidazmy
                             </a>
+                            <a
+                                href="https://hiracircle.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className="block font-body text-sm text-jade hover:text-jade/80 transition-colors"
+                            >
+                                hiracircle.com — my startup
+                            </a>
                         </div>
 
                         <p className="font-body text-sm text-text mb-2">
-                            Based in Sri Lanka · Working worldwide
+                            Mawanella, Sri Lanka · Working worldwide
                         </p>
                         <p className="font-label text-[11px] uppercase tracking-wider text-muted">
-                            Responds within 24 hours
+                            Open to work · Responds within 24 hours
                         </p>
                     </motion.div>
 
@@ -146,12 +158,11 @@ export default function ContactPage() {
                                         className="w-full bg-surface border border-border px-4 py-3 font-body text-sm text-text focus:outline-none focus:border-accent transition-colors appearance-none"
                                     >
                                         <option value="">Select project type</option>
-                                        <option value="Brand Identity">Brand Identity</option>
-                                        <option value="Digital Marketing">Digital Marketing</option>
-                                        <option value="UI/UX Design">UI/UX Design</option>
-                                        <option value="Creative Direction">Creative Direction</option>
-                                        <option value="Motion & Video">Motion & Video</option>
-                                        <option value="Consulting">Consulting</option>
+                                        <option value="AI Workflow & Automation">AI Workflow & Automation</option>
+                                        <option value="AI Product / MVP Build">AI Product / MVP Build</option>
+                                        <option value="Brand Strategy & Identity">Brand Strategy & Identity</option>
+                                        <option value="Growth & Marketing Strategy">Growth & Marketing Strategy</option>
+                                        <option value="Consulting / Advisory">Consulting / Advisory</option>
                                         <option value="Other">Other</option>
                                     </select>
                                     {errors.project_type && (
@@ -203,7 +214,7 @@ export default function ContactPage() {
                                 <button
                                     type="submit"
                                     disabled={status === 'loading'}
-                                    className="w-full bg-accent text-black py-4 font-label uppercase tracking-wider text-sm hover:bg-accent/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
+                                    className="w-full bg-accent text-bg py-4 rounded-full font-label uppercase tracking-wider text-sm hover:bg-accent/90 transition-colors flex items-center justify-center gap-2 disabled:opacity-50"
                                 >
                                     {status === 'loading' ? (
                                         <Loader2 className="w-4 h-4 animate-spin" />

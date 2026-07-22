@@ -4,15 +4,14 @@ import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
-import { Menu, X } from 'lucide-react'
+import { Menu, X, ArrowUpRight } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 const navLinks = [
-    { href: '/portfolio', label: 'Work' },
-    { href: '/about', label: 'About' },
+    { href: '/case-studies', label: 'Work' },
     { href: '/services', label: 'Services' },
-    { href: '/blog', label: 'Blog' },
-    { href: '/contact', label: 'Contact' },
+    { href: '/about', label: 'About' },
+    { href: '/blog', label: 'Journal' },
 ]
 
 export function Navbar() {
@@ -21,7 +20,7 @@ export function Navbar() {
     const [mobileOpen, setMobileOpen] = useState(false)
 
     useEffect(() => {
-        const handleScroll = () => setScrolled(window.scrollY > 80)
+        const handleScroll = () => setScrolled(window.scrollY > 60)
         window.addEventListener('scroll', handleScroll, { passive: true })
         return () => window.removeEventListener('scroll', handleScroll)
     }, [])
@@ -37,56 +36,68 @@ export function Navbar() {
                 className={cn(
                     'fixed top-0 left-0 right-0 z-[100] transition-all duration-300',
                     scrolled
-                        ? 'backdrop-blur-md bg-bg/80 border-b border-border'
+                        ? 'backdrop-blur-xl bg-bg/70 border-b border-border'
                         : 'bg-transparent'
                 )}
             >
-                <div className="max-w-7xl mx-auto px-6 flex items-center justify-between h-16">
+                <div className="max-w-content mx-auto px-6 flex items-center justify-between h-16">
                     {/* Logo */}
-                    <Link
-                        href="/"
-                        className="font-display text-2xl text-text tracking-wider hover:text-accent transition-colors"
-                    >
-                        ZAID AZMY
+                    <Link href="/" className="group flex items-center gap-2.5">
+                        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent font-display text-sm font-bold text-bg transition-transform group-hover:rotate-6">
+                            Z
+                        </span>
+                        <span className="font-display text-base font-semibold tracking-tight text-text">
+                            Zaid Azmy
+                        </span>
                     </Link>
 
                     {/* Desktop Nav */}
                     <div className="hidden md:flex items-center gap-8">
-                        {navLinks.map((link) => (
-                            <Link
-                                key={link.href}
-                                href={link.href}
-                                className="relative font-label text-xs uppercase tracking-[0.2em] text-muted hover:text-text transition-colors py-2"
-                            >
-                                {link.label}
-                                {pathname === link.href && (
-                                    <motion.div
-                                        layoutId="navbar-active"
-                                        className="absolute bottom-0 left-0 right-0 h-[2px] bg-accent"
-                                        initial={{ scaleX: 0 }}
-                                        animate={{ scaleX: 1 }}
-                                        transition={{ duration: 0.3 }}
-                                    />
-                                )}
-                            </Link>
-                        ))}
+                        {navLinks.map((link) => {
+                            const active = pathname === link.href || pathname.startsWith(link.href + '/')
+                            return (
+                                <Link
+                                    key={link.href}
+                                    href={link.href}
+                                    className={cn(
+                                        'relative font-label text-[11px] uppercase tracking-[0.18em] transition-colors py-2',
+                                        active ? 'text-text' : 'text-muted hover:text-text'
+                                    )}
+                                >
+                                    {link.label}
+                                    {active && (
+                                        <motion.div
+                                            layoutId="navbar-active"
+                                            className="absolute -bottom-0.5 left-0 right-0 h-[2px] bg-accent"
+                                        />
+                                    )}
+                                </Link>
+                            )
+                        })}
                     </div>
 
-                    {/* Status Badge */}
-                    <div className="hidden md:flex items-center gap-2">
-                        <span className="relative flex h-2 w-2">
-                            <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping" />
-                            <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
+                    {/* CTA */}
+                    <div className="hidden md:flex items-center gap-4">
+                        <span className="flex items-center gap-1.5 font-label text-[10px] uppercase tracking-wider text-muted">
+                            <span className="relative flex h-1.5 w-1.5">
+                                <span className="absolute inline-flex h-full w-full rounded-full bg-jade opacity-75 animate-ping" />
+                                <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-jade" />
+                            </span>
+                            Open to work
                         </span>
-                        <span className="font-label text-[10px] uppercase tracking-wider text-muted">
-                            Available
-                        </span>
+                        <Link
+                            href="/contact"
+                            className="inline-flex items-center gap-1 rounded-full bg-accent px-4 py-2 font-label text-[11px] uppercase tracking-wider text-bg transition-transform hover:-translate-y-0.5"
+                        >
+                            Let&apos;s talk <ArrowUpRight className="h-3.5 w-3.5" />
+                        </Link>
                     </div>
 
                     {/* Mobile Toggle */}
                     <button
                         className="md:hidden text-text p-2"
                         onClick={() => setMobileOpen(!mobileOpen)}
+                        aria-label="Menu"
                     >
                         {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
                     </button>
@@ -100,21 +111,21 @@ export function Navbar() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         exit={{ opacity: 0 }}
-                        className="fixed inset-0 z-[99] bg-bg/95 backdrop-blur-lg flex flex-col items-center justify-center"
+                        className="fixed inset-0 z-[99] bg-bg/95 backdrop-blur-lg flex flex-col items-center justify-center md:hidden"
                     >
-                        <div className="flex flex-col items-center gap-8">
-                            {navLinks.map((link, i) => (
+                        <div className="flex flex-col items-center gap-7">
+                            {[...navLinks, { href: '/contact', label: 'Contact' }].map((link, i) => (
                                 <motion.div
                                     key={link.href}
                                     initial={{ opacity: 0, y: 20 }}
                                     animate={{ opacity: 1, y: 0 }}
                                     exit={{ opacity: 0, y: -10 }}
-                                    transition={{ delay: i * 0.08 }}
+                                    transition={{ delay: i * 0.06 }}
                                 >
                                     <Link
                                         href={link.href}
                                         className={cn(
-                                            'font-display text-4xl uppercase tracking-wider transition-colors',
+                                            'font-display text-3xl font-semibold tracking-tight transition-colors',
                                             pathname === link.href ? 'text-accent' : 'text-text hover:text-accent'
                                         )}
                                         onClick={() => setMobileOpen(false)}
@@ -127,11 +138,11 @@ export function Navbar() {
 
                         <div className="mt-12 flex items-center gap-2">
                             <span className="relative flex h-2 w-2">
-                                <span className="absolute inline-flex h-full w-full rounded-full bg-green-400 opacity-75 animate-ping" />
-                                <span className="relative inline-flex h-2 w-2 rounded-full bg-green-400" />
+                                <span className="absolute inline-flex h-full w-full rounded-full bg-jade opacity-75 animate-ping" />
+                                <span className="relative inline-flex h-2 w-2 rounded-full bg-jade" />
                             </span>
                             <span className="font-label text-xs uppercase tracking-wider text-muted">
-                                Available for work
+                                Open to work
                             </span>
                         </div>
                     </motion.div>

@@ -1,15 +1,16 @@
 import Link from 'next/link'
-import { Linkedin, Mail, Phone } from 'lucide-react'
+import { Linkedin, Mail, Twitter, ArrowUpRight } from 'lucide-react'
 import { NewsletterSignup } from './NewsletterSignup'
+import { profile, hira } from '@/lib/content/site'
 
 const workLinks = [
-    { href: '/portfolio', label: 'Portfolio' },
-    { href: '/blog', label: 'Blog' },
+    { href: '/case-studies', label: 'Case Studies' },
+    { href: '/services', label: 'Services' },
+    { href: '/blog', label: 'Journal' },
 ]
 
 const connectLinks = [
     { href: '/about', label: 'About' },
-    { href: '/services', label: 'Services' },
     { href: '/contact', label: 'Contact' },
 ]
 
@@ -18,51 +19,43 @@ export function Footer() {
 
     return (
         <footer className="border-t border-border bg-bg">
-            <div className="max-w-7xl mx-auto px-6 py-16">
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-                    {/* Left - Branding */}
-                    <div>
-                        <h3 className="font-display text-3xl text-text mb-2">ZAID AZMY</h3>
-                        <p className="font-body text-sm text-muted mb-6">
-                            Creative Strategist from Sri Lanka
+            <div className="max-w-content mx-auto px-6 py-16">
+                <div className="grid grid-cols-1 gap-12 md:grid-cols-12">
+                    {/* Brand */}
+                    <div className="md:col-span-5">
+                        <div className="mb-3 flex items-center gap-2.5">
+                            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent font-display text-sm font-bold text-bg">
+                                Z
+                            </span>
+                            <span className="font-display text-lg font-semibold text-text">Zaid Azmy</span>
+                        </div>
+                        <p className="mb-6 max-w-xs font-body text-sm leading-relaxed text-muted">
+                            AI consultant & growth strategist. Founder of {hira.name}. Helping businesses grow with AI — from {profile.location}.
                         </p>
-                        <div className="flex items-center gap-4">
-                            <a
-                                href="https://linkedin.com/in/zaidazmy"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="text-muted hover:text-accent transition-colors"
-                            >
-                                <Linkedin className="w-4 h-4" />
+                        <div className="flex items-center gap-3">
+                            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
+                               className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-accent hover:text-accent" aria-label="LinkedIn">
+                                <Linkedin className="h-4 w-4" />
                             </a>
-                            <a
-                                href="mailto:zaidazmy@email.com"
-                                className="text-muted hover:text-accent transition-colors"
-                            >
-                                <Mail className="w-4 h-4" />
+                            <a href={profile.twitter} target="_blank" rel="noopener noreferrer"
+                               className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-accent hover:text-accent" aria-label="Twitter">
+                                <Twitter className="h-4 w-4" />
                             </a>
-                            <a
-                                href="tel:+94760448858"
-                                className="text-muted hover:text-accent transition-colors"
-                            >
-                                <Phone className="w-4 h-4" />
+                            <a href={`mailto:${profile.email}`}
+                               className="flex h-9 w-9 items-center justify-center rounded-full border border-border text-muted transition-colors hover:border-accent hover:text-accent" aria-label="Email">
+                                <Mail className="h-4 w-4" />
                             </a>
                         </div>
                     </div>
 
-                    {/* Center - Links */}
-                    <div className="grid grid-cols-2 gap-8">
+                    {/* Links */}
+                    <div className="grid grid-cols-2 gap-8 md:col-span-4">
                         <div>
-                            <h4 className="font-label text-[11px] uppercase tracking-[0.2em] text-muted mb-4">
-                                Work
-                            </h4>
+                            <h4 className="mb-4 font-label text-[10px] uppercase tracking-[0.2em] text-faint">Explore</h4>
                             <ul className="space-y-3">
                                 {workLinks.map((link) => (
                                     <li key={link.href}>
-                                        <Link
-                                            href={link.href}
-                                            className="font-body text-sm text-text hover:text-accent transition-colors"
-                                        >
+                                        <Link href={link.href} className="font-body text-sm text-text transition-colors hover:text-accent">
                                             {link.label}
                                         </Link>
                                     </li>
@@ -70,43 +63,39 @@ export function Footer() {
                             </ul>
                         </div>
                         <div>
-                            <h4 className="font-label text-[11px] uppercase tracking-[0.2em] text-muted mb-4">
-                                Connect
-                            </h4>
+                            <h4 className="mb-4 font-label text-[10px] uppercase tracking-[0.2em] text-faint">Connect</h4>
                             <ul className="space-y-3">
                                 {connectLinks.map((link) => (
                                     <li key={link.href}>
-                                        <Link
-                                            href={link.href}
-                                            className="font-body text-sm text-text hover:text-accent transition-colors"
-                                        >
+                                        <Link href={link.href} className="font-body text-sm text-text transition-colors hover:text-accent">
                                             {link.label}
                                         </Link>
                                     </li>
                                 ))}
+                                <li>
+                                    <a href={hira.url} target="_blank" rel="noopener noreferrer"
+                                       className="inline-flex items-center gap-1 font-body text-sm text-text transition-colors hover:text-accent">
+                                        {hira.name} <ArrowUpRight className="h-3 w-3" />
+                                    </a>
+                                </li>
                             </ul>
                         </div>
                     </div>
 
-                    {/* Right - Newsletter Teaser */}
-                    <div>
-                        <h4 className="font-label text-[11px] uppercase tracking-[0.2em] text-muted mb-4">
-                            Stay Updated
-                        </h4>
-                        <p className="font-body text-sm text-muted mb-4">
-                            Get new posts in your inbox
-                        </p>
+                    {/* Newsletter */}
+                    <div className="md:col-span-3">
+                        <h4 className="mb-4 font-label text-[10px] uppercase tracking-[0.2em] text-faint">The Journal</h4>
+                        <p className="mb-4 font-body text-sm text-muted">Notes on AI, systems & brand — occasionally.</p>
                         <NewsletterSignup />
                     </div>
                 </div>
 
-                {/* Bottom */}
-                <div className="mt-16 pt-6 border-t border-border flex flex-col md:flex-row items-center justify-between gap-4">
-                    <p className="font-label text-[10px] uppercase tracking-wider text-muted">
-                        © {currentYear} Zaid Azmy. All rights reserved.
+                <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 md:flex-row">
+                    <p className="font-label text-[10px] uppercase tracking-wider text-faint">
+                        © {currentYear} Zaid Azmy — Built with AI in the loop.
                     </p>
-                    <p className="font-label text-[10px] uppercase tracking-wider text-muted">
-                        Built with Next.js
+                    <p className="font-label text-[10px] uppercase tracking-wider text-faint">
+                        Next.js · Tailwind · Framer Motion
                     </p>
                 </div>
             </div>

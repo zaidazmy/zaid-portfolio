@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { Bebas_Neue, Playfair_Display, DM_Mono, Space_Mono } from 'next/font/google'
+import { Space_Grotesk, Fraunces, Inter, JetBrains_Mono } from 'next/font/google'
 import { LoadingScreen } from '@/components/layout/LoadingScreen'
 import { ScrollProgress } from '@/components/layout/ScrollProgress'
 import { Navbar } from '@/components/layout/Navbar'
@@ -9,46 +9,57 @@ import './globals.css'
 
 import { CustomCursorWrapper as CustomCursor } from '@/components/layout/CustomCursorWrapper'
 
-const bebas = Bebas_Neue({
-  weight: '400',
+const spaceGrotesk = Space_Grotesk({
   subsets: ['latin'],
-  variable: '--font-bebas',
+  variable: '--font-space-grotesk',
   display: 'swap',
 })
 
-const playfair = Playfair_Display({
+const fraunces = Fraunces({
   subsets: ['latin'],
-  variable: '--font-playfair',
+  variable: '--font-fraunces',
+  display: 'swap',
+  axes: ['opsz'],
+})
+
+const inter = Inter({
+  subsets: ['latin'],
+  variable: '--font-inter',
   display: 'swap',
 })
 
-const dmMono = DM_Mono({
-  weight: ['300', '400', '500'],
+const jetbrains = JetBrains_Mono({
   subsets: ['latin'],
-  variable: '--font-dm-mono',
-  display: 'swap',
-})
-
-const spaceMono = Space_Mono({
-  weight: ['400', '700'],
-  subsets: ['latin'],
-  variable: '--font-space-mono',
+  variable: '--font-jetbrains',
   display: 'swap',
 })
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://zaidazmy.com'),
   title: {
-    template: '%s | Zaid Azmy',
-    default: 'Zaid Azmy — Creative Strategist & Brand Communicator',
+    template: '%s · Zaid Azmy',
+    default: 'Zaid Azmy — AI Consultant & Growth Strategist',
   },
   description:
-    'Creative strategist with ~6 years of experience in brand design, digital marketing, and creative team leadership. Building brands & campaigns that cut through noise.',
+    'AI consultant, growth strategist and founder of Hira. I help businesses grow with AI — automating workflows, shipping products, and building brands that move people. Design × strategy × automation.',
+  keywords: [
+    'AI consultant', 'growth strategist', 'AI automation', 'workflow automation',
+    'brand strategy', 'Hira', 'Ma\'thurat Global', 'Sri Lanka', 'Zaid Azmy',
+  ],
+  authors: [{ name: 'Zaid Azmy' }],
   openGraph: {
-    title: 'Zaid Azmy — Creative Strategist & Brand Communicator',
+    title: 'Zaid Azmy — AI Consultant & Growth Strategist',
     description:
-      'Creative strategist with ~6 years of experience in brand design, digital marketing, and creative team leadership.',
+      'Founder of Hira. Helping businesses grow with AI — workflows, automation, products and brand. Design × strategy × systems.',
     type: 'website',
     locale: 'en_US',
+    siteName: 'Zaid Azmy',
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Zaid Azmy — AI Consultant & Growth Strategist',
+    description: 'Founder of Hira. Helping businesses grow with AI.',
+    creator: '@1zaidazmy',
   },
 }
 
@@ -60,7 +71,7 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${bebas.variable} ${playfair.variable} ${dmMono.variable} ${spaceMono.variable}`}
+      className={`${spaceGrotesk.variable} ${fraunces.variable} ${inter.variable} ${jetbrains.variable}`}
     >
       <body className="bg-bg text-text font-body antialiased">
         <LoadingScreen />

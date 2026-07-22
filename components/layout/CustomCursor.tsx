@@ -91,7 +91,7 @@ export function CustomCursor() {
                     cursorRef.current.style.borderRadius = '50%'
                     cursorRef.current.style.mixBlendMode = 'difference'
                     cursorRef.current.innerHTML =
-                        '<span style="font-size:8px;font-family:var(--font-space-mono);text-transform:uppercase;letter-spacing:0.1em">VIEW</span>'
+                        '<span style="font-size:8px;font-family:var(--font-jetbrains);text-transform:uppercase;letter-spacing:0.1em;color:#0A0B0A">VIEW</span>'
                 } else {
                     cursorRef.current.style.width = '10px'
                     cursorRef.current.style.height = '10px'
@@ -130,7 +130,7 @@ export function CustomCursor() {
                         width: `${6 - i}px`,
                         height: `${6 - i}px`,
                         borderRadius: '50%',
-                        backgroundColor: '#E8B84B',
+                        backgroundColor: '#CDEB45',
                         opacity: 0.3 - i * 0.06,
                     }}
                 />
@@ -142,7 +142,7 @@ export function CustomCursor() {
                     width: '10px',
                     height: '10px',
                     borderRadius: '50%',
-                    backgroundColor: '#E8B84B',
+                    backgroundColor: '#CDEB45',
                 }}
             />
         </>

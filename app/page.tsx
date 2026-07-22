@@ -1,10 +1,10 @@
 import { Hero } from '@/components/home/Hero'
-import { Stats } from '@/components/home/Stats'
-import { FeaturedWork } from '@/components/home/FeaturedWork'
-import { FeaturedPosts } from '@/components/home/FeaturedPosts'
+import { CapabilitiesMarquee } from '@/components/home/CapabilitiesMarquee'
+import { IntroStatement } from '@/components/home/IntroStatement'
+import { FeaturedCaseStudies } from '@/components/home/FeaturedCaseStudies'
+import { HiraSpotlight } from '@/components/home/HiraSpotlight'
 import { ServicesPreview } from '@/components/home/ServicesPreview'
-import { AboutTeaser } from '@/components/home/AboutTeaser'
-import { Testimonials } from '@/components/home/Testimonials'
+import { FeaturedPosts } from '@/components/home/FeaturedPosts'
 import { CtaSection } from '@/components/home/CtaSection'
 
 export const revalidate = 60
@@ -13,12 +13,12 @@ export default function HomePage() {
   return (
     <>
       <Hero />
-      <Stats />
-      <FeaturedWork />
-      <FeaturedPosts />
+      <CapabilitiesMarquee />
+      <IntroStatement />
+      <FeaturedCaseStudies />
+      <HiraSpotlight />
       <ServicesPreview />
-      <AboutTeaser />
-      <Testimonials />
+      <FeaturedPosts />
       <CtaSection />
     </>
   )
