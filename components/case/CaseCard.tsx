@@ -24,7 +24,7 @@ export function CaseCard({ study, large = false }: { study: CaseStudy; large?: b
                             sizes="(max-width: 768px) 100vw, 600px"
                             className={cn(
                                 'transition-transform duration-500 group-hover:scale-[1.03]',
-                                study.coverPortrait ? 'object-cover object-top' : 'object-cover object-center'
+                                study.coverPortrait && !study.coverWide ? 'object-cover object-top' : 'object-cover object-center'
                             )}
                         />
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/50 to-transparent" />

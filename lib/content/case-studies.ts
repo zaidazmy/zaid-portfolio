@@ -33,8 +33,10 @@ export interface CaseStudy {
   visual: 'app' | 'directory' | 'dashboard' | 'chat' | 'desktop' | 'brand' | 'book'
   /** real cover image (falls back to the mockup when absent) */
   cover?: string
-  /** portrait cover (phone screenshots) — shown contained on cards */
+  /** portrait cover (phone screenshots) — shown contained on cards; also drives gallery layout */
   coverPortrait?: boolean
+  /** cover image is a wide/landscape banner — centred rather than top-anchored */
+  coverWide?: boolean
   /** real screenshots / photos shown in the gallery on the detail page */
   gallery?: string[]
   featured: boolean
@@ -299,8 +301,9 @@ export const caseStudies: CaseStudy[] = [
     links: [],
     accent: '#3DD68C',
     visual: 'app',
-    cover: '/images/cases/masoorat/1.jpg',
+    cover: '/images/cases/masoorat/banner.jpg',
     coverPortrait: true,
+    coverWide: true,
     gallery: [
       '/images/cases/masoorat/1.jpg',
       '/images/cases/masoorat/2.jpg',

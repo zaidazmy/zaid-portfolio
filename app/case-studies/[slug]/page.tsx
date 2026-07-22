@@ -100,7 +100,7 @@ export default async function CaseStudyPage({
                             fill
                             priority
                             sizes="(max-width: 768px) 100vw, 1200px"
-                            className={study.coverPortrait ? 'object-cover object-top' : 'object-cover object-center'}
+                            className={study.coverPortrait && !study.coverWide ? 'object-cover object-top' : 'object-cover object-center'}
                         />
                     </div>
                 ) : (
