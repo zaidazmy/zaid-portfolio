@@ -64,14 +64,14 @@ export function HiraSpotlight() {
                         </Reveal>
                     </div>
 
-                    {/* Visual — real app screenshots */}
+                    {/* Visual — Hira brand identity */}
                     <Reveal delay={0.1} className="order-first lg:order-last">
-                        <div className="relative mx-auto flex max-w-md items-end justify-center gap-4">
-                            <div className="relative aspect-[9/16] w-1/2 translate-y-4 overflow-hidden rounded-2xl border border-border bg-surface-2 shadow-2xl">
-                                <Image src="/images/cases/hira/shot-2.jpg" alt="Hira — Ma'thurat Global app" fill sizes="200px" className="object-cover object-top" />
+                        <div className="relative mx-auto max-w-md">
+                            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-jade/30 bg-[#0A1411] shadow-2xl">
+                                <Image src="/images/cases/hira/brand-cover.jpg" alt="Hira — rooted in balance" fill sizes="(max-width: 1024px) 100vw, 460px" className="object-cover" />
                             </div>
-                            <div className="relative aspect-[9/16] w-1/2 -translate-y-4 overflow-hidden rounded-2xl border border-jade/30 bg-surface-2 shadow-2xl">
-                                <Image src="/images/cases/hira/shot-1.jpg" alt="Hira — Ma'thurat Global app" fill sizes="200px" className="object-cover object-top" />
+                            <div className="absolute -bottom-5 -left-5 h-24 w-24 overflow-hidden rounded-2xl border border-border bg-[#FBF9F4] shadow-xl">
+                                <Image src="/images/cases/hira/mark.png" alt="Hira mark" fill sizes="96px" className="object-contain p-3" />
                             </div>
                         </div>
                     </Reveal>

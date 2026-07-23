@@ -2,6 +2,15 @@ import { createClient } from '@/lib/supabase/server'
 import { createPublicClient } from '@/lib/supabase/public'
 import type { Project } from '@/types'
 import { unpackProjectFormat, packProjectFormat } from '@/lib/utils'
+import fallbackData from '@/lib/data/projects-fallback.json'
+
+// Static snapshot of the published portfolio, recovered from the DB.
+// Used whenever the live Supabase call returns nothing (unreachable / missing
+// env vars), so the design portfolio always renders.
+const FALLBACK_PROJECTS: Project[] = (fallbackData as unknown as Project[])
+    .map(unpackProjectFormat)
+    .filter((p) => p.published)
+    .sort((a, b) => (a.sort_order ?? 0) - (b.sort_order ?? 0))
 
 export async function getAllProjects(): Promise<Project[]> {
     try {
@@ -12,9 +21,10 @@ export async function getAllProjects(): Promise<Project[]> {
             .eq('published', true)
             .order('sort_order', { ascending: true })
         if (error) throw error
-        return (data || []).map(unpackProjectFormat)
+        const list = (data || []).map(unpackProjectFormat)
+        return list.length > 0 ? list : FALLBACK_PROJECTS
     } catch {
-        return []
+        return FALLBACK_PROJECTS
     }
 }
 
@@ -29,9 +39,13 @@ export async function getFeaturedProjects(): Promise<Project[]> {
             .order('sort_order', { ascending: true })
             .limit(3)
         if (error) throw error
-        return (data || []).map(unpackProjectFormat)
+        const list = (data || []).map(unpackProjectFormat)
+        if (list.length > 0) return list
+        const feat = FALLBACK_PROJECTS.filter((p) => p.featured)
+        return (feat.length > 0 ? feat : FALLBACK_PROJECTS).slice(0, 3)
     } catch {
-        return []
+        const feat = FALLBACK_PROJECTS.filter((p) => p.featured)
+        return (feat.length > 0 ? feat : FALLBACK_PROJECTS).slice(0, 3)
     }
 }
 
@@ -47,7 +61,7 @@ export async function getProjectBySlug(slug: string): Promise<Project | null> {
         if (error) throw error
         return unpackProjectFormat(data)
     } catch {
-        return null
+        return FALLBACK_PROJECTS.find((p) => p.slug === slug) ?? null
     }
 }
 
@@ -59,9 +73,10 @@ export async function getAllProjectSlugs(): Promise<{ slug: string }[]> {
             .select('slug')
             .eq('published', true)
         if (error) throw error
-        return data || []
+        if (data && data.length > 0) return data
+        return FALLBACK_PROJECTS.map((p) => ({ slug: p.slug }))
     } catch {
-        return []
+        return FALLBACK_PROJECTS.map((p) => ({ slug: p.slug }))
     }
 }
 
@@ -86,12 +101,17 @@ export async function getAdjacentProjects(currentSortOrder: number) {
                 .limit(1)
                 .single(),
         ])
-        return {
-            prev: prevResult.data || null,
-            next: nextResult.data || null,
+        if (prevResult.data || nextResult.data) {
+            return { prev: prevResult.data || null, next: nextResult.data || null }
         }
+        throw new Error('empty')
     } catch {
-        return { prev: null, next: null }
+        const prev = [...FALLBACK_PROJECTS].reverse().find((p) => (p.sort_order ?? 0) < currentSortOrder)
+        const next = FALLBACK_PROJECTS.find((p) => (p.sort_order ?? 0) > currentSortOrder)
+        return {
+            prev: prev ? { slug: prev.slug, title: prev.title } : null,
+            next: next ? { slug: next.slug, title: next.title } : null,
+        }
     }
 }
 
