@@ -5,6 +5,7 @@ import { ScrollProgress } from '@/components/layout/ScrollProgress'
 import { Navbar } from '@/components/layout/Navbar'
 import { Footer } from '@/components/layout/Footer'
 import { KonamiProvider } from '@/components/layout/KonamiProvider'
+import { siteUrl } from '@/lib/content/site'
 import './globals.css'
 
 import { CustomCursorWrapper as CustomCursor } from '@/components/layout/CustomCursorWrapper'
@@ -35,7 +36,7 @@ const jetbrains = JetBrains_Mono({
 })
 
 export const metadata: Metadata = {
-  metadataBase: new URL('https://zaidazmy.com'),
+  metadataBase: new URL(siteUrl),
   title: {
     template: '%s · Zaid Azmy',
     default: 'Zaid Azmy — AI Consultant & Growth Strategist',
@@ -47,6 +48,7 @@ export const metadata: Metadata = {
     'brand strategy', 'Hira', 'Ma\'thurat Global', 'Sri Lanka', 'Zaid Azmy',
   ],
   authors: [{ name: 'Zaid Azmy' }],
+  alternates: { canonical: '/' },
   openGraph: {
     title: 'Zaid Azmy — AI Consultant & Growth Strategist',
     description:
@@ -54,12 +56,15 @@ export const metadata: Metadata = {
     type: 'website',
     locale: 'en_US',
     siteName: 'Zaid Azmy',
+    url: '/',
+    images: [{ url: '/images/hero-banner.jpg', width: 1672, height: 941, alt: 'Zaid Azmy' }],
   },
   twitter: {
     card: 'summary_large_image',
     title: 'Zaid Azmy — AI Consultant & Growth Strategist',
     description: 'Founder of Hira. Helping businesses grow with AI.',
     creator: '@1zaidazmy',
+    images: ['/images/hero-banner.jpg'],
   },
 }
 

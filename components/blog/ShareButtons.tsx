@@ -2,6 +2,7 @@
 
 import { useState } from 'react'
 import { Twitter, Linkedin, Link2, Check } from 'lucide-react'
+import { siteUrl } from '@/lib/content/site'
 
 interface ShareButtonsProps {
     title: string
@@ -11,7 +12,7 @@ interface ShareButtonsProps {
 export function ShareButtons({ title, slug }: ShareButtonsProps) {
     const [copied, setCopied] = useState(false)
 
-    const url = typeof window !== 'undefined' ? window.location.href : `https://zaidazmy.com/blog/${slug}`
+    const url = typeof window !== 'undefined' ? window.location.href : `${siteUrl}/blog/${slug}`
 
     const shareToTwitter = () => {
         window.open(
