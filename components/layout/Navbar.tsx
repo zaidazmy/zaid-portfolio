@@ -2,6 +2,7 @@
 
 import { useState, useEffect } from 'react'
 import Link from 'next/link'
+import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Menu, X, ArrowUpRight } from 'lucide-react'
@@ -45,9 +46,14 @@ export function Navbar() {
                 <div className="max-w-content mx-auto px-6 flex items-center justify-between h-16">
                     {/* Logo */}
                     <Link href="/" className="group flex items-center gap-2.5">
-                        <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent font-display text-sm font-bold text-bg transition-transform group-hover:rotate-6">
-                            Z
-                        </span>
+                        <Image
+                            src="/images/logo.png"
+                            alt=""
+                            width={276}
+                            height={168}
+                            priority
+                            className="h-7 w-auto transition-transform group-hover:-translate-y-0.5"
+                        />
                         <span className="font-display text-base font-semibold tracking-tight text-text">
                             Zaid Azmy
                         </span>
