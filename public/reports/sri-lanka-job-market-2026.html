@@ -189,19 +189,25 @@ a:hover { color: var(--accent); }
 .stat .n { font-size: 12.4px; color: var(--ink-2); margin-top: 5px; line-height: 1.4; }
 
 /* ============================================================ SECTIONS */
-section { margin-top: 76px; }
-.sec-head { display: flex; flex-direction: column; gap: 8px; margin-bottom: 22px; }
+section { margin-top: 64px; }
+.sec-head { display: flex; flex-direction: column; gap: 7px; margin-bottom: 18px; }
 .sec-head .lede { font-size: 1.06rem; color: var(--ink-2); max-width: 66ch; margin: 4px 0 0; }
 
 /* ============================================================ INSTRUMENT */
-.instrument { border: 1px solid var(--rule); background: var(--surface); border-radius: 4px; box-shadow: var(--shadow); overflow: hidden; }
-.ctl { display: flex; flex-wrap: wrap; gap: 18px 26px; padding: 14px 16px; border-bottom: 1px solid var(--rule); background: var(--surface-2); align-items: flex-end; }
-.ctl-grp { display: flex; flex-direction: column; gap: 6px; }
+.instrument { border: 1px solid var(--rule); background: var(--surface); border-radius: 5px; box-shadow: var(--shadow); overflow: hidden; }
+/* A figure needs to carry its own title and attribution: people screenshot the
+   card on its own, and a crop with no caption is a chart with no provenance. */
+.fig-cap { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px 18px; padding: 13px 16px 12px; border-bottom: 1px solid var(--rule); }
+.fig-cap .ttl { font-family: var(--f-display); font-size: 17px; font-weight: 600; letter-spacing: -.011em; color: var(--ink); }
+.fig-cap .ttl b { font-weight: 600; color: var(--accent-ink); }
+.fig-cap .meta { font-family: var(--f-data); font-size: 11px; letter-spacing: .07em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ctl { display: flex; flex-wrap: wrap; gap: 11px 20px; padding: 10px 16px 11px; border-bottom: 1px solid var(--rule); background: var(--surface-2); align-items: flex-end; }
+.ctl-grp { display: flex; flex-direction: column; gap: 5px; }
 .ctl-grp > span { font-family: var(--f-data); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
 .seg { display: flex; flex-wrap: wrap; gap: 4px; }
 .seg button {
-  font: inherit; font-size: 13px; font-weight: 500; line-height: 1;
-  padding: 8px 11px; border: 1px solid var(--rule); background: var(--surface);
+  font: inherit; font-size: 12.5px; font-weight: 500; line-height: 1;
+  padding: 6px 10px; border: 1px solid var(--rule); background: var(--surface);
   color: var(--ink-2); border-radius: 3px; cursor: pointer;
   transition: background .12s, color .12s, border-color .12s;
 }
@@ -216,7 +222,7 @@ section { margin-top: 76px; }
 .tm-search { display: flex; flex-direction: column; gap: 6px; margin-left: auto; }
 .tm-search > span { font-family: var(--f-data); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; color: var(--muted); }
 .tm-search input {
-  font: inherit; font-size: 13px; padding: 7px 10px; width: 190px; max-width: 46vw;
+  font: inherit; font-size: 12.5px; padding: 6px 10px; width: 178px; max-width: 46vw;
   border: 1px solid var(--rule); border-radius: 3px; background: var(--surface); color: var(--ink);
 }
 .tm-search input::placeholder { color: var(--muted); }
@@ -261,8 +267,8 @@ section { margin-top: 76px; }
 }
 .tile:hover, .tile:focus-visible { filter: brightness(1.1) saturate(1.05); z-index: 3; }
 .tile[data-sel="1"] { box-shadow: inset 0 0 0 2px var(--surface), 0 0 0 2px var(--ink); z-index: 2; }
-.tile .tl { font-size: 12.6px; font-weight: 600; line-height: 1.18; letter-spacing: -.006em; display: block; }
-.tile .tv { font-family: var(--f-data); font-size: 11.4px; opacity: .92; display: block; margin-top: 2px; font-variant-numeric: tabular-nums; }
+.tile .tl { font-size: 13px; font-weight: 650; line-height: 1.16; letter-spacing: -.008em; display: block; }
+.tile .tv { font-family: var(--f-data); font-size: 11.4px; opacity: .95; display: block; margin-top: 2.5px; font-variant-numeric: tabular-nums; }
 .tile.dark-ink { color: #12100c; }
 .tile.tiny .tv { display: none; }
 .tile.micro .tl { font-size: 10.5px; }
@@ -378,6 +384,10 @@ footer.colophon { margin-top: 80px; border-top: 1px solid var(--rule); padding-t
   </div>
 
   <div class="instrument">
+    <div class="fig-cap">
+      <span class="ttl">Sri Lanka's <b>8.0 million jobs</b>, drawn to scale</span>
+      <span class="meta" id="fig-meta"></span>
+    </div>
     <div class="ctl">
       <div class="ctl-grp">
         <span>Break down by</span>
@@ -1000,7 +1010,9 @@ function buildContext(cells) {
 function drawTreemap() {
   const host = document.getElementById("treemap");
   const V = VIEWS[view];
-  host.style.height = (V.dense ? (window.innerWidth < 760 ? 900 : 700) : (window.innerWidth < 760 ? 620 : 520)) + "px";
+  // Sized so the whole figure — caption, controls, map, legend — clears a
+  // 900px-tall viewport, which is where most people screenshot it.
+  host.style.height = (V.dense ? (window.innerWidth < 760 ? 900 : 608) : (window.innerWidth < 760 ? 620 : 520)) + "px";
   host.innerHTML = "";
   const W = host.clientWidth, H = host.clientHeight;
   if (!W || !H) return;
@@ -1076,7 +1088,9 @@ function drawTreemap() {
     unemp: "Colour: that district's unemployment rate. Darker = higher."
   };
   document.getElementById("tm-note").textContent =
-    notes[metric] + "  Tile area ∝ persons employed, 2024. " + place.length + " tiles · " + V.source + ".";
+    notes[metric] + "  Tile area ∝ persons employed, 2024.";
+  document.getElementById("fig-meta").textContent =
+    place.length + " tiles · " + V.label + " · " + V.source;
 }
 
 function drawLegend(cells, ctx) {

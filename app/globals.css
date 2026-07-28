@@ -9,7 +9,7 @@
   --color-border: #242821;
   --color-text: #ECEAE1;
   --color-muted: #9CA091;
-  --color-faint: #6A6E61;
+  --color-faint: #7E8375;
   --color-accent: #CDEB45;
   --color-sand: #E7C89B;
   --color-jade: #3DD68C;
@@ -208,7 +208,7 @@ h1, h2, h3, h4 { letter-spacing: -0.02em; }
   line-height: 1.7;
 }
 .tiptap p.is-editor-empty:first-child::before {
-  color: #6A6E61;
+  color: #7E8375;
   content: attr(data-placeholder);
   float: left;
   height: 0;
