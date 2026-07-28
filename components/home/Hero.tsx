@@ -17,10 +17,14 @@ export function Hero() {
 
         const resize = () => {
             const dpr = window.devicePixelRatio || 1
-            canvas.width = window.innerWidth * dpr
-            canvas.height = window.innerHeight * dpr
-            canvas.style.width = `${window.innerWidth}px`
-            canvas.style.height = `${window.innerHeight}px`
+            // clientWidth excludes the scrollbar; innerWidth does not, and the few
+            // pixels of difference were enough to scroll the page sideways.
+            const w = document.documentElement.clientWidth
+            const h = window.innerHeight
+            canvas.width = w * dpr
+            canvas.height = h * dpr
+            canvas.style.width = `${w}px`
+            canvas.style.height = `${h}px`
         }
 
         const handleMouse = (e: MouseEvent) => {

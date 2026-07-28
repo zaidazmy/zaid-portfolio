@@ -12,7 +12,9 @@ const config: Config = {
         border:      '#242821',
         text:        '#ECEAE1',
         muted:       '#9CA091',
-        faint:       '#6A6E61',
+        faint:       '#7E8375', // lifted from #6A6E61: the old step read 3.4:1 on the
+                                // dark grounds, and it carries every small uppercase
+                                // label on the site. This clears 4.5:1 on all three.
         accent:      '#CDEB45', // signal lime — growth / AI
         'accent-dim':'#A7C238',
         sand:        '#E7C89B', // warm secondary

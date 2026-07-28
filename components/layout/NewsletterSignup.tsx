@@ -50,12 +50,15 @@ export function NewsletterSignup() {
                     placeholder="your@email.com"
                     aria-label="Email address"
                     required
-                    className="flex-1 bg-surface border border-border px-3 py-2 text-sm font-body text-text placeholder:text-muted focus:outline-none focus:border-accent transition-colors"
+                    /* min-w-0 lets the input shrink past its intrinsic size — without it
+                       a flex child keeps min-width:auto and pushes the footer wide enough
+                       to give the whole page a horizontal scrollbar. */
+                    className="min-w-0 flex-1 bg-surface border border-border px-3 py-2 text-sm font-body text-text placeholder:text-muted focus:outline-none focus:border-accent transition-colors"
                 />
                 <button
                     type="submit"
                     disabled={status === 'loading'}
-                    className="bg-accent text-black px-4 py-2 font-label text-xs uppercase tracking-wider hover:bg-accent/90 transition-colors disabled:opacity-60"
+                    className="shrink-0 bg-accent text-black px-4 py-2 font-label text-xs uppercase tracking-wider hover:bg-accent/90 transition-colors disabled:opacity-60"
                 >
                     {status === 'loading' ? <Loader2 className="w-4 h-4 animate-spin" /> : 'Subscribe'}
                 </button>
