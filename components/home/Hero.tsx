@@ -4,6 +4,7 @@ import { useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
 import { ArrowUpRight, ArrowDown } from 'lucide-react'
 import Link from 'next/link'
+import Image from 'next/image'
 
 export function Hero() {
     const canvasRef = useRef<HTMLCanvasElement>(null)
@@ -72,13 +73,35 @@ export function Hero() {
     }, [])
 
     return (
-        <section className="relative flex min-h-screen items-center overflow-hidden pt-16">
-            <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 z-0" />
-            <div className="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-bg/60 via-transparent to-bg" />
+        <section className="relative min-h-screen overflow-hidden pt-16 lg:flex lg:items-center">
+            {/* The dot field only runs across the copy side on desktop, so it never
+                adds noise on top of the photograph. */}
+            <canvas ref={canvasRef} className="pointer-events-none absolute inset-0 z-0 lg:right-[56%]" />
             <div className="pointer-events-none absolute -left-40 top-1/3 z-0 h-96 w-96 rounded-full bg-accent/10 blur-[120px]" />
 
-            <div className="relative z-10 mx-auto w-full max-w-content px-6">
-                <div className="max-w-4xl">
+            {/* Hero photograph. The subject sits right of centre with clean negative
+                space to their left, so on desktop the photo runs full-bleed and the
+                copy is set into that empty half. Below lg the frame is too narrow for
+                that, so the photo takes the top band and the copy sits underneath it
+                on clean ground rather than across the subject's face. */}
+            <div className="absolute inset-x-0 top-16 z-[1] h-[42vh] lg:inset-0 lg:h-auto">
+                <Image
+                    src="/images/hero-banner.jpg"
+                    alt="Zaid Azmy wearing a VR headset, lit in signal lime"
+                    fill
+                    priority
+                    sizes="100vw"
+                    className="object-cover object-[80%_center] lg:object-center"
+                />
+                {/* desktop: darken the photo's own empty left half, no visible seam */}
+                <div className="pointer-events-none absolute inset-0 hidden bg-gradient-to-r from-bg from-25% via-bg/80 via-45% to-transparent lg:block" />
+                {/* mobile: dissolve the foot of the photo into the page */}
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-2/3 bg-gradient-to-t from-bg via-bg/70 to-transparent lg:hidden" />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-bg to-transparent" />
+            </div>
+
+            <div className="relative z-10 mx-auto w-full max-w-content px-6 pt-[calc(42vh+1rem)] pb-28 lg:pt-0 lg:pb-0">
+                <div className="max-w-2xl lg:max-w-[48%]">
                     <motion.div
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
@@ -98,7 +121,7 @@ export function Hero() {
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                        className="font-display text-[clamp(2.6rem,8.5vw,6.5rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-text"
+                        className="font-display text-[clamp(2.4rem,6.4vw,4.9rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-text"
                     >
                         I help businesses{' '}
                         <span className="font-heading font-normal italic text-accent">grow</span>
@@ -109,7 +132,7 @@ export function Hero() {
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.6, delay: 0.45 }}
-                        className="mt-7 max-w-xl font-body text-base leading-relaxed text-muted md:text-lg"
+                        className="mt-7 max-w-xl font-body text-base leading-relaxed text-muted md:text-lg lg:max-w-md"
                     >
                         I turn complex ideas into clear products and brands — then fold AI into
                         every workflow to ship faster and smarter. Design × strategy × automation,
@@ -155,7 +178,7 @@ export function Hero() {
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
                 transition={{ delay: 1.4 }}
-                className="absolute bottom-8 left-1/2 z-10 flex -translate-x-1/2 flex-col items-center gap-1"
+                className="absolute bottom-8 left-1/2 z-10 hidden -translate-x-1/2 lg:flex flex-col items-center gap-1 lg:left-[max(1.5rem,calc(50vw-600px+1.5rem))] lg:translate-x-0 lg:items-start"
             >
                 <span className="font-label text-[9px] uppercase tracking-[0.3em] text-faint">Scroll</span>
                 <motion.div animate={{ y: [0, 6, 0] }} transition={{ repeat: Infinity, duration: 2, ease: 'easeInOut' }}>

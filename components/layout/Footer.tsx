@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 import { Linkedin, Mail, Twitter, ArrowUpRight } from 'lucide-react'
 import { NewsletterSignup } from './NewsletterSignup'
 import { profile, hira } from '@/lib/content/site'
@@ -26,9 +27,13 @@ export function Footer() {
                     {/* Brand */}
                     <div className="md:col-span-5">
                         <div className="mb-3 flex items-center gap-2.5">
-                            <span className="flex h-7 w-7 items-center justify-center rounded-md bg-accent font-display text-sm font-bold text-bg">
-                                Z
-                            </span>
+                            <Image
+                                src="/images/logo.png"
+                                alt=""
+                                width={276}
+                                height={168}
+                                className="h-8 w-auto"
+                            />
                             <span className="font-display text-lg font-semibold text-text">Zaid Azmy</span>
                         </div>
                         <p className="mb-6 max-w-xs font-body text-sm leading-relaxed text-muted">
