@@ -155,6 +155,7 @@ export const experience: ExperienceItem[] = [
 export const nav = [
   { href: '/case-studies', label: 'Work' },
   { href: '/#hira', label: 'Hira' },
+  { href: '/research', label: 'Research' },
   { href: '/services', label: 'Services' },
   { href: '/about', label: 'About' },
   { href: '/blog', label: 'Journal' },
