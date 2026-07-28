@@ -19,11 +19,20 @@ export async function generateMetadata({
     return {
         title: pub.title,
         description: pub.summary,
+        alternates: { canonical: `/research/${pub.slug}` },
         openGraph: {
             title: pub.title,
             description: pub.summary,
             type: 'article',
             publishedTime: pub.published,
+            url: `/research/${pub.slug}`,
+            images: [{ url: '/images/hero-banner.jpg', width: 1672, height: 941, alt: pub.title }],
+        },
+        twitter: {
+            card: 'summary_large_image',
+            title: pub.title,
+            description: pub.summary,
+            images: ['/images/hero-banner.jpg'],
         },
     }
 }

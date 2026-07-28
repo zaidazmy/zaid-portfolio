@@ -1,3 +1,5 @@
+import { siteUrl } from './site'
+
 export type ResearchKind = 'Interactive report' | 'Data analysis' | 'Field note'
 
 export interface ResearchFinding {
@@ -157,8 +159,7 @@ export const researchPublications: ResearchPublication[] = [
       },
     ],
     reportHref: '/reports/sri-lanka-job-market-2026.html',
-    citation:
-      'Azmy, Z. (2026). Sri Lanka Job Market Visualizer: an evidence review of the national employment structure. Retrieved from https://zaidazmy.com/research/sri-lanka-job-market-2026',
+    citation: `Azmy, Z. (2026). Sri Lanka Job Market Visualizer: an evidence review of the national employment structure. Retrieved from ${siteUrl}/research/sri-lanka-job-market-2026`,
     accent: '#CDEB45',
     featured: true,
   },

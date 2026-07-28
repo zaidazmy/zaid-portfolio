@@ -1,3 +1,15 @@
+/**
+ * Canonical origin, used for metadata, citations and the static report.
+ * Point NEXT_PUBLIC_SITE_URL at a custom domain once one is live; the default
+ * is the current production deployment. Only https values are honoured, so a
+ * localhost value in .env.local can't leak into production metadata.
+ */
+const envSiteUrl = process.env.NEXT_PUBLIC_SITE_URL
+export const siteUrl =
+  envSiteUrl && envSiteUrl.startsWith('https://')
+    ? envSiteUrl.replace(/\/+$/, '')
+    : 'https://zaid-portfolio-gby6.vercel.app'
+
 export const profile = {
   name: 'Zaid Azmy',
   role: 'AI Consultant & Growth Strategist',
