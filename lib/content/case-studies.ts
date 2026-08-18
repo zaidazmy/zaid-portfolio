@@ -1,8 +1,8 @@
 export type CaseCategory =
-  | 'AI & Automation'
-  | 'Product'
-  | 'Full-Stack'
+  | 'Learning Design'
   | 'Brand & Design'
+  | 'Product & UI'
+  | 'Systems & Automation'
 
 export interface CaseMetric {
   value: string
@@ -16,7 +16,7 @@ export interface CaseStudy {
   kicker: string
   categories: CaseCategory[]
   year: string
-  status: 'Live' | 'In progress' | 'Shipped' | 'Released'
+  status: 'Live' | 'In progress' | 'Shipped' | 'Released' | 'Delivered'
   role: string
   timeframe: string
   summary: string
@@ -31,6 +31,8 @@ export interface CaseStudy {
   accent: string
   /** visual mockup archetype rendered by <CaseVisual /> */
   visual: 'app' | 'directory' | 'dashboard' | 'chat' | 'desktop' | 'brand' | 'book'
+  /** caption printed on the mockup, where the archetype shows one */
+  visualCaption?: string
   /** real cover image (falls back to the mockup when absent) */
   cover?: string
   /** portrait cover (phone screenshots) — shown contained on cards; also drives gallery layout */
@@ -43,266 +45,52 @@ export interface CaseStudy {
   flagship?: boolean
 }
 
+/**
+ * Ordered deliberately. The flagship shipped product leads, the two pieces of
+ * learning- and event-design evidence follow, and the smaller supporting work
+ * sits underneath. Organisation names are kept neutral by design — the work,
+ * its function and its scale are the claims; the names come out in interview.
+ */
 export const caseStudies: CaseStudy[] = [
   {
-    slug: 'hira',
-    title: 'Hira',
-    tagline: 'A digital home for Muslims — my startup, rooted in balance.',
-    kicker: 'Founder & Creator',
-    categories: ['Product', 'Brand & Design', 'AI & Automation'],
-    year: '2026',
-    status: 'Live',
-    role: 'Founder — brand, product & engineering',
-    timeframe: '2025 — Present',
-    summary:
-      'Hira is a nature-driven, deliberate lifestyle brand building calm digital tools for daily faith. Its first product, Ma\'thurat Global, is a free morning & evening adhkar app with authentic translations in eight languages — including Tamil and Sinhala — streaks that build the habit, and hands-free audio.',
-    problem:
-      'Existing adhkar apps are cluttered, ad-heavy, and English- or Arabic-only — leaving millions of Tamil and Sinhala speakers without a beautiful, trustworthy daily companion. Faith tools rarely feel considered; they feel like utilities.',
-    approach:
-      'I built Hira as a brand first — an ethos of small, thoughtful drops over hype — then designed the product to match: a restrained palette, editorial typography, offline-first audio, and translations verified for authenticity. I own it end to end: brand strategy, UI/UX, the app, and the marketing site.',
-    outcome:
-      'Ma\'thurat Global is live and in beta with early testers, the brand site ships at hiracircle.com, and Hira is positioned as an ongoing product studio rather than a one-off app.',
-    contributions: [
-      'Defined the brand ethos, name and “rooted in balance” positioning',
-      'Designed the fingerprint-and-roots mark and full identity system',
-      'Set the visual language — palette, typography and voice',
-      'Built and shipped the marketing site at hiracircle.com',
-      'Directs product strategy, starting with Ma\'thurat Global',
-    ],
-    highlights: [
-      'A distinctive fingerprint-and-roots brand mark',
-      'A calm, nature-driven identity system',
-      '“Rooted in balance” — small, deliberate drops over hype',
-      'First product shipped: Ma\'thurat Global',
-    ],
-    metrics: [
-      { value: 'Live', label: 'hiracircle.com' },
-      { value: '1st', label: 'Ma\'thurat Global shipped' },
-      { value: 'Studio', label: 'Not a one-off app' },
-    ],
-    stack: ['Brand Identity', 'Figma', 'React Native', 'Web', 'Netlify'],
-    links: [
-      { label: 'Visit hiracircle.com', href: 'https://hiracircle.com', external: true },
-      { label: 'See Ma\'thurat Global', href: '/case-studies/mathurat-global' },
-    ],
-    accent: '#3DD68C',
-    visual: 'brand',
-    cover: '/images/cases/hira/brand-cover.jpg',
-    coverWide: true,
-    gallery: [
-      '/images/cases/hira/brand-mark.jpg',
-      '/images/cases/hira/brand-lockup.jpg',
-    ],
-    featured: true,
-    flagship: true,
-  },
-  {
-    slug: 'jamath-operations-system',
-    title: 'JOS — Jamath Operations System',
-    tagline: 'An AI-first operating system for a whole community organisation.',
-    kicker: 'Product Architect & Builder',
-    categories: ['AI & Automation', 'Full-Stack'],
-    year: '2026',
-    status: 'In progress',
-    role: 'Architecture, product design & build',
-    timeframe: '2025 — Present',
-    summary:
-      'JOS runs an entire community branch from one place: ten department "wings" spanning members, events, finance, tasks, minutes, facilities and more. It is English-first and AI-first — a single ✦ command lets anyone book rooms, record contributions, send reminders or draft reports just by asking.',
-    problem:
-      'A large volunteer organisation ran on spreadsheets, WhatsApp groups and paper — with members ranging from tech-savvy admins to elderly caretakers. No single tool could serve all of them or keep records honest across ten departments.',
-    approach:
-      'I designed a role-scoped SPA where the whole UI re-scopes per person, and layered a multi-channel access layer on top — a WhatsApp bot, SMS fallback, kiosk mode and printed outputs — so non-technical members never touch the app. An AI command bar and a photo → OCR → AI minutes pipeline turn plain requests into structured records and tasks.',
-    outcome:
-      'JOS reached v3.1 with 18 modules including rooms & facility booking, conflict-aware scheduling, trilingual UI, and one-tap Google Workspace sync — running on seeded demo data with a production adapter ready to swap in.',
-    contributions: [
-      'Architected the 10-wing, role-scoped data and permission model',
-      'Built the ask-anything AI command layer on the Claude API',
-      'Designed the WhatsApp / SMS / kiosk multi-channel access layer',
-      'Implemented conflict-aware room booking and approvals',
-      'Built the minutes photo → OCR → AI → tasks automation',
-    ],
-    highlights: [
-      'One ✦ command to do anything, in plain language',
-      'Whole UI re-scopes per role — super admin to elderly member',
-      'Trilingual (English / தமிழ் / සිංහල) with large-text mode',
-      'One-tap Google Drive, Calendar, Sheets & Gmail sync',
-    ],
-    metrics: [
-      { value: '18', label: 'Modules' },
-      { value: '10', label: 'Department wings' },
-      { value: '3', label: 'Languages' },
-    ],
-    stack: ['JavaScript SPA', 'PWA', 'Claude API', 'Google Workspace', 'WhatsApp'],
-    links: [],
-    accent: '#CDEB45',
-    visual: 'dashboard',
-    featured: true,
-  },
-  {
-    slug: 'whatsapp-ai-assistant',
-    title: 'WhatsApp AI Assistant',
-    tagline: 'One grounded bot, sold to many businesses — data, not code, scales it.',
-    kicker: 'AI Product & Engineering',
-    categories: ['AI & Automation'],
-    year: '2026',
-    status: 'Shipped',
-    role: 'Product design & full build',
-    timeframe: '2026',
-    summary:
-      'A multi-tenant WhatsApp FAQ assistant where one codebase answers customer questions for many businesses. Each client is a row in the database plus its own FAQ content — clients 2, 3 and 10 get a new row, not new code. Claude answers strictly from that business\'s data, never guessing.',
-    problem:
-      'Small businesses want instant WhatsApp answers but can\'t afford bespoke bots, and generic chatbots hallucinate — dangerous when the answer is a price, a policy or an address.',
-    approach:
-      'I made business_id the entire multi-tenancy model: every FAQ read is scoped by it, so Claude physically cannot see another client\'s data. Answers are grounded in retrieved FAQs with an explicit "don\'t guess" contract, verified by a 20-question grounding suite inside a 79-test harness. It runs end to end with zero credentials for instant demos.',
-    outcome:
-      'A productised, sell-then-retain offering: demo on Twilio, onboard a business as a database row, convert to a monthly retainer — with grounding guarantees that make it safe to put in front of real customers.',
-    contributions: [
-      'Designed the multi-tenant, business_id-scoped data model',
-      'Built the grounded answering pipeline on Claude',
-      'Wrote the 79-test suite incl. a 20-question grounding eval',
-      'Built the Twilio webhook flow and browser demo',
-      'Packaged it as a repeatable client-onboarding product',
-    ],
-    highlights: [
-      'True multi-tenancy — one codebase, unlimited clients',
-      'Grounded answers only; refuses to guess off-book',
-      'Zero-credential in-memory demo mode',
-      '79 automated tests, including a grounding suite',
-    ],
-    metrics: [
-      { value: 'Multi', label: 'Tenant by design' },
-      { value: '79', label: 'Automated tests' },
-      { value: '0', label: 'Creds to demo' },
-    ],
-    stack: ['Python', 'FastAPI', 'Claude', 'Twilio', 'SQLite / Postgres'],
-    links: [],
-    accent: '#3DD68C',
-    visual: 'chat',
-    featured: true,
-  },
-  {
-    slug: 'slji-hr-app',
-    title: 'SLJI HR Management App',
-    tagline: 'A secure member directory & operations app for a member organisation.',
-    kicker: 'Full-Stack Product',
-    categories: ['Full-Stack', 'Product'],
-    year: '2026',
-    status: 'Shipped',
-    role: 'Product design & full build',
-    timeframe: '2025 — 2026',
-    summary:
-      'A React Native app backed by Supabase for private member profiles, role-based access, worker classification, group management, program attendance, monthly contribution tracking, photos, CSV exports and a one-time Google Sheet migration.',
-    problem:
-      'Member records lived in a sprawling Google Sheet — no access control, no attendance logic, no contribution history, and no safe way for coordinators to update data on the move.',
-    approach:
-      'I mapped the sheet into a proper schema with Supabase Row-Level Security and three roles (super_admin, coordinator, viewer). Attendance handles monthly, weekly and custom programs with informed misses and consecutive-miss follow-up flags; contributions run in monthly cycles with paid/pending lists and per-member history charts.',
-    outcome:
-      'A secure, role-aware mobile app with super-admin reports, CSV exports and a scripted one-time migration off the legacy sheet — RLS policies and storage rules included.',
-    contributions: [
-      'Designed the schema, RLS policies and storage bucket rules',
-      'Built the role-aware directory, forms and attendance engine',
-      'Implemented monthly contribution cycles and history charts',
-      'Wrote the CSV migration off the legacy Google Sheet',
-      'Built super-admin reports and CSV export edge functions',
-    ],
-    highlights: [
-      'Three-tier role-based access with Supabase RLS',
-      'Attendance with informed misses & follow-up flags',
-      'Monthly contribution cycles and member history charts',
-      'One-time Google Sheet migration + CSV exports',
-    ],
-    metrics: [
-      { value: '3', label: 'Access roles' },
-      { value: 'RLS', label: 'Row-level secured' },
-      { value: 'Mobile', label: 'iOS & Android' },
-    ],
-    stack: ['React Native', 'Expo', 'Supabase', 'PostgreSQL', 'RLS'],
-    links: [],
-    accent: '#CDEB45',
-    visual: 'directory',
-    featured: true,
-  },
-  {
-    slug: 'slji-inventory-system',
-    title: 'SLJI Inventory System',
-    tagline: 'A rugged, offline-first Windows app for equipment lending.',
-    kicker: 'Desktop Product',
-    categories: ['Full-Stack'],
-    year: '2025',
-    status: 'Shipped',
-    role: 'Design, build & packaging',
-    timeframe: '2025',
-    summary:
-      'A native offline Windows desktop application that tracks handicap-equipment inventory, borrower contacts, loans and returns, due reminders, donations, reports and database backups — running entirely without an internet connection.',
-    problem:
-      'A community equipment-lending service needed reliable tracking, but the venue had no dependable internet and volunteers used older, low-spec Windows machines. A cloud app was a non-starter.',
-    approach:
-      'I built a native Python desktop app on a local SQLite database, deliberately targeting 32-bit Python 3.8 for maximum compatibility with old hardware. A one-double-click pipeline finds a working Python, installs dependencies, runs PyInstaller and compiles a per-user Inno Setup installer — no admin rights required.',
-    outcome:
-      'A dependable, self-contained tool with loans, returns, due reminders, donations, reports and one-click database backups — installable on any Windows machine by non-technical staff.',
-    contributions: [
-      'Designed the offline SQLite data model and UI',
-      'Built loans, returns, reminders, donations and reporting',
-      'Implemented one-click database backup & restore',
-      'Engineered the 32-bit build + Inno Setup installer pipeline',
-    ],
-    highlights: [
-      'Fully offline — no internet, no accounts',
-      'One double-click build to a signed installer',
-      '32-bit target for old, low-spec hardware',
-      'Due reminders, donations, reports & backups',
-    ],
-    metrics: [
-      { value: 'Offline', label: 'First & always' },
-      { value: 'SQLite', label: 'Local database' },
-      { value: '1-click', label: 'Installer build' },
-    ],
-    stack: ['Python', 'SQLite', 'PyInstaller', 'Inno Setup'],
-    links: [],
-    accent: '#E7C89B',
-    visual: 'desktop',
-    featured: false,
-  },
-  {
     slug: 'mathurat-global',
-    title: 'Ma\'thurat Global',
-    tagline: 'Hira\'s flagship — the daily adhkar, made beautiful.',
-    kicker: 'Product Design & Engineering',
-    categories: ['Product', 'Brand & Design'],
+    title: 'Ma\'thurat',
+    tagline:
+      'A daily companion app, designed and shipped — localized into 8 languages, in daily use internationally.',
+    kicker: 'Designer & Builder',
+    categories: ['Product & UI', 'Brand & Design'],
     year: '2026',
     status: 'Live',
     role: 'Product design & full build',
     timeframe: '2025 — Present',
     summary:
-      'Ma\'thurat Global is Hira\'s flagship app: a free morning & evening adhkar companion with authentic translations in eight languages — including Tamil and Sinhala — a hands-free Flow Mode, mood-based du\'a, streaks and gentle reminders that turn daily remembrance into a habit you keep.',
+      'Ma\'thurat is a free morning and evening companion app with verified translations in eight languages — including Tamil and Sinhala — a hands-free Flow Mode, mood-based selections, streaks and gentle reminders. I owned the full arc: concept, UX, visual design, content structure, localization and release.',
     problem:
-      'Most adhkar apps are cluttered, ad-heavy and English- or Arabic-only, leaving millions of Tamil and Sinhala speakers without a calm, trustworthy daily companion — and almost none feel genuinely well-designed.',
+      'The existing apps in this category are cluttered, ad-heavy and English- or Arabic-only, which leaves millions of Tamil and Sinhala speakers without a calm, trustworthy daily companion. Almost none of them are designed with any care — they are utilities where they should be objects people keep.',
     approach:
-      'I designed and built the app end to end in React Native / Expo: a distraction-free reader with legible Arabic and verified 8-language translations, a hands-free Flow Mode that auto-plays and keeps the screen awake, and a “how are you feeling?” layer that surfaces the right du\'a for the moment. Shipped as a signed Android release with a full Play listing.',
+      'I treated it as a content-design problem first and an interface problem second. The text had to be structured before it could be laid out: eight parallel translations, each verified, each with its own line-length and legibility behaviour, all sharing one reading layout. Then a distraction-free reader with legible Arabic, a hands-free Flow Mode that auto-plays and keeps the screen awake, and a "how are you feeling?" layer that surfaces the right passage for the moment. Built end to end in React Native / Expo and shipped as a signed Android release with a full store listing.',
     outcome:
-      'A shipped, signed 1.0 Android app — live under the Hira brand and in beta with early testers. Free, with no ads, ever.',
+      'A shipped, signed 1.0 in daily use internationally. Free, with no ads. It is the clearest single piece of evidence for what I do: the content and the container designed by the same person.',
     contributions: [
       'Designed the full product UX and reading experience',
+      'Structured and verified content across 8 languages',
       'Built the app end to end in React Native / Expo',
-      'Built Flow Mode (hands-free audio) and mood-based du\'a',
-      'Authored and verified translations across 8 languages',
-      'Shipped the signed release and Play Store listing',
+      'Built Flow Mode (hands-free audio) and the mood-based layer',
+      'Shipped the signed release and store listing',
     ],
     highlights: [
-      'Morning & evening adhkar in 8 languages (incl. Tamil & Sinhala)',
-      'Flow Mode — hands-free, screen-awake audio playback',
-      '“Are you feeling?” mood-based du\'a for every moment',
-      'Streaks, reminders & wellbeing check-ins — free, no ads',
+      'Localized into 8 languages, including Tamil and Sinhala',
+      'One reading layout that holds eight parallel scripts',
+      'Flow Mode — hands-free, screen-awake playback',
+      'Free, no ads — in daily use internationally',
     ],
     metrics: [
       { value: '8', label: 'Languages' },
       { value: 'v1.0', label: 'Signed release' },
       { value: 'Free', label: 'No ads, ever' },
     ],
-    stack: ['React Native', 'Expo', 'Supabase', 'Android'],
-    links: [
-      { label: 'Visit hiracircle.com', href: 'https://hiracircle.com', external: true },
-    ],
+    stack: ['Product Design', 'Figma', 'React Native', 'Expo', 'Localization'],
+    links: [],
     accent: '#3DD68C',
     visual: 'app',
     cover: '/images/cases/masoorat/banner.jpg',
@@ -315,41 +103,130 @@ export const caseStudies: CaseStudy[] = [
       '/images/cases/masoorat/4.jpg',
       '/images/cases/masoorat/tablet-home.jpg',
     ],
-    featured: false,
+    featured: true,
+    flagship: true,
+  },
+  {
+    slug: 'national-conference',
+    title: 'National Annual Conference',
+    tagline:
+      'One identity carried across print, a physical venue and video — at national scale.',
+    kicker: 'Design Lead',
+    categories: ['Brand & Design'],
+    year: '2026',
+    status: 'Delivered',
+    role: 'Design lead — identity, print, environment, video',
+    timeframe: '2026',
+    summary:
+      'I led design for the annual national conference of a national community development organization: the event identity, the print collateral, the environmental graphics that dressed the venue, and the video. A one-time national assignment, selected from outside the branch I normally work in.',
+    problem:
+      'A national annual conference has to read as one event across surfaces that behave nothing like each other — a programme booklet held at arm\'s length, a stage backdrop read from thirty metres, a video watched on a phone. Handled piecemeal, each surface drifts, and the event stops looking like one thing.',
+    approach:
+      'I built the identity as a system rather than a logo — a mark, a type hierarchy and a colour discipline defined once, then specified separately for each surface with its own scale and contrast rules. Print collateral and signage were drawn from the same kit, so the booklet, the banners and the stage graphics were recognisably the same event at three very different reading distances. The video used the same type system in motion.',
+    outcome:
+      'A conference that held one visual identity from the printed programme to the stage to the closing video — delivered on a fixed date that could not move.',
+    contributions: [
+      'Designed the event identity and its application system',
+      'Designed the print collateral — programme, passes, campaign material',
+      'Designed the environmental graphics dressing the venue',
+      'Directed and produced the event video',
+      'Held the system consistent across every surface and supplier',
+    ],
+    highlights: [
+      'One identity system, four very different media',
+      'Environmental graphics specified for long-distance reading',
+      'Print, signage and video drawn from a single kit',
+      'A national-scale project, delivered to a fixed date',
+    ],
+    metrics: [
+      { value: 'National', label: 'Scale' },
+      { value: '4', label: 'Media directed' },
+      { value: 'Lead', label: 'Design role' },
+    ],
+    stack: ['Brand Identity', 'Illustrator', 'InDesign', 'Environmental Graphics', 'Premiere Pro'],
+    links: [],
+    accent: '#CDEB45',
+    visual: 'brand',
+    featured: true,
+  },
+  {
+    slug: 'learning-materials',
+    title: 'Curriculum & Learning Materials',
+    tagline:
+      'Structure, sequence and materials for a grades 6–9 programme — the content and the container.',
+    kicker: 'Instructional & Material Design',
+    categories: ['Learning Design'],
+    year: '2026',
+    status: 'In progress',
+    role: 'Curriculum structure, material design & delivery',
+    timeframe: '2023 — Present',
+    summary:
+      'I develop the curriculum for a youth education programme covering grades 6–9 — what gets taught, in what order, and what a teacher physically hands to a student — and then design those materials myself. It is the work I have circled for a decade under other names, and the lane this site is pointed at.',
+    problem:
+      'Most educational material in this space fails at the structure, not the surface. The sequence is inherited rather than designed, each teacher rebuilds their own handouts, and nothing is reusable — so quality depends entirely on who happens to be teaching that week.',
+    approach:
+      'I start where instructional design actually starts: hold the whole domain, find its structure, and decide the order a beginner can walk through it. Then the materials — templates a teacher can fill rather than one-off artefacts, designed so the format itself keeps the sequence intact. Earlier, at Skills Master Studios, I ran the same loop end to end as course coordinator and trainer: designed the programme, made the materials, then taught from them and watched where they broke.',
+    outcome:
+      'A grades 6–9 structure in active development with materials designed against it; a 5-day residential training programme managed end to end as manager and agenda coordinator; and skills-development and values programmes previously designed and delivered in person.',
+    contributions: [
+      'Developed the grades 6–9 curriculum structure and sequence',
+      'Designed the learning materials against that structure',
+      'Built reusable templates so materials stay consistent between teachers',
+      'Managed a 5-day residential training programme end to end',
+      'Previously designed and taught skills-development and values programmes',
+    ],
+    highlights: [
+      'Structure first, then materials — by the same person',
+      'Templates a teacher fills, not artefacts a teacher rebuilds',
+      'A 5-day residential programme, managed end to end',
+      'Taught from my own materials — and revised them from that',
+    ],
+    metrics: [
+      { value: '6–9', label: 'Grades covered' },
+      { value: '5-day', label: 'Residential programme' },
+      { value: 'End to end', label: 'Structure → materials → room' },
+    ],
+    stack: ['Instructional Design', 'Curriculum Development', 'InDesign', 'Figma', 'Training Delivery'],
+    links: [],
+    accent: '#E7C89B',
+    visual: 'book',
+    visualCaption: 'Grades 6–9',
+    featured: true,
   },
   {
     slug: 'al-mathurat-premium-book',
     title: 'Al-Ma\'thurat — Premium Editions',
     tagline: 'A pocket devotional, redrawn as a premium object.',
     kicker: 'Editorial & Print Design',
-    categories: ['Brand & Design'],
+    categories: ['Brand & Design', 'Learning Design'],
     year: '2024',
     status: 'Released',
     role: 'Layout & book design',
     timeframe: '2024 — 2025',
     summary:
-      'A set of premium print and digital editions of Al-Ma\'thurat — pocket and B6 formats with refreshed covers, considered typography and a digital PDF edition — designed so a daily devotional feels like something worth keeping.',
+      'A set of premium print and digital editions — pocket and B6 formats with refreshed covers, considered typography and a digital PDF edition — designed so a daily text feels like something worth keeping.',
     problem:
-      'Most printed adhkar booklets are cramped and utilitarian. The text deserved typographic care, comfortable margins and covers that felt intentional.',
+      'Most printed booklets in this category are cramped and utilitarian. The text deserved typographic care, comfortable margins and covers that felt intentional.',
     approach:
-      'I set the Arabic and translation type carefully across multiple trim sizes, designed front and back covers, and produced print-ready and digital PDF masters for premium pocket and B6 editions.',
+      'I set the Arabic and the translation carefully across multiple trim sizes — the hard part is holding one reading rhythm when the measure changes — then designed front and back covers and produced print-ready and digital masters for each edition.',
     outcome:
-      'A cohesive family of premium editions — pocket, B6 and a digital version — ready for print, sharing the design DNA that runs through Ma\'thurat Global and Hira.',
+      'A cohesive family of editions — pocket, B6 and digital — ready for print, sharing the design DNA that later ran through the app.',
     contributions: [
       'Designed multi-format book layouts and typography',
-      'Created updated front & back cover artwork',
+      'Held one reading rhythm across three trim sizes',
+      'Created updated front and back cover artwork',
       'Produced print-ready and digital PDF masters',
     ],
     highlights: [
       'Pocket, B6 and digital editions',
-      'Editorial Arabic + translation typesetting',
+      'Bilingual typesetting across changing measures',
       'Print-ready premium covers',
     ],
     metrics: [
       { value: '3', label: 'Editions' },
       { value: 'Print', label: '+ digital masters' },
     ],
-    stack: ['Adobe InDesign', 'Illustrator', 'Typography', 'Print'],
+    stack: ['Adobe InDesign', 'Illustrator', 'Typography', 'Print Production'],
     links: [],
     accent: '#E7C89B',
     visual: 'book',
@@ -357,6 +234,95 @@ export const caseStudies: CaseStudy[] = [
     gallery: [
       '/images/cases/al-mathurat-premium-book/front.jpg',
       '/images/cases/al-mathurat-premium-book/back.jpg',
+    ],
+    featured: true,
+  },
+  {
+    slug: 'internal-tools',
+    title: 'Internal Tools & Automation',
+    tagline:
+      'Small systems built to fix a process rather than decorate it — so the design work has room.',
+    kicker: 'Systems & Automation',
+    categories: ['Systems & Automation'],
+    year: '2025 — 2026',
+    status: 'Shipped',
+    role: 'Design & build',
+    timeframe: '2025 — 2026',
+    summary:
+      'Not headline acts — evidence of range. When a recurring process is eating the week, I build the thing that removes it: form-and-script automation for repeating admin, a role-scoped member directory app, an offline equipment-lending tool, and a grounded WhatsApp assistant that answers strictly from a business\'s own FAQ content.',
+    problem:
+      'Design work gets squeezed out by recurring operational load — the same forms, the same records, the same questions answered by hand every week. That load is a design problem too; it is just not a visual one.',
+    approach:
+      'I automate my own workload to make room for the design work. Recurring branch workflows run on Google Forms and Apps Script. Member records moved off a sprawling spreadsheet into a role-scoped mobile app with row-level security and three access tiers. An equipment-lending service that had no dependable internet got a native offline desktop tool on a local database, packaged so non-technical staff could install it themselves. A multi-tenant WhatsApp assistant answers from retrieved FAQ content only, with an explicit refusal contract so it cannot invent a price or a policy.',
+    outcome:
+      'Recurring workflows off my desk, records that hold, and a demonstrated habit of fixing the process instead of absorbing it. AI does the template and production work; my hands do anything that carries the brand.',
+    contributions: [
+      'Automated recurring branch workflows with Google Forms and Apps Script',
+      'Designed and built a role-scoped member directory app with row-level security',
+      'Built an offline equipment-lending desktop tool and its installer',
+      'Built a grounded, multi-tenant WhatsApp FAQ assistant',
+    ],
+    highlights: [
+      'Automation that buys back time for design work',
+      'Three access tiers, enforced at the database',
+      'Offline-first where the venue had no reliable internet',
+      'Grounded answers only — the assistant refuses to guess',
+    ],
+    metrics: [
+      { value: '4', label: 'Internal systems' },
+      { value: 'Offline', label: 'Where the site demanded it' },
+      { value: 'Grounded', label: 'No invented answers' },
+    ],
+    stack: ['Google Apps Script', 'React Native', 'Supabase', 'Python', 'Claude API'],
+    links: [],
+    accent: '#CDEB45',
+    visual: 'dashboard',
+    featured: false,
+  },
+  {
+    slug: 'hira',
+    title: 'Hira',
+    tagline: 'An independent brand project, run part-time.',
+    kicker: 'Independent project',
+    categories: ['Brand & Design'],
+    year: '2026',
+    status: 'Live',
+    role: 'Identity & product design',
+    timeframe: '2026 — Present',
+    summary:
+      'A small, deliberate lifestyle brand project — identity, product design and first releases. It is a side project, kept in proportion: Ma\'thurat came out of it, and that app is the part worth looking at.',
+    problem:
+      'A place to keep the work that does not belong to a client — a mark, a palette and a voice of my own to design against.',
+    approach:
+      'Brand first: a fingerprint-and-roots mark, a restrained nature-driven palette, editorial typography, and a rule of small deliberate releases over launches.',
+    outcome:
+      'An identity system and a marketing site, with one shipped product to its name.',
+    contributions: [
+      'Designed the fingerprint-and-roots mark and identity system',
+      'Set the visual language — palette, typography and voice',
+      'Built the marketing site',
+    ],
+    highlights: [
+      'A distinctive brand mark and identity system',
+      'Small, deliberate releases over launches',
+      'One shipped product: Ma\'thurat',
+    ],
+    metrics: [
+      { value: 'Part-time', label: 'Side project' },
+      { value: '1', label: 'Product shipped' },
+    ],
+    stack: ['Brand Identity', 'Figma', 'Web'],
+    links: [
+      { label: 'Visit hiracircle.com', href: 'https://hiracircle.com', external: true },
+      { label: 'See Ma\'thurat', href: '/case-studies/mathurat-global' },
+    ],
+    accent: '#3DD68C',
+    visual: 'brand',
+    cover: '/images/cases/hira/brand-cover.jpg',
+    coverWide: true,
+    gallery: [
+      '/images/cases/hira/brand-mark.jpg',
+      '/images/cases/hira/brand-lockup.jpg',
     ],
     featured: false,
   },
@@ -378,9 +344,16 @@ export function getFlagship() {
   return caseStudies.find((c) => c.flagship) ?? caseStudies[0]
 }
 
+/** Look a case study up by slug, for the hand-picked homepage sections. */
+export function getCaseStudies(...slugs: string[]) {
+  return slugs
+    .map((slug) => caseStudies.find((c) => c.slug === slug))
+    .filter((c): c is CaseStudy => Boolean(c))
+}
+
 export const caseCategories: CaseCategory[] = [
-  'AI & Automation',
-  'Product',
-  'Full-Stack',
+  'Learning Design',
   'Brand & Design',
+  'Product & UI',
+  'Systems & Automation',
 ]

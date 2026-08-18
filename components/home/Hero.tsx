@@ -114,10 +114,10 @@ export function Hero() {
                     >
                         <span className="inline-flex items-center gap-2 rounded-full border border-border bg-surface/60 px-3 py-1.5 font-label text-[10px] uppercase tracking-[0.2em] text-muted backdrop-blur">
                             <span className="h-1.5 w-1.5 rounded-full bg-accent" />
-                            Founder of Hira
+                            Open to roles from March 2027
                         </span>
                         <span className="font-label text-[10px] uppercase tracking-[0.2em] text-faint">
-                            AI Consultant · Growth Strategist
+                            Brand · UI · Learning Materials
                         </span>
                     </motion.div>
 
@@ -125,22 +125,33 @@ export function Hero() {
                         initial={{ opacity: 0, y: 16 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.8, delay: 0.25, ease: [0.22, 1, 0.36, 1] }}
-                        className="font-display text-[clamp(2.4rem,6.4vw,4.9rem)] font-semibold leading-[0.95] tracking-[-0.03em] text-text"
+                        className="font-display text-[clamp(2rem,4.6vw,3.5rem)] font-semibold leading-[1.03] tracking-[-0.03em] text-text"
                     >
-                        I help businesses{' '}
-                        <span className="font-heading font-normal italic text-accent">grow</span>
-                        <br className="hidden sm:block" /> with AI.
+                        I design the things organizations use to{' '}
+                        <span className="font-heading font-normal italic text-accent">teach</span>,{' '}
+                        <span className="font-heading font-normal italic text-accent">explain</span>, and{' '}
+                        <span className="font-heading font-normal italic text-accent">represent</span>{' '}
+                        themselves.
                     </motion.h1>
 
                     <motion.p
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.45 }}
-                        className="mt-7 max-w-xl font-body text-base leading-relaxed text-muted md:text-lg lg:max-w-md"
+                        transition={{ duration: 0.6, delay: 0.4 }}
+                        className="mt-6 max-w-xl font-heading text-sm italic leading-relaxed text-accent md:text-base lg:max-w-lg"
                     >
-                        I turn complex ideas into clear products and brands — then fold AI into
-                        every workflow to ship faster and smarter. Design × strategy × automation,
-                        from concept to execution.
+                        Shipped a product localized into 8 languages · Design lead for national-scale
+                        events · AI-accelerated workflow
+                    </motion.p>
+
+                    <motion.p
+                        initial={{ opacity: 0, y: 12 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        transition={{ duration: 0.6, delay: 0.5 }}
+                        className="mt-5 max-w-xl font-body text-base leading-relaxed text-muted lg:max-w-md"
+                    >
+                        Brand systems, learning materials, and interfaces. I build the content as
+                        well as the container.
                     </motion.p>
 
                     <motion.div
@@ -159,7 +170,7 @@ export function Hero() {
                             href="/contact"
                             className="inline-flex items-center gap-2 rounded-full border border-border px-6 py-3.5 font-label text-xs uppercase tracking-wider text-text transition-colors hover:border-accent hover:text-accent"
                         >
-                            Book a call
+                            Get in touch
                         </Link>
                     </motion.div>
 
@@ -167,13 +178,11 @@ export function Hero() {
                         initial={{ opacity: 0 }}
                         animate={{ opacity: 1 }}
                         transition={{ duration: 0.6, delay: 0.8 }}
-                        className="mt-12 flex flex-wrap items-center gap-x-6 gap-y-2 font-label text-[10px] uppercase tracking-[0.18em] text-faint"
+                        className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 font-label text-[10px] uppercase tracking-[0.18em] text-faint"
                     >
-                        <span>11+ yrs creating</span>
+                        <span>Colombo or remote</span>
                         <span className="text-border">/</span>
-                        <span>CMO · COO level</span>
-                        <span className="text-border">/</span>
-                        <span>Mawanella, Sri Lanka</span>
+                        <span>Freelance now</span>
                     </motion.div>
                 </div>
             </div>

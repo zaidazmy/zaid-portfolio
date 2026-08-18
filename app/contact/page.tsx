@@ -49,9 +49,13 @@ export default function ContactPage() {
             <section className="max-w-content mx-auto px-6 pb-8">
                 <span className="section-label mb-6">Contact</span>
                 <h1 className="max-w-3xl font-display text-5xl md:text-7xl font-semibold tracking-tight text-text">
-                    Let&apos;s build something{' '}
-                    <span className="font-heading font-normal italic text-accent">real</span>.
+                    Let&apos;s make it{' '}
+                    <span className="font-heading font-normal italic text-accent">teachable</span>.
                 </h1>
+                <p className="mt-6 max-w-2xl font-body text-base leading-relaxed text-muted md:text-lg">
+                    Open to UI/product design, instructional design and brand design roles from March
+                    2027 — Colombo or fully remote. Available for fixed-price freelance projects now.
+                </p>
             </section>
 
             <section className="max-w-content mx-auto px-6 py-16">
@@ -62,7 +66,8 @@ export default function ContactPage() {
                         animate={{ opacity: 1, x: 0 }}
                     >
                         <p className="font-heading text-2xl md:text-3xl italic text-muted mb-8 leading-relaxed max-w-md">
-                            Whether it&apos;s automating a workflow, shipping an AI product, or building a brand — tell me about the work.
+                            A role, a curriculum, an identity, or a document that has to represent you
+                            for years — tell me about the work.
                         </p>
 
                         <div className="space-y-3 mb-8">
@@ -92,15 +97,15 @@ export default function ContactPage() {
                                 rel="noopener noreferrer"
                                 className="block font-body text-sm text-jade hover:text-jade/80 transition-colors"
                             >
-                                hiracircle.com — my startup
+                                hiracircle.com — side project
                             </a>
                         </div>
 
                         <p className="font-body text-sm text-text mb-2">
-                            Mawanella, Sri Lanka · Working worldwide
+                            Mawanella, Sri Lanka · Colombo or fully remote
                         </p>
                         <p className="font-label text-[11px] uppercase tracking-wider text-muted">
-                            Open to work · Responds within 24 hours
+                            Roles from March 2027 · Freelance now · Replies within 24 hours
                         </p>
                     </motion.div>
 
@@ -151,18 +156,18 @@ export default function ContactPage() {
 
                                 <div>
                                     <label className="font-label text-[11px] uppercase tracking-wider text-muted block mb-2">
-                                        Project Type
+                                        What this is about
                                     </label>
                                     <select
                                         {...register('project_type')}
                                         className="w-full bg-surface border border-border px-4 py-3 font-body text-sm text-text focus:outline-none focus:border-accent transition-colors appearance-none"
                                     >
-                                        <option value="">Select project type</option>
-                                        <option value="AI Workflow & Automation">AI Workflow & Automation</option>
-                                        <option value="AI Product / MVP Build">AI Product / MVP Build</option>
-                                        <option value="Brand Strategy & Identity">Brand Strategy & Identity</option>
-                                        <option value="Growth & Marketing Strategy">Growth & Marketing Strategy</option>
-                                        <option value="Consulting / Advisory">Consulting / Advisory</option>
+                                        <option value="">Select what this is about</option>
+                                        <option value="Full-time role">Full-time role (from March 2027)</option>
+                                        <option value="Learning materials &amp; curriculum">Learning materials &amp; curriculum</option>
+                                        <option value="Brand identity">Brand identity</option>
+                                        <option value="UI / product design">UI / product design</option>
+                                        <option value="Document &amp; publication design">Document &amp; publication design</option>
                                         <option value="Other">Other</option>
                                     </select>
                                     {errors.project_type && (
@@ -171,19 +176,21 @@ export default function ContactPage() {
                                 </div>
 
                                 <div>
+                                    {/* Stored in the `budget` column, which predates the repositioning:
+                                        the field now carries a timeline rather than a figure. */}
                                     <label className="font-label text-[11px] uppercase tracking-wider text-muted block mb-2">
-                                        Budget Range
+                                        Timeline
                                     </label>
                                     <select
                                         {...register('budget')}
                                         className="w-full bg-surface border border-border px-4 py-3 font-body text-sm text-text focus:outline-none focus:border-accent transition-colors appearance-none"
                                     >
-                                        <option value="">Select budget range</option>
-                                        <option value="Under $500">Under $500</option>
-                                        <option value="$500 - $1,000">$500 – $1,000</option>
-                                        <option value="$1,000 - $3,000">$1,000 – $3,000</option>
-                                        <option value="$3,000 - $5,000">$3,000 – $5,000</option>
-                                        <option value="$5,000+">$5,000+</option>
+                                        <option value="">Select a timeline</option>
+                                        <option value="As soon as possible">As soon as possible</option>
+                                        <option value="Within a month">Within a month</option>
+                                        <option value="One to three months">One to three months</option>
+                                        <option value="From March 2027">From March 2027</option>
+                                        <option value="Just exploring">Just exploring</option>
                                     </select>
                                     {errors.budget && (
                                         <p className="font-body text-xs text-red-400 mt-1">{errors.budget.message}</p>
@@ -198,7 +205,7 @@ export default function ContactPage() {
                                         {...register('message')}
                                         rows={5}
                                         className="w-full bg-surface border border-border px-4 py-3 font-body text-sm text-text placeholder:text-muted focus:outline-none focus:border-accent transition-colors resize-none"
-                                        placeholder="Tell me about your project..."
+                                        placeholder="What are you trying to teach, explain or represent?"
                                     />
                                     {errors.message && (
                                         <p className="font-body text-xs text-red-400 mt-1">{errors.message.message}</p>

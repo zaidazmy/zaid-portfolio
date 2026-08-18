@@ -39,20 +39,21 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
     template: '%s · Zaid Azmy',
-    default: 'Zaid Azmy — AI Consultant & Growth Strategist',
+    default: 'Zaid Azmy — Designer: Brand, UI & Learning Materials',
   },
   description:
-    'AI consultant, growth strategist and founder of Hira. I help businesses grow with AI — automating workflows, shipping products, and building brands that move people. Design × strategy × automation.',
+    'I design the things organizations use to teach, explain, and represent themselves — brand systems, learning materials, and interfaces. Shipped a product localized into 8 languages; design lead for national-scale events.',
   keywords: [
-    'AI consultant', 'growth strategist', 'AI automation', 'workflow automation',
-    'brand strategy', 'Hira', 'Ma\'thurat Global', 'Sri Lanka', 'Zaid Azmy',
+    'instructional designer', 'learning experience design', 'curriculum design',
+    'UI designer', 'product designer', 'brand identity', 'UX design', 'Figma',
+    'design systems', 'localization', 'Colombo', 'Sri Lanka', 'Zaid Azmy',
   ],
   authors: [{ name: 'Zaid Azmy' }],
   alternates: { canonical: '/' },
   openGraph: {
-    title: 'Zaid Azmy — AI Consultant & Growth Strategist',
+    title: 'Zaid Azmy — Designer: Brand, UI & Learning Materials',
     description:
-      'Founder of Hira. Helping businesses grow with AI — workflows, automation, products and brand. Design × strategy × systems.',
+      'Brand systems, learning materials and interfaces. Shipped a product localized into 8 languages; design lead for national-scale events.',
     type: 'website',
     locale: 'en_US',
     siteName: 'Zaid Azmy',
@@ -61,8 +62,9 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Zaid Azmy — AI Consultant & Growth Strategist',
-    description: 'Founder of Hira. Helping businesses grow with AI.',
+    title: 'Zaid Azmy — Designer: Brand, UI & Learning Materials',
+    description:
+      'I design the things organizations use to teach, explain, and represent themselves.',
     creator: '@1zaidazmy',
     images: ['/images/hero-banner.jpg'],
   },

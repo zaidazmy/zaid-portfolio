@@ -30,11 +30,11 @@ export function CaseCard({ study, large = false }: { study: CaseStudy; large?: b
                         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-bg/50 to-transparent" />
                     </div>
                 ) : (
-                    <CaseVisual visual={study.visual} accent={study.accent} title={study.title} className="h-full" />
+                    <CaseVisual visual={study.visual} accent={study.accent} title={study.title} caption={study.visualCaption} className="h-full" />
                 )}
                 {study.flagship && (
                     <span className="absolute left-6 top-6 z-20 inline-flex items-center gap-1.5 rounded-full bg-bg/80 px-2.5 py-1 font-label text-[9px] uppercase tracking-widest text-accent backdrop-blur">
-                        ★ Startup
+                        ★ Flagship
                     </span>
                 )}
                 <span className="absolute right-6 top-6 z-20 inline-flex items-center gap-1.5 rounded-full bg-bg/80 px-2.5 py-1 font-label text-[9px] uppercase tracking-widest backdrop-blur"
