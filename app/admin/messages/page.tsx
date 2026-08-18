@@ -103,7 +103,7 @@ export default function AdminMessagesPage() {
                                             <span className="font-body text-sm text-text">{msg.project_type}</span>
                                         </div>
                                         <div>
-                                            <span className="font-label text-[10px] uppercase text-muted block mb-1">Budget</span>
+                                            <span className="font-label text-[10px] uppercase text-muted block mb-1">Timeline</span>
                                             <span className="font-body text-sm text-text">{msg.budget}</span>
                                         </div>
                                     </div>

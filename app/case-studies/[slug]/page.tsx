@@ -105,7 +105,7 @@ export default async function CaseStudyPage({
                     </div>
                 ) : (
                     <div className="h-[340px] w-full overflow-hidden rounded-2xl border border-border bg-surface p-6 md:h-[460px] md:p-10">
-                        <CaseVisual visual={study.visual} accent={study.accent} title={study.title} className="h-full" />
+                        <CaseVisual visual={study.visual} accent={study.accent} title={study.title} caption={study.visualCaption} className="h-full" />
                     </div>
                 )}
             </div>

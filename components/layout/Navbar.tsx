@@ -12,7 +12,7 @@ const navLinks = [
     { href: '/case-studies', label: 'Work' },
     { href: '/portfolio', label: 'Design' },
     { href: '/research', label: 'Research' },
-    { href: '/services', label: 'Services' },
+    { href: '/services', label: 'Freelance' },
     { href: '/about', label: 'About' },
     { href: '/blog', label: 'Journal' },
 ]

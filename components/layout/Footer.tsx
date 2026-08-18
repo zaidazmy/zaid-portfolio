@@ -8,7 +8,7 @@ const workLinks = [
     { href: '/case-studies', label: 'Case Studies' },
     { href: '/portfolio', label: 'Design Portfolio' },
     { href: '/research', label: 'Research' },
-    { href: '/services', label: 'Services' },
+    { href: '/services', label: 'Freelance' },
     { href: '/blog', label: 'Journal' },
 ]
 
@@ -37,7 +37,11 @@ export function Footer() {
                             <span className="font-display text-lg font-semibold text-text">Zaid Azmy</span>
                         </div>
                         <p className="mb-6 max-w-xs font-body text-sm leading-relaxed text-muted">
-                            AI consultant & growth strategist. Founder of {hira.name}. Helping businesses grow with AI — from {profile.location}.
+                            {profile.role}. I design the things organizations use to teach, explain and
+                            represent themselves — from {profile.location}.
+                        </p>
+                        <p className="mb-6 font-label text-[10px] uppercase tracking-[0.16em] text-faint">
+                            {profile.availability.roles} · {profile.availability.freelance}
                         </p>
                         <div className="flex items-center gap-3">
                             <a href={profile.linkedin} target="_blank" rel="noopener noreferrer"
@@ -92,14 +96,14 @@ export function Footer() {
                     {/* Newsletter */}
                     <div className="md:col-span-3">
                         <h4 className="mb-4 font-label text-[10px] uppercase tracking-[0.2em] text-faint">The Journal</h4>
-                        <p className="mb-4 font-body text-sm text-muted">Notes on AI, systems & brand — occasionally.</p>
+                        <p className="mb-4 font-body text-sm text-muted">Notes on learning design, brand and craft — occasionally.</p>
                         <NewsletterSignup />
                     </div>
                 </div>
 
                 <div className="mt-16 flex flex-col items-center justify-between gap-4 border-t border-border pt-6 md:flex-row">
                     <p className="font-label text-[10px] uppercase tracking-wider text-faint">
-                        © {currentYear} Zaid Azmy — Built with AI in the loop.
+                        © {currentYear} Zaid Azmy — Designed and built by me.
                     </p>
                     <p className="font-label text-[10px] uppercase tracking-wider text-faint">
                         Next.js · Tailwind · Framer Motion

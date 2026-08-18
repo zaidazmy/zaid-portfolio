@@ -5,6 +5,8 @@ interface Props {
   visual: CaseStudy['visual']
   accent: string
   title: string
+  /** overrides the archetype's default caption — see CaseStudy.visualCaption */
+  caption?: string
   className?: string
 }
 
@@ -12,7 +14,7 @@ interface Props {
  * Bespoke, on-brand mockups that stand in for screenshots.
  * Pure CSS/SVG — one archetype per product type, all sharing a visual language.
  */
-export function CaseVisual({ visual, accent, title, className }: Props) {
+export function CaseVisual({ visual, accent, title, caption, className }: Props) {
   return (
     <div
       className={cn(
@@ -32,7 +34,7 @@ export function CaseVisual({ visual, accent, title, className }: Props) {
         {visual === 'chat' && <ChatMock accent={accent} />}
         {visual === 'desktop' && <DesktopMock accent={accent} />}
         {visual === 'brand' && <BrandMock accent={accent} title={title} />}
-        {visual === 'book' && <BookMock accent={accent} />}
+        {visual === 'book' && <BookMock accent={accent} caption={caption} />}
       </div>
     </div>
   )
@@ -240,7 +242,9 @@ function BrandMock({ accent, title }: { accent: string; title: string }) {
       {/* monogram tile */}
       <div className="col-span-2 flex aspect-square items-center justify-center rounded-xl border border-border"
            style={{ background: `linear-gradient(135deg, ${accent}22, transparent)` }}>
-        <span className="font-display text-5xl font-bold" style={{ color: accent }}>N</span>
+        <span className="font-display text-5xl font-bold" style={{ color: accent }}>
+          {title.trim().charAt(0).toUpperCase() || 'A'}
+        </span>
       </div>
       {/* swatches */}
       <div className="grid grid-rows-3 gap-2">
@@ -263,7 +267,7 @@ function BrandMock({ accent, title }: { accent: string; title: string }) {
   )
 }
 
-function BookMock({ accent }: { accent: string }) {
+function BookMock({ accent, caption }: { accent: string; caption?: string }) {
   return (
     <div className="flex items-end gap-3">
       {/* main cover */}
@@ -274,7 +278,9 @@ function BookMock({ accent }: { accent: string }) {
           <div className="mb-3 h-8 w-8 rounded-full" style={{ border: `1px solid ${accent}` }} />
           <div className="mb-2 h-1.5 w-16 rounded-full" style={{ background: accent }} />
           <div className="h-1 w-12 rounded-full bg-text/20" />
-          <div className="mt-6 font-heading text-[9px] italic" style={{ color: `${accent}cc` }}>Premium Edition</div>
+          <div className="mt-6 font-heading text-[9px] italic" style={{ color: `${accent}cc` }}>
+            {caption ?? 'Premium Edition'}
+          </div>
         </div>
       </div>
       {/* pocket edition behind */}

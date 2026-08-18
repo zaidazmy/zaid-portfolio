@@ -37,7 +37,7 @@ export async function sendContactEmail(data: ContactFormData) {
       <p><strong style="color: #E8B84B;">Name:</strong> ${safeData.name}</p>
       <p><strong style="color: #E8B84B;">Email:</strong> ${safeData.email}</p>
       <p><strong style="color: #E8B84B;">Project Type:</strong> ${safeData.project_type}</p>
-      <p><strong style="color: #E8B84B;">Budget:</strong> ${safeData.budget}</p>
+      <p><strong style="color: #E8B84B;">Timeline:</strong> ${safeData.budget}</p>
       <hr style="border: 1px solid #262626; margin: 24px 0;" />
       <p><strong style="color: #E8B84B;">Message:</strong></p>
       <p style="line-height: 1.6;">${safeData.message}</p>

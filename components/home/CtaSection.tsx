@@ -18,7 +18,7 @@ export function CtaSection() {
                             viewport={{ once: true }}
                             className="mb-4 font-label text-xs uppercase tracking-[0.25em] text-accent"
                         >
-                            Open to work & freelance
+                            {profile.availability.roles} · {profile.availability.freelance}
                         </motion.p>
                         <motion.h2
                             initial={{ opacity: 0, y: 24 }}
@@ -27,8 +27,9 @@ export function CtaSection() {
                             transition={{ delay: 0.05 }}
                             className="mx-auto max-w-3xl font-display text-4xl font-semibold tracking-tight text-text md:text-6xl"
                         >
-                            Let&apos;s make AI actually{' '}
-                            <span className="font-heading font-normal italic text-accent">pay off</span>.
+                            If you need to teach something{' '}
+                            <span className="font-heading font-normal italic text-accent">well</span>,
+                            let&apos;s talk.
                         </motion.h2>
                         <motion.p
                             initial={{ opacity: 0, y: 16 }}
@@ -37,8 +38,9 @@ export function CtaSection() {
                             transition={{ delay: 0.12 }}
                             className="mx-auto mt-6 max-w-xl font-body text-base text-muted md:text-lg"
                         >
-                            Whether it&apos;s automating a workflow, shipping a product, or building a brand —
-                            if you need someone who owns the vision from concept to execution, let&apos;s talk.
+                            Hiring for UI/product design, instructional design or brand design? I&apos;m
+                            open from March 2027 — {profile.availability.where}. Need a learning-material
+                            system, an identity or a document designed before then? That I can take on now.
                         </motion.p>
                         <motion.div
                             initial={{ opacity: 0, y: 16 }}

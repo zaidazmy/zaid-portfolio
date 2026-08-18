@@ -3,9 +3,18 @@ import { ArrowUpRight } from 'lucide-react'
 import { Reveal } from '@/components/ui/Reveal'
 import { getAllProjects } from '@/lib/queries/projects'
 import { ProjectCard } from '@/components/portfolio/ProjectCard'
+import { featuredDesignSlugs } from '@/lib/content/site'
 
 export async function SelectedDesignWork() {
-    const projects = (await getAllProjects()).slice(0, 6)
+    const all = await getAllProjects()
+
+    // Hand-picked, in a fixed order — the six strongest interface pieces, so the
+    // lead lane is never at the mercy of whatever the CMS sorted first.
+    const curated = featuredDesignSlugs
+        .map((slug) => all.find((p) => p.slug === slug))
+        .filter((p): p is NonNullable<typeof p> => Boolean(p))
+
+    const projects = (curated.length >= 3 ? curated : all).slice(0, 6)
     if (projects.length === 0) return null
 
     return (
@@ -14,13 +23,19 @@ export async function SelectedDesignWork() {
                 <div className="mb-14 flex flex-col justify-between gap-6 md:flex-row md:items-end">
                     <div>
                         <Reveal>
-                            <span className="section-label mb-5">04 / Design &amp; UX</span>
+                            <span className="section-label mb-5">03 / Interface design</span>
                         </Reveal>
                         <Reveal delay={0.05}>
                             <h2 className="max-w-2xl font-display text-4xl font-semibold tracking-tight text-text md:text-5xl">
-                                Eleven years of{' '}
-                                <span className="font-heading font-normal italic text-accent">brand &amp; UI/UX</span> work
+                                Six pieces of{' '}
+                                <span className="font-heading font-normal italic text-accent">UI &amp; UX</span> work
                             </h2>
+                        </Reveal>
+                        <Reveal delay={0.1}>
+                            <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-muted">
+                                Screens and flows for cafés, tax software, rentals and care services — the
+                                delivery craft behind everything else on this page.
+                            </p>
                         </Reveal>
                     </div>
                     <Reveal delay={0.1}>
