@@ -1,5 +1,4 @@
 export type CaseCategory =
-  | 'Learning Design'
   | 'Brand & Design'
   | 'Product & UI'
   | 'Systems & Automation'
@@ -46,10 +45,10 @@ export interface CaseStudy {
 }
 
 /**
- * Ordered deliberately. The flagship shipped product leads, the two pieces of
- * learning- and event-design evidence follow, and the smaller supporting work
- * sits underneath. Organisation names are kept neutral by design — the work,
- * its function and its scale are the claims; the names come out in interview.
+ * Only work that can actually be shown. The flagship shipped product leads,
+ * with the supporting systems and the side project underneath. Organisational
+ * work that cannot be published lives in the CV on /about, not here — a case
+ * study with nothing to look at is not a case study.
  */
 export const caseStudies: CaseStudy[] = [
   {
@@ -105,137 +104,6 @@ export const caseStudies: CaseStudy[] = [
     ],
     featured: true,
     flagship: true,
-  },
-  {
-    slug: 'national-conference',
-    title: 'National Annual Conference',
-    tagline:
-      'One identity carried across print, a physical venue and video — at national scale.',
-    kicker: 'Design Lead',
-    categories: ['Brand & Design'],
-    year: '2026',
-    status: 'Delivered',
-    role: 'Design lead — identity, print, environment, video',
-    timeframe: '2026',
-    summary:
-      'I led design for the annual national conference of a national community development organization: the event identity, the print collateral, the environmental graphics that dressed the venue, and the video. A one-time national assignment, selected from outside the branch I normally work in.',
-    problem:
-      'A national annual conference has to read as one event across surfaces that behave nothing like each other — a programme booklet held at arm\'s length, a stage backdrop read from thirty metres, a video watched on a phone. Handled piecemeal, each surface drifts, and the event stops looking like one thing.',
-    approach:
-      'I built the identity as a system rather than a logo — a mark, a type hierarchy and a colour discipline defined once, then specified separately for each surface with its own scale and contrast rules. Print collateral and signage were drawn from the same kit, so the booklet, the banners and the stage graphics were recognisably the same event at three very different reading distances. The video used the same type system in motion.',
-    outcome:
-      'A conference that held one visual identity from the printed programme to the stage to the closing video — delivered on a fixed date that could not move.',
-    contributions: [
-      'Designed the event identity and its application system',
-      'Designed the print collateral — programme, passes, campaign material',
-      'Designed the environmental graphics dressing the venue',
-      'Directed and produced the event video',
-      'Held the system consistent across every surface and supplier',
-    ],
-    highlights: [
-      'One identity system, four very different media',
-      'Environmental graphics specified for long-distance reading',
-      'Print, signage and video drawn from a single kit',
-      'A national-scale project, delivered to a fixed date',
-    ],
-    metrics: [
-      { value: 'National', label: 'Scale' },
-      { value: '4', label: 'Media directed' },
-      { value: 'Lead', label: 'Design role' },
-    ],
-    stack: ['Brand Identity', 'Illustrator', 'InDesign', 'Environmental Graphics', 'Premiere Pro'],
-    links: [],
-    accent: '#CDEB45',
-    visual: 'brand',
-    featured: true,
-  },
-  {
-    slug: 'learning-materials',
-    title: 'Curriculum & Learning Materials',
-    tagline:
-      'Structure, sequence and materials for a grades 6–9 programme — the content and the container.',
-    kicker: 'Instructional & Material Design',
-    categories: ['Learning Design'],
-    year: '2026',
-    status: 'In progress',
-    role: 'Curriculum structure, material design & delivery',
-    timeframe: '2023 — Present',
-    summary:
-      'I develop the curriculum for a youth education programme covering grades 6–9 — what gets taught, in what order, and what a teacher physically hands to a student — and then design those materials myself. It is the work I have circled for a decade under other names, and the lane this site is pointed at.',
-    problem:
-      'Most educational material in this space fails at the structure, not the surface. The sequence is inherited rather than designed, each teacher rebuilds their own handouts, and nothing is reusable — so quality depends entirely on who happens to be teaching that week.',
-    approach:
-      'I start where instructional design actually starts: hold the whole domain, find its structure, and decide the order a beginner can walk through it. Then the materials — templates a teacher can fill rather than one-off artefacts, designed so the format itself keeps the sequence intact. Earlier, at Skills Master Studios, I ran the same loop end to end as course coordinator and trainer: designed the programme, made the materials, then taught from them and watched where they broke.',
-    outcome:
-      'A grades 6–9 structure in active development with materials designed against it; a 5-day residential training programme managed end to end as manager and agenda coordinator; and skills-development and values programmes previously designed and delivered in person.',
-    contributions: [
-      'Developed the grades 6–9 curriculum structure and sequence',
-      'Designed the learning materials against that structure',
-      'Built reusable templates so materials stay consistent between teachers',
-      'Managed a 5-day residential training programme end to end',
-      'Previously designed and taught skills-development and values programmes',
-    ],
-    highlights: [
-      'Structure first, then materials — by the same person',
-      'Templates a teacher fills, not artefacts a teacher rebuilds',
-      'A 5-day residential programme, managed end to end',
-      'Taught from my own materials — and revised them from that',
-    ],
-    metrics: [
-      { value: '6–9', label: 'Grades covered' },
-      { value: '5-day', label: 'Residential programme' },
-      { value: 'End to end', label: 'Structure → materials → room' },
-    ],
-    stack: ['Instructional Design', 'Curriculum Development', 'InDesign', 'Figma', 'Training Delivery'],
-    links: [],
-    accent: '#E7C89B',
-    visual: 'book',
-    visualCaption: 'Grades 6–9',
-    featured: true,
-  },
-  {
-    slug: 'al-mathurat-premium-book',
-    title: 'Al-Ma\'thurat — Premium Editions',
-    tagline: 'A pocket devotional, redrawn as a premium object.',
-    kicker: 'Editorial & Print Design',
-    categories: ['Brand & Design', 'Learning Design'],
-    year: '2024',
-    status: 'Released',
-    role: 'Layout & book design',
-    timeframe: '2024 — 2025',
-    summary:
-      'A set of premium print and digital editions — pocket and B6 formats with refreshed covers, considered typography and a digital PDF edition — designed so a daily text feels like something worth keeping.',
-    problem:
-      'Most printed booklets in this category are cramped and utilitarian. The text deserved typographic care, comfortable margins and covers that felt intentional.',
-    approach:
-      'I set the Arabic and the translation carefully across multiple trim sizes — the hard part is holding one reading rhythm when the measure changes — then designed front and back covers and produced print-ready and digital masters for each edition.',
-    outcome:
-      'A cohesive family of editions — pocket, B6 and digital — ready for print, sharing the design DNA that later ran through the app.',
-    contributions: [
-      'Designed multi-format book layouts and typography',
-      'Held one reading rhythm across three trim sizes',
-      'Created updated front and back cover artwork',
-      'Produced print-ready and digital PDF masters',
-    ],
-    highlights: [
-      'Pocket, B6 and digital editions',
-      'Bilingual typesetting across changing measures',
-      'Print-ready premium covers',
-    ],
-    metrics: [
-      { value: '3', label: 'Editions' },
-      { value: 'Print', label: '+ digital masters' },
-    ],
-    stack: ['Adobe InDesign', 'Illustrator', 'Typography', 'Print Production'],
-    links: [],
-    accent: '#E7C89B',
-    visual: 'book',
-    cover: '/images/cases/al-mathurat-premium-book/front.jpg',
-    gallery: [
-      '/images/cases/al-mathurat-premium-book/front.jpg',
-      '/images/cases/al-mathurat-premium-book/back.jpg',
-    ],
-    featured: true,
   },
   {
     slug: 'internal-tools',
@@ -352,7 +220,6 @@ export function getCaseStudies(...slugs: string[]) {
 }
 
 export const caseCategories: CaseCategory[] = [
-  'Learning Design',
   'Brand & Design',
   'Product & UI',
   'Systems & Automation',

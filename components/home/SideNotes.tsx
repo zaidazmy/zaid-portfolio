@@ -17,7 +17,7 @@ export function SideNotes() {
         <section className="border-t border-border py-20 md:py-28">
             <div className="mx-auto max-w-content px-6">
                 <Reveal>
-                    <span className="section-label mb-10">07 / Also</span>
+                    <span className="section-label mb-10">05 / Also</span>
                 </Reveal>
 
                 <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.6fr_1fr]">

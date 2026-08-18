@@ -18,7 +18,7 @@ export function AboutTeaser() {
         <section className="border-t border-border py-24 md:py-32">
             <div className="mx-auto max-w-content px-6">
                 <Reveal>
-                    <span className="section-label mb-10">08 / About</span>
+                    <span className="section-label mb-10">06 / About</span>
                 </Reveal>
 
                 <div className="grid grid-cols-1 items-center gap-12 md:grid-cols-[300px_1fr] md:gap-16">
