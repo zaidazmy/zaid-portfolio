@@ -57,8 +57,8 @@ export const profile = {
  */
 export const stats = [
   { value: '8', label: 'Languages shipped', sub: 'one app, live internationally' },
-  { value: 'National', label: 'Conference design lead', sub: 'identity → print → space → video' },
-  { value: '5-day', label: 'Residential programme', sub: 'managed end to end' },
+  { value: '25', label: 'Projects published', sub: 'brand, print & interface' },
+  { value: 'National', label: 'Event design lead', sub: 'identity → print → space → video' },
   { value: '2015', label: 'Designing since', sub: 'professional since 2024' },
 ]
 
@@ -217,11 +217,11 @@ export const nav = [
  */
 export const featuredDesignSlugs = [
   'ayla-cafe-ux-home',
-  'metatax-digital-bc-ux',
+  'coachella-ux',
   'tidy-ui',
-  'real-alliance-rentals-ux',
-  'coachella-ux-home',
   'paliyans-ui',
+  'real-support-care-ux',
+  'real-alliance-rentals-ux',
 ]
 
 /** An independent side project, kept in proportion. */

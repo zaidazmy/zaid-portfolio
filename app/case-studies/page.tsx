@@ -6,7 +6,7 @@ import { CaseIndex } from '@/components/case/CaseIndex'
 export const metadata: Metadata = {
     title: 'Case Studies',
     description:
-        'Selected work by Zaid Azmy — a shipped product localized into 8 languages, national-scale event design, curriculum and learning materials, editorial print and internal systems.',
+        'Selected work by Zaid Azmy — a shipped product localized into 8 languages, the internal systems behind the design work, and an independent brand project.',
 }
 
 export default function CaseStudiesPage() {
@@ -19,9 +19,12 @@ export default function CaseStudiesPage() {
                     <span className="font-heading font-normal italic text-accent">shipped</span>.
                 </h1>
                 <p className="mt-6 max-w-2xl font-body text-base leading-relaxed text-muted md:text-lg">
-                    Learning design, brand and event design, product and UI, and the systems underneath —
-                    each taken from idea to something real. Where a project has no photography, the visual
-                    is a bespoke mockup; the work is not.
+                    Projects taken from idea to something real, with the working shown. For the interface
+                    and identity work at volume, see the{' '}
+                    <Link href="/portfolio" className="text-accent underline-offset-4 hover:underline">
+                        design portfolio
+                    </Link>
+                    .
                 </p>
             </section>
 

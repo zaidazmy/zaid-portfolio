@@ -33,8 +33,8 @@ export async function SelectedDesignWork() {
                         </Reveal>
                         <Reveal delay={0.1}>
                             <p className="mt-4 max-w-xl font-body text-base leading-relaxed text-muted">
-                                Screens and flows for cafés, tax software, rentals and care services — the
-                                delivery craft behind everything else on this page.
+                                Screens and flows for cafés, festivals, rentals, home services and care
+                                providers — the delivery craft behind everything else on this page.
                             </p>
                         </Reveal>
                     </div>

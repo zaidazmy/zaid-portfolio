@@ -144,21 +144,12 @@ export function Hero() {
                         events · AI-accelerated workflow
                     </motion.p>
 
-                    <motion.p
-                        initial={{ opacity: 0, y: 12 }}
-                        animate={{ opacity: 1, y: 0 }}
-                        transition={{ duration: 0.6, delay: 0.5 }}
-                        className="mt-5 max-w-xl font-body text-base leading-relaxed text-muted lg:max-w-md"
-                    >
-                        Brand systems, learning materials, and interfaces. I build the content as
-                        well as the container.
-                    </motion.p>
 
                     <motion.div
                         initial={{ opacity: 0, y: 12 }}
                         animate={{ opacity: 1, y: 0 }}
                         transition={{ duration: 0.5, delay: 0.6 }}
-                        className="mt-9 flex flex-wrap items-center gap-4"
+                        className="mt-8 flex flex-wrap items-center gap-4"
                     >
                         <Link
                             href="/case-studies"
@@ -174,16 +165,6 @@ export function Hero() {
                         </Link>
                     </motion.div>
 
-                    <motion.div
-                        initial={{ opacity: 0 }}
-                        animate={{ opacity: 1 }}
-                        transition={{ duration: 0.6, delay: 0.8 }}
-                        className="mt-10 flex flex-wrap items-center gap-x-5 gap-y-2 font-label text-[10px] uppercase tracking-[0.18em] text-faint"
-                    >
-                        <span>Colombo or remote</span>
-                        <span className="text-border">/</span>
-                        <span>Freelance now</span>
-                    </motion.div>
                 </div>
             </div>
 

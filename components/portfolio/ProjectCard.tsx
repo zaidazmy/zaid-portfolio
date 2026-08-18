@@ -24,6 +24,9 @@ function getAspectRatio(format?: string, variant?: string) {
 
 export function ProjectCard({ project, index = 0, variant = 'default' }: ProjectCardProps) {
     const aspect = getAspectRatio(project.format, variant)
+    // UX pieces are full-page screenshots: anchor the crop to the top so the
+    // card previews the hero of the design, not a band from its middle.
+    const objectPosition = project.format === 'ux' ? 'object-top' : 'object-center'
 
     return (
         <motion.div
@@ -47,7 +50,7 @@ export function ProjectCard({ project, index = 0, variant = 'default' }: Project
                                 ? '(max-width: 768px) 100vw, 66vw'
                                 : '(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw'
                             }
-                            className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
+                            className={`object-cover ${objectPosition} transition-transform duration-700 ease-out group-hover:scale-105`}
                         />
                     ) : (
                         <div className="w-full h-full bg-gradient-to-br from-surface via-surface-2 to-surface flex items-center justify-center">

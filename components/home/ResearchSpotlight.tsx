@@ -12,7 +12,7 @@ export function ResearchSpotlight() {
             <div className="pointer-events-none absolute left-0 top-1/3 h-96 w-96 rounded-full bg-accent/10 blur-[120px]" />
             <div className="relative mx-auto max-w-content px-6">
                 <Reveal>
-                    <span className="section-label mb-5">06 / Research</span>
+                    <span className="section-label mb-5">04 / Research</span>
                 </Reveal>
                 <Reveal delay={0.05}>
                     <h2 className="max-w-3xl font-display text-3xl font-semibold tracking-tight text-text md:text-5xl">
